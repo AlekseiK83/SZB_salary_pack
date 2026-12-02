@@ -832,31 +832,36 @@ footer.site p{margin:0}
 .szb-archive-warning{padding:8px 11px;margin:10px 0;background:#fff4dd;border-left:3px solid #c79635;border-radius:6px;font-size:12px;color:#714e0c}
 
 
-/* SZB SPB 2026-12-02: short-lived, region-specific smile-to-pay promotion.
-   Does not alter payroll terms, picker ranking, or existing micro-banners. */
-.spb26-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(158px,210px);gap:12px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#0d3d30 0%,#086a4b 70%,#0e8065 100%);border:1px solid rgba(125,226,172,.44);border-radius:16px;padding:17px 18px;color:#f0fff6;isolation:isolate;box-shadow:0 12px 26px -22px #063e29}
-.spb26-promo::before{content:"";position:absolute;width:240px;height:240px;right:-84px;top:-92px;border:1px solid rgba(190,255,218,.18);border-radius:50%;pointer-events:none}
-.spb26-text{position:relative;z-index:1;min-width:0}
-.spb26-eyebrow{font:600 10px/1.4 var(--mono,monospace);color:#b6ffcf;letter-spacing:.08em;text-transform:uppercase}
-.spb26-promo h3{margin:6px 0 5px;font:700 clamp(17px,2vw,22px)/1.2 var(--body,sans-serif);color:#fff;letter-spacing:-.015em}
-.spb26-lead{margin:0;color:#e0f7e9;font-size:13.5px;line-height:1.45}
-.spb26-action{display:inline-flex;align-items:center;min-height:34px;margin-top:9px;padding:7px 11px;border-radius:9px;text-decoration:none;background:#e2ffdf;color:#13452f;font-size:12px;font-weight:700}
-.spb26-action:hover{background:#fff}
-.spb26-legal{display:block;margin-top:7px;color:#cae5d6;font-size:10.5px;line-height:1.38}
+/* SZB SPB 2026-12-02: visual-only refinement of temporary local promotion.
+   Specific eligibility, limits, 55%+conditional 10% remain in #emp-cashback. */
+.spb26-promo{--spb-mint:#a4ffd4;display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,192px);align-items:center;gap:12px;position:relative;isolation:isolate;overflow:hidden;padding:17px 19px 16px;background:linear-gradient(115deg,#063d32 0%,#0c694f 62%,#18866a 100%);border:1px solid rgba(150,242,195,.35);border-radius:16px;color:#f4fff9;box-shadow:0 16px 32px -27px rgba(0,70,43,.8)}
+.spb26-promo::before{content:"";position:absolute;right:-80px;top:-100px;width:360px;height:330px;background:radial-gradient(ellipse at 50% 50%,rgba(73,220,151,.18),transparent 60%);pointer-events:none}
+.spb26-promo::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 35%,rgba(184,255,220,.07) 50%,transparent 69%);background-size:240% 100%;animation:spb26-sheen 9s linear infinite;pointer-events:none}
+.spb26-text{position:relative;z-index:2;min-width:0;align-self:center}
+.spb26-eyebrow{display:block;font:600 10px/1.5 var(--mono,monospace);letter-spacing:.105em;text-transform:uppercase;color:#b3ebcf}
+.spb26-promo h3{margin:6px 0 4px;font:700 clamp(20px,2vw,27px)/1.12 var(--display,var(--body,sans-serif));letter-spacing:-.026em;color:#fff}
+.spb26-lead{margin:3px 0 0;font:500 13px/1.35 var(--body,sans-serif);color:#d4f5e3}
+.spb26-action{display:inline-flex;align-items:center;gap:6px;margin-top:13px;min-height:32px;padding:7px 12px;border:1px solid rgba(220,255,232,.75);border-radius:9px;text-decoration:none;color:#104734;background:#e5ffec;font-size:12px;line-height:1.25;font-weight:750;box-shadow:0 5px 16px -12px rgba(0,0,0,.3);transition:transform .2s ease,background .2s ease}
+.spb26-action:hover{transform:translateY(-2px);background:#fff}
 .spb26-promo a:focus-visible{outline:3px solid #ffe48e;outline-offset:3px}
-.spb26-scene{min-width:0;position:relative;z-index:1}
-.spb26-scene svg{display:block;width:100%;height:auto;max-height:145px;overflow:visible}
-.spb26-scanline{animation:spb26-scan 6s ease-in-out infinite;transform-origin:46px 40px}
-.spb26-gate-arm{animation:spb26-gate 6s ease-in-out infinite;transform-origin:79px 95px}
-.spb26-number55,.spb26-number65{font:700 36px var(--body,sans-serif);fill:#f0fff6;opacity:0;animation:spb26-show55 6s ease-in-out infinite}
-.spb26-number65{font-size:31px;animation-name:spb26-show65}
-.spb26-svg-note{font:500 11px var(--body,sans-serif);fill:#c0ecd5}
-@keyframes spb26-scan{0%,5%{transform:translateY(-13px);opacity:0}12%,30%{opacity:1}38%,100%{transform:translateY(38px);opacity:0}}
-@keyframes spb26-gate{0%,27%,80%,100%{transform:rotate(0deg)}38%,62%{transform:rotate(-33deg)}}
-@keyframes spb26-show55{0%,26%{opacity:0;transform:translateY(8px)}32%,59%{opacity:1;transform:translateY(0)}65%,100%{opacity:0;transform:translateY(0)}}
-@keyframes spb26-show65{0%,57%{opacity:0;transform:translateY(8px)}65%,93%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+.spb26-visual{height:151px;position:relative;isolation:isolate;z-index:1;display:grid;place-items:center;min-width:0}
+.spb26-halo{position:absolute;width:142px;height:142px;border-radius:50%;border:1px solid rgba(195,255,226,.18);box-shadow:0 0 0 15px rgba(127,255,188,.025),inset 0 0 35px rgba(86,227,151,.07)}
+.spb26-halo::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:rgba(166,255,207,.93);border-right-color:rgba(151,255,208,.38);animation:spb26-rotate 7.5s linear infinite;filter:drop-shadow(0 0 6px rgba(119,255,192,.4))}
+.spb26-halo::after{content:"";position:absolute;inset:15px;border-radius:50%;border:1px dashed rgba(191,255,219,.19)}
+.spb26-scan-icon{position:absolute;width:96px;height:96px;top:20px;left:50%;transform:translateX(-50%);opacity:.45;fill:none;stroke:#caffdf;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.spb26-scan-beam{position:absolute;top:17px;left:50%;width:84px;height:2px;margin-left:-42px;background:linear-gradient(90deg,transparent,rgba(183,255,218,.9),transparent);box-shadow:0 0 14px 3px rgba(111,245,163,.3);animation:spb26-scan 6.4s ease-in-out infinite}
+.spb26-kpi{position:relative;display:flex;align-items:baseline;gap:2px;margin-top:28px;font-family:var(--display,var(--body,sans-serif));font-size:62px;line-height:1;font-weight:800;letter-spacing:-.068em;white-space:nowrap;color:#f7fff9;text-shadow:0 3px 23px rgba(154,255,189,.29);animation:spb26-kpi 6.4s ease-in-out infinite}
+.spb26-kpi .spb26-kpi-to{font-family:var(--mono,monospace);font-size:13px;letter-spacing:0;font-weight:500;color:#c3ffdc;margin-right:6px;align-self:center}
+.spb26-kpi .spb26-kpi-percent{font-size:36px;letter-spacing:-.04em}
+.spb26-kpi-label{position:absolute;bottom:1px;left:0;right:0;text-align:center;color:#d7f7e6;font:600 10px/1.2 var(--mono,monospace);letter-spacing:.055em;white-space:nowrap}
+@keyframes spb26-rotate{to{transform:rotate(360deg)}}
+@keyframes spb26-scan{0%,10%{transform:translateY(0);opacity:0}18%{opacity:.9}48%{transform:translateY(100px);opacity:.9}58%,100%{transform:translateY(100px);opacity:0}}
+@keyframes spb26-kpi{0%,29%,100%{filter:brightness(1);transform:translateY(0)}47%{filter:brightness(1.21);transform:translateY(-2px)}70%{filter:brightness(1);transform:translateY(0)}}
+@keyframes spb26-sheen{0%,44%{background-position:140% 0}75%,100%{background-position:-120% 0}}
 .spb26-hub{margin:1px 0 4px}
-.spb26-hero{margin-top:18px;max-width:680px}
+.spb26-hero{margin-top:17px;max-width:680px}
+/* Desktop: avoid vertically centering the salary-card animation against a taller left column. */
+@media (min-width:861px){.hero{align-items:start}.hero .hero-side{align-self:start;padding-top:4px}}
 .spb26-detail{margin:18px 0 10px;padding:19px 21px;border:1px solid #b9ddc9;border-radius:15px;background:linear-gradient(110deg,#eaf8ed,#f7fbf8);color:#204d37}
 .spb26-detail h3{font-size:19px;line-height:1.3;color:#116245;margin:0 0 7px}
 .spb26-detail p{margin:7px 0;font-size:14px;line-height:1.55}
@@ -867,9 +872,26 @@ footer.site p{margin:0}
 .spb26-pick{margin-top:11px;padding:12px 14px;border-radius:10px;border-left:3px solid #0b8d59;background:#eaf8ee;font-size:13px;line-height:1.55;color:#214e35}
 .spb26-pick a{color:#086c44;font-weight:700}
 .spb26-pick[hidden],.spb26-promo[hidden],.spb26-detail[hidden]{display:none!important}
-@media(max-width:760px){.spb26-promo{grid-template-columns:minmax(0,1fr) 100px;padding:12px 13px;gap:5px}.spb26-promo h3{font-size:15px;line-height:1.25;margin:4px 0}.spb26-eyebrow{font-size:9px}.spb26-lead{font-size:11.5px;line-height:1.35}.spb26-legal{font-size:10px}.spb26-action{font-size:11px;padding:6px 9px;min-height:30px}.spb26-scene svg{max-height:115px}.spb26-hub{order:0;margin:0}.spb26-detail{padding:15px}}
-@media(max-width:345px){.spb26-promo{grid-template-columns:minmax(0,1fr) 84px}.spb26-lead{font-size:11px}.spb26-scene svg{max-height:90px}}
-@media(prefers-reduced-motion:reduce){.spb26-promo *, .spb26-promo *::before,.spb26-promo *::after{animation:none!important}.spb26-number55{opacity:1}.spb26-number65{opacity:0}}
+@media(max-width:760px){
+  .spb26-promo{grid-template-columns:minmax(0,1fr) 114px;gap:7px;padding:12px 13px 12px 15px;min-height:132px}
+  .spb26-promo h3{font-size:18px;line-height:1.18;margin:5px 0 3px}
+  .spb26-eyebrow{font-size:9px;letter-spacing:.065em}
+  .spb26-lead{font-size:11.5px}
+  .spb26-action{min-height:29px;margin-top:9px;padding:5px 9px;font-size:11px}
+  .spb26-visual{height:110px}
+  .spb26-halo{width:104px;height:104px}
+  .spb26-scan-icon{width:74px;height:74px;top:12px}
+  .spb26-scan-beam{top:10px;width:66px;margin-left:-33px;animation-name:spb26-scan-mobile}
+  .spb26-kpi{font-size:41px;margin-top:20px}
+  .spb26-kpi .spb26-kpi-to{font-size:10px;margin-right:3px}
+  .spb26-kpi .spb26-kpi-percent{font-size:25px}
+  .spb26-kpi-label{font-size:8px;bottom:0}
+  .spb26-hub{order:0;margin:0}
+  .spb26-detail{padding:15px}
+}
+@keyframes spb26-scan-mobile{0%,10%{transform:translateY(0);opacity:0}18%{opacity:.9}48%{transform:translateY(75px);opacity:.9}58%,100%{transform:translateY(75px);opacity:0}}
+@media(max-width:350px){.spb26-promo{grid-template-columns:minmax(0,1fr) 97px;gap:4px;padding-inline:11px}.spb26-promo h3{font-size:16px}.spb26-visual{height:104px}.spb26-kpi{font-size:36px}.spb26-kpi .spb26-kpi-percent{font-size:22px}.spb26-halo{width:96px;height:96px}.spb26-kpi-label{font-size:7.5px}}
+@media(prefers-reduced-motion:reduce){.spb26-promo::after,.spb26-halo::before,.spb26-scan-beam,.spb26-kpi{animation:none!important}.spb26-scan-beam{opacity:0}}
 @media print{.spb26-promo,.spb26-detail,.spb26-pick{display:none!important}}
 </style>
 </head>
@@ -924,24 +946,22 @@ footer.site p{margin:0}
 </div>
 </div>
       <!-- SZB-SPB-SMILE-2026 hub; temporary promotion, not a payroll condition -->
-<aside class="spb26-promo spb26-hub" data-spb26-active role="region" aria-label="Региональная акция: бонусы Спасибо за оплату улыбкой в транспорте Петербурга">
-  <div class="spb26-text"><span class="spb26-eyebrow">Санкт-Петербург · до 31.01.2027</span><h3>Проезд с улыбкой — до 65% бонусами Спасибо</h3>
-  <p class="spb26-lead"><b>55% по акции</b> в метро и автобусе №24; ещё до 10% — если доступна и выбрана категория «Транспорт».</p>
-  <a class="spb26-action" href="#emp-cashback">Как получить бонусы →</a>
-  <small class="spb26-legal">18+ · подходящая подписка/тариф · лимит по акции 55% — 500 бонусов/мес. · возможен досрочный конец.</small></div>
-  <div class="spb26-scene" aria-hidden="true"><svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
-<defs><linearGradient id="spb26glow-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#adffd0"/><stop offset="1" stop-color="#61dba4"/></linearGradient></defs>
-<circle cx="48" cy="39" r="29" fill="#14583f" stroke="url(#spb26glow-hub)" stroke-width="2"/>
-<path d="M38 36h1m18 0h1" stroke="#e0ffeb" stroke-width="4" stroke-linecap="round"/>
-<path d="M37 46Q48 58 59 46" stroke="#e0ffeb" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path class="spb26-scanline" d="M23 28h50" stroke="#a6ffd0" stroke-width="3" stroke-linecap="round"/>
-<path d="M18 93h60" stroke="#d2ffdd" stroke-width="5" stroke-linecap="round"/>
-<path d="M26 65v40M78 65v40" stroke="#7ee5ac" stroke-width="5" stroke-linecap="round"/>
-<path class="spb26-gate-arm" d="M78 95h36" stroke="#c7ffdb" stroke-width="5" stroke-linecap="round"/>
-<text class="spb26-number55" x="117" y="58">55%</text>
-<text class="spb26-number65" x="102" y="58">до 65%</text>
-<text class="spb26-svg-note" x="117" y="81">бонусами</text><text class="spb26-svg-note" x="117" y="95">Спасибо</text>
-</svg></div>
+<aside class="spb26-promo spb26-hub" data-spb26-active role="region" aria-label="Санкт-Петербург: до 65 процентов бонусами Спасибо за поездки в метро и автобусе номер 24 при оплате улыбкой. Предложение с условиями.">
+  <div class="spb26-text">
+    <span class="spb26-eyebrow">Петербург · до 31 января</span>
+    <h3>Проезд с улыбкой</h3>
+    <p class="spb26-lead">Метро и автобус №24</p>
+    <a class="spb26-action" href="#emp-cashback">Условия и бонусы <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="spb26-visual" aria-hidden="true">
+    <div class="spb26-halo"></div>
+    <svg class="spb26-scan-icon" viewBox="0 0 120 120" focusable="false">
+      <path d="M25 43V31q0-7 7-7h12 M76 24h12q7 0 7 7v12 M95 77v12q0 7-7 7H76 M44 96H32q-7 0-7-7V77"/>
+    </svg>
+    <span class="spb26-scan-beam"></span>
+    <span class="spb26-kpi"><span class="spb26-kpi-to">до</span>65<span class="spb26-kpi-percent">%</span></span>
+    <span class="spb26-kpi-label">БОНУСАМИ СПАСИБО</span>
+  </div>
 </aside>
       <a class="hub-tile biz" href="#companies">
         <span class="hub-k">11 разделов</span>
@@ -974,24 +994,22 @@ footer.site p{margin:0}
         <h1>Что продавать в зарплатном проекте</h1>
         <p class="lede">В колонке «Компании» — выгоды для руководителя и бухгалтерии, в колонке «Сотрудникам» — привилегии, которые получает каждый сотрудник. Каждая строка ведёт в раздел с условиями, цифрами и формулировкой для клиента.</p>
         <!-- SZB-SPB-SMILE-2026 hero; temporary promotion, not a payroll condition -->
-<aside class="spb26-promo spb26-hero" data-spb26-active role="region" aria-label="Региональная акция: бонусы Спасибо за оплату улыбкой в транспорте Петербурга">
-  <div class="spb26-text"><span class="spb26-eyebrow">Санкт-Петербург · до 31.01.2027</span><h3>Проезд с улыбкой — до 65% бонусами Спасибо</h3>
-  <p class="spb26-lead"><b>55% по акции</b> в метро и автобусе №24; ещё до 10% — если доступна и выбрана категория «Транспорт».</p>
-  <a class="spb26-action" href="#emp-cashback">Как получить бонусы →</a>
-  <small class="spb26-legal">18+ · подходящая подписка/тариф · лимит по акции 55% — 500 бонусов/мес. · возможен досрочный конец.</small></div>
-  <div class="spb26-scene" aria-hidden="true"><svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
-<defs><linearGradient id="spb26glow-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#adffd0"/><stop offset="1" stop-color="#61dba4"/></linearGradient></defs>
-<circle cx="48" cy="39" r="29" fill="#14583f" stroke="url(#spb26glow-hero)" stroke-width="2"/>
-<path d="M38 36h1m18 0h1" stroke="#e0ffeb" stroke-width="4" stroke-linecap="round"/>
-<path d="M37 46Q48 58 59 46" stroke="#e0ffeb" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path class="spb26-scanline" d="M23 28h50" stroke="#a6ffd0" stroke-width="3" stroke-linecap="round"/>
-<path d="M18 93h60" stroke="#d2ffdd" stroke-width="5" stroke-linecap="round"/>
-<path d="M26 65v40M78 65v40" stroke="#7ee5ac" stroke-width="5" stroke-linecap="round"/>
-<path class="spb26-gate-arm" d="M78 95h36" stroke="#c7ffdb" stroke-width="5" stroke-linecap="round"/>
-<text class="spb26-number55" x="117" y="58">55%</text>
-<text class="spb26-number65" x="102" y="58">до 65%</text>
-<text class="spb26-svg-note" x="117" y="81">бонусами</text><text class="spb26-svg-note" x="117" y="95">Спасибо</text>
-</svg></div>
+<aside class="spb26-promo spb26-hero" data-spb26-active role="region" aria-label="Санкт-Петербург: до 65 процентов бонусами Спасибо за поездки в метро и автобусе номер 24 при оплате улыбкой. Предложение с условиями.">
+  <div class="spb26-text">
+    <span class="spb26-eyebrow">Петербург · до 31 января</span>
+    <h3>Проезд с улыбкой</h3>
+    <p class="spb26-lead">Метро и автобус №24</p>
+    <a class="spb26-action" href="#emp-cashback">Условия и бонусы <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="spb26-visual" aria-hidden="true">
+    <div class="spb26-halo"></div>
+    <svg class="spb26-scan-icon" viewBox="0 0 120 120" focusable="false">
+      <path d="M25 43V31q0-7 7-7h12 M76 24h12q7 0 7 7v12 M95 77v12q0 7-7 7H76 M44 96H32q-7 0-7-7V77"/>
+    </svg>
+    <span class="spb26-scan-beam"></span>
+    <span class="spb26-kpi"><span class="spb26-kpi-to">до</span>65<span class="spb26-kpi-percent">%</span></span>
+    <span class="spb26-kpi-label">БОНУСАМИ СПАСИБО</span>
+  </div>
 </aside>
         <p class="award-line">Сбер — «Лучший зарплатный онлайн-банк для корпоративных клиентов» по версии Frank RG, Frank Award 2026.</p>
         <a class="hero-cta" href="#pick">Подобрать ТОП фич для компании <span class="beta-chip" title="В режиме тестирования">Beta</span> →</a>
