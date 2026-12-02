@@ -831,6 +831,46 @@ footer.site p{margin:0}
 .szb-scenarios p{font-size:12px;margin:8px 0 0;color:#536b5d}
 .szb-archive-warning{padding:8px 11px;margin:10px 0;background:#fff4dd;border-left:3px solid #c79635;border-radius:6px;font-size:12px;color:#714e0c}
 
+
+/* SZB SPB 2026-12-02: short-lived, region-specific smile-to-pay promotion.
+   Does not alter payroll terms, picker ranking, or existing micro-banners. */
+.spb26-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(158px,210px);gap:12px;align-items:center;position:relative;overflow:hidden;background:linear-gradient(110deg,#0d3d30 0%,#086a4b 70%,#0e8065 100%);border:1px solid rgba(125,226,172,.44);border-radius:16px;padding:17px 18px;color:#f0fff6;isolation:isolate;box-shadow:0 12px 26px -22px #063e29}
+.spb26-promo::before{content:"";position:absolute;width:240px;height:240px;right:-84px;top:-92px;border:1px solid rgba(190,255,218,.18);border-radius:50%;pointer-events:none}
+.spb26-text{position:relative;z-index:1;min-width:0}
+.spb26-eyebrow{font:600 10px/1.4 var(--mono,monospace);color:#b6ffcf;letter-spacing:.08em;text-transform:uppercase}
+.spb26-promo h3{margin:6px 0 5px;font:700 clamp(17px,2vw,22px)/1.2 var(--body,sans-serif);color:#fff;letter-spacing:-.015em}
+.spb26-lead{margin:0;color:#e0f7e9;font-size:13.5px;line-height:1.45}
+.spb26-action{display:inline-flex;align-items:center;min-height:34px;margin-top:9px;padding:7px 11px;border-radius:9px;text-decoration:none;background:#e2ffdf;color:#13452f;font-size:12px;font-weight:700}
+.spb26-action:hover{background:#fff}
+.spb26-legal{display:block;margin-top:7px;color:#cae5d6;font-size:10.5px;line-height:1.38}
+.spb26-promo a:focus-visible{outline:3px solid #ffe48e;outline-offset:3px}
+.spb26-scene{min-width:0;position:relative;z-index:1}
+.spb26-scene svg{display:block;width:100%;height:auto;max-height:145px;overflow:visible}
+.spb26-scanline{animation:spb26-scan 6s ease-in-out infinite;transform-origin:46px 40px}
+.spb26-gate-arm{animation:spb26-gate 6s ease-in-out infinite;transform-origin:79px 95px}
+.spb26-number55,.spb26-number65{font:700 36px var(--body,sans-serif);fill:#f0fff6;opacity:0;animation:spb26-show55 6s ease-in-out infinite}
+.spb26-number65{font-size:31px;animation-name:spb26-show65}
+.spb26-svg-note{font:500 11px var(--body,sans-serif);fill:#c0ecd5}
+@keyframes spb26-scan{0%,5%{transform:translateY(-13px);opacity:0}12%,30%{opacity:1}38%,100%{transform:translateY(38px);opacity:0}}
+@keyframes spb26-gate{0%,27%,80%,100%{transform:rotate(0deg)}38%,62%{transform:rotate(-33deg)}}
+@keyframes spb26-show55{0%,26%{opacity:0;transform:translateY(8px)}32%,59%{opacity:1;transform:translateY(0)}65%,100%{opacity:0;transform:translateY(0)}}
+@keyframes spb26-show65{0%,57%{opacity:0;transform:translateY(8px)}65%,93%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+.spb26-hub{margin:1px 0 4px}
+.spb26-hero{margin-top:18px;max-width:680px}
+.spb26-detail{margin:18px 0 10px;padding:19px 21px;border:1px solid #b9ddc9;border-radius:15px;background:linear-gradient(110deg,#eaf8ed,#f7fbf8);color:#204d37}
+.spb26-detail h3{font-size:19px;line-height:1.3;color:#116245;margin:0 0 7px}
+.spb26-detail p{margin:7px 0;font-size:14px;line-height:1.55}
+.spb26-detail ul{padding-left:20px;margin:9px 0;font-size:14px;line-height:1.55}
+.spb26-links{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:10px}
+.spb26-links a{color:#09633f;font-weight:600;font-size:13px;text-underline-offset:3px}
+.spb26-detail .spb26-note{color:#526b5e;font-size:12px}
+.spb26-pick{margin-top:11px;padding:12px 14px;border-radius:10px;border-left:3px solid #0b8d59;background:#eaf8ee;font-size:13px;line-height:1.55;color:#214e35}
+.spb26-pick a{color:#086c44;font-weight:700}
+.spb26-pick[hidden],.spb26-promo[hidden],.spb26-detail[hidden]{display:none!important}
+@media(max-width:760px){.spb26-promo{grid-template-columns:minmax(0,1fr) 100px;padding:12px 13px;gap:5px}.spb26-promo h3{font-size:15px;line-height:1.25;margin:4px 0}.spb26-eyebrow{font-size:9px}.spb26-lead{font-size:11.5px;line-height:1.35}.spb26-legal{font-size:10px}.spb26-action{font-size:11px;padding:6px 9px;min-height:30px}.spb26-scene svg{max-height:115px}.spb26-hub{order:0;margin:0}.spb26-detail{padding:15px}}
+@media(max-width:345px){.spb26-promo{grid-template-columns:minmax(0,1fr) 84px}.spb26-lead{font-size:11px}.spb26-scene svg{max-height:90px}}
+@media(prefers-reduced-motion:reduce){.spb26-promo *, .spb26-promo *::before,.spb26-promo *::after{animation:none!important}.spb26-number55{opacity:1}.spb26-number65{opacity:0}}
+@media print{.spb26-promo,.spb26-detail,.spb26-pick{display:none!important}}
 </style>
 </head>
 <body>
@@ -883,6 +923,26 @@ footer.site p{margin:0}
   <div class="ring"><svg viewBox="0 0 108 108"><circle class="bgc" cx="54" cy="54" r="48"/><circle class="seg" cx="54" cy="54" r="48"/></svg><div class="lab"><span>01 / 04</span><span>02 / 04</span><span>03 / 04</span><span>04 / 04</span></div></div>
 </div>
 </div>
+      <!-- SZB-SPB-SMILE-2026 hub; temporary promotion, not a payroll condition -->
+<aside class="spb26-promo spb26-hub" data-spb26-active role="region" aria-label="Региональная акция: бонусы Спасибо за оплату улыбкой в транспорте Петербурга">
+  <div class="spb26-text"><span class="spb26-eyebrow">Санкт-Петербург · до 31.01.2027</span><h3>Проезд с улыбкой — до 65% бонусами Спасибо</h3>
+  <p class="spb26-lead"><b>55% по акции</b> в метро и автобусе №24; ещё до 10% — если доступна и выбрана категория «Транспорт».</p>
+  <a class="spb26-action" href="#emp-cashback">Как получить бонусы →</a>
+  <small class="spb26-legal">18+ · подходящая подписка/тариф · лимит по акции 55% — 500 бонусов/мес. · возможен досрочный конец.</small></div>
+  <div class="spb26-scene" aria-hidden="true"><svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs><linearGradient id="spb26glow-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#adffd0"/><stop offset="1" stop-color="#61dba4"/></linearGradient></defs>
+<circle cx="48" cy="39" r="29" fill="#14583f" stroke="url(#spb26glow-hub)" stroke-width="2"/>
+<path d="M38 36h1m18 0h1" stroke="#e0ffeb" stroke-width="4" stroke-linecap="round"/>
+<path d="M37 46Q48 58 59 46" stroke="#e0ffeb" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="spb26-scanline" d="M23 28h50" stroke="#a6ffd0" stroke-width="3" stroke-linecap="round"/>
+<path d="M18 93h60" stroke="#d2ffdd" stroke-width="5" stroke-linecap="round"/>
+<path d="M26 65v40M78 65v40" stroke="#7ee5ac" stroke-width="5" stroke-linecap="round"/>
+<path class="spb26-gate-arm" d="M78 95h36" stroke="#c7ffdb" stroke-width="5" stroke-linecap="round"/>
+<text class="spb26-number55" x="117" y="58">55%</text>
+<text class="spb26-number65" x="102" y="58">до 65%</text>
+<text class="spb26-svg-note" x="117" y="81">бонусами</text><text class="spb26-svg-note" x="117" y="95">Спасибо</text>
+</svg></div>
+</aside>
       <a class="hub-tile biz" href="#companies">
         <span class="hub-k">11 разделов</span>
         <span class="hub-h">Компании</span>
@@ -913,6 +973,26 @@ footer.site p{margin:0}
         <div class="eyebrow">Зарплатный проект Сбера · пакет продавца</div>
         <h1>Что продавать в зарплатном проекте</h1>
         <p class="lede">В колонке «Компании» — выгоды для руководителя и бухгалтерии, в колонке «Сотрудникам» — привилегии, которые получает каждый сотрудник. Каждая строка ведёт в раздел с условиями, цифрами и формулировкой для клиента.</p>
+        <!-- SZB-SPB-SMILE-2026 hero; temporary promotion, not a payroll condition -->
+<aside class="spb26-promo spb26-hero" data-spb26-active role="region" aria-label="Региональная акция: бонусы Спасибо за оплату улыбкой в транспорте Петербурга">
+  <div class="spb26-text"><span class="spb26-eyebrow">Санкт-Петербург · до 31.01.2027</span><h3>Проезд с улыбкой — до 65% бонусами Спасибо</h3>
+  <p class="spb26-lead"><b>55% по акции</b> в метро и автобусе №24; ещё до 10% — если доступна и выбрана категория «Транспорт».</p>
+  <a class="spb26-action" href="#emp-cashback">Как получить бонусы →</a>
+  <small class="spb26-legal">18+ · подходящая подписка/тариф · лимит по акции 55% — 500 бонусов/мес. · возможен досрочный конец.</small></div>
+  <div class="spb26-scene" aria-hidden="true"><svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs><linearGradient id="spb26glow-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#adffd0"/><stop offset="1" stop-color="#61dba4"/></linearGradient></defs>
+<circle cx="48" cy="39" r="29" fill="#14583f" stroke="url(#spb26glow-hero)" stroke-width="2"/>
+<path d="M38 36h1m18 0h1" stroke="#e0ffeb" stroke-width="4" stroke-linecap="round"/>
+<path d="M37 46Q48 58 59 46" stroke="#e0ffeb" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="spb26-scanline" d="M23 28h50" stroke="#a6ffd0" stroke-width="3" stroke-linecap="round"/>
+<path d="M18 93h60" stroke="#d2ffdd" stroke-width="5" stroke-linecap="round"/>
+<path d="M26 65v40M78 65v40" stroke="#7ee5ac" stroke-width="5" stroke-linecap="round"/>
+<path class="spb26-gate-arm" d="M78 95h36" stroke="#c7ffdb" stroke-width="5" stroke-linecap="round"/>
+<text class="spb26-number55" x="117" y="58">55%</text>
+<text class="spb26-number65" x="102" y="58">до 65%</text>
+<text class="spb26-svg-note" x="117" y="81">бонусами</text><text class="spb26-svg-note" x="117" y="95">Спасибо</text>
+</svg></div>
+</aside>
         <p class="award-line">Сбер — «Лучший зарплатный онлайн-банк для корпоративных клиентов» по версии Frank RG, Frank Award 2026.</p>
         <a class="hero-cta" href="#pick">Подобрать ТОП фич для компании <span class="beta-chip" title="В режиме тестирования">Beta</span> →</a>
         <a class="hero-cta alt" href="#calc">Посчитать выгоду для коллектива <span class="beta-chip" title="В режиме тестирования">Beta</span> →</a>
@@ -1505,6 +1585,21 @@ footer.site p{margin:0}
 <section class="view emp" id="emp-cashback" aria-labelledby="t-emp-cashback"><div class="wrap">
   <div class="crumbs"><a href="#home">← Главная</a><a class="tag" href="#employees">Сотрудникам</a><span>3 из 10</span></div>
   <div class="view-head"><div><h2 id="t-emp-cashback">Кешбэк СберСпасибо</h2><p class="intro">Новые получатели зарплаты на СберКарту получают СберПрайм Зарплатный: на одну категорию больше, чем у обычной карты. С зарплатой от 70 тысяч кешбэк на всё растёт до 1%, лимит до 5 000 бонусов.</p><p class="sec-meta"><span>Актуально на 19.11.2026</span><span>· обновлено 18.11.2026</span><span>· <button type="button" class="sec-src">источник ↓</button></span></p></div><div class="big">до 10%<small>в категориях повышенного кешбэка, категории выбираются каждый месяц</small></div></div>
+  <!-- SZB-SPB-SMILE-2026: regional, temporary, not tied to payroll status -->
+  <aside class="spb26-detail" data-spb26-active role="region" aria-label="Условия акции оплаты улыбкой в метро Санкт-Петербурга">
+    <span class="spb26-eyebrow" style="color:#08764b">Региональная акция · Санкт-Петербург · 01.12.2026—31.01.2027</span>
+    <h3>Метро и автобус №24: 55% бонусами Спасибо за разовый проезд</h3>
+    <p>При оплате через SberPay «Оплата улыбкой» — <b>55% бонусами Спасибо</b> за подходящую поездку. Дополнительно возможно <b>до 10%</b> по программе СберСпасибо при наличии и выборе категории «Транспорт»: в сумме <b>до 65%</b>. Категория не предоставляется всем автоматически.</p>
+    <ul>
+      <li>Участники — клиенты Сбера <b>от 18 лет</b> с подходящей картой/платёжным счётом, активной подпиской СберПрайм либо СберПрайм+ (или иным предусмотренным правилами тарифом), подключённой «Оплатой улыбкой», необходимыми биометрическими согласиями и регистрацией в СберСпасибо <b>до поездки</b>.</li>
+      <li>Только <b>разовые поездки</b> в метро Петербурга и автобусе <b>№24</b>. Проездные и абонементы на несколько поездок не участвуют.</li>
+      <li><b>Лимит по акции 55% — 500 бонусов на человека за календарный месяц.</b> Отдельные 10% регулируются правилами категории «Транспорт».</li>
+      <li>Поездки — по <b>31 января 2027 года включительно</b>, начисления — не позднее <b>5 февраля 2027 года</b>; акция может закончиться раньше при исчерпании бонусного фонда.</li>
+    </ul>
+    <p class="spb26-note">Акция не требует получения зарплаты в Сбере и не является постоянной привилегией зарплатного проекта. Доступность и условия проверьте перед предложением. Даты — московское время.</p>
+    <div class="spb26-links"><a href="https://digital.sber.ru/sberprime/static/pdf/spb_rules.pdf" target="_blank" rel="noopener noreferrer">Полные правила акции ↗</a><a href="https://www.sberbank.ru/ru/person/payments/sberpay/oplata-ulybkoi" target="_blank" rel="noopener noreferrer">Как подключить «Оплату улыбкой» ↗</a><a href="https://www.fontanka.ru/2026/12/01/76803360/?erid=2SDnjdrXAVr" target="_blank" rel="noopener noreferrer">Новость о запуске ↗</a></div>
+  </aside>
+
   <!-- SZB micro-banner v1.5: emp-cashback; decorative scene has no independent product claim -->
   <div class="sp-micro sp-micro--slate sp-micro--symbol" data-sp-section="emp-cashback" role="group" aria-label="Кратко о разделе: Покупки превращаются в бонусы">
     <div class="sp-copy"><span class="sp-kicker">ПРОГРАММА СБЕРСПАСИБО</span><div class="sp-headline">Покупки превращаются в бонусы</div><p class="sp-desc">Категории и лимиты — по правилам программы.</p></div>
@@ -1862,6 +1957,7 @@ footer.site p{margin:0}
           </select>
         </label>
         <p class="pick-note">Регион нужен для предложения региональных карт. Доступность пилотных предложений подтверждается отдельно.</p>
+        <aside class="spb26-pick" id="spb26-pick-note" hidden role="note"><b>СПб · временная возможность для сотрудников.</b> При оплате улыбкой в метро и автобусе №24 — 55% бонусами Спасибо по акции, возможно до 65% с доступной и выбранной категорией «Транспорт». 18+, действуют условия, лимит и срок до 31.01.2027. Не связано с обязательным переводом зарплаты. <a href="#emp-cashback">Подробности →</a></aside>
       </fieldset>
       <fieldset>
         <legend>6. Статус получателей зарплаты в Сбере</legend>
@@ -2732,6 +2828,29 @@ var UPDATES=[
   var b=document.createElement('span');b.className='sec-audit-note';b.textContent='· часть данных обновлена выборочно; условия проверяйте по источникам';
   meta.appendChild(b);
 });})();
+
+/* SZB SPB 2026-12-02: show temporary regional offer only during valid ride window
+   according to Moscow date, no URL override. Fund exhaustion still needs human check. */
+(function(){'use strict';
+  var nodes=Array.prototype.slice.call(document.querySelectorAll('[data-spb26-active]'));
+  var sel=document.getElementById('pick-region'),note=document.getElementById('spb26-pick-note');
+  function mosDate(){
+    try {var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var p={};parts.forEach(function(x){if(x.type==='year'||x.type==='month'||x.type==='day')p[x.type]=x.value});return p.year+'-'+p.month+'-'+p.day;}
+    catch(e){return new Date().toISOString().slice(0,10);}
+  }
+  function sync(){
+    var today=mosDate();
+    var campaignClosedEarly=false; // Switch to true only upon official fund-exhaustion announcement.
+    var active=!campaignClosedEarly&&today>='2026-12-01'&&today<='2027-01-31';
+    nodes.forEach(function(el){el.hidden=!active});
+    if(note)note.hidden=!(active&&sel&&sel.value==='spb');
+  }
+  if(sel)sel.addEventListener('change',sync);
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
+  window.setInterval(sync,900000);
+  sync();
+})();
 </script>
 </body>
 </html>
