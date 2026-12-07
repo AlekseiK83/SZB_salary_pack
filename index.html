@@ -918,6 +918,7 @@ footer.site p{margin:0}
 @media(max-width:1100px){#biz-preferences .dms26-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#biz-preferences .dms26-info{grid-template-columns:1fr 1fr}#biz-preferences .dms26-info p:last-child{grid-column:1/-1}}
 @media(max-width:580px){#biz-preferences .dms26{padding:14px;border-radius:14px}#biz-preferences .dms26-header{display:block}#biz-preferences .dms26-mark{display:inline-block;margin-top:11px}#biz-preferences .dms26-grid{grid-template-columns:1fr;gap:8px}#biz-preferences .dms26-card{padding:12px}#biz-preferences .dms26-icon{float:left;margin:0 10px 6px 0}#biz-preferences .dms26-card h4{padding-top:1px}#biz-preferences .dms26-card p{clear:both}#biz-preferences .dms26-info{display:block;padding:12px}#biz-preferences .dms26-info p+p{margin-top:10px}#biz-preferences .dms26-footer{display:block}#biz-preferences .dms26-source{display:inline-block;margin-top:11px}}
 </style>
+<!-- 1.6E technical hotfix: explicit 1C confirmation, archived search, Moscow expiry, afterprint cleanup. Product copy unchanged. -->
 </head>
 <body>
 
@@ -2056,7 +2057,7 @@ footer.site p{margin:0}
         <legend>7. Что известно о компании</legend>
         <div class="checks">
           <label><input type="checkbox" id="f-multibank" name="f" value="multibank"><span>Сотрудники получают зарплату в разных банках</span></label>
-          <label><input type="checkbox" id="f-1c" name="f" value="c1" checked><span>Бухгалтерия работает в 1С</span></label>
+          <label><input type="checkbox" id="f-1c" name="f" value="c1"><span>Бухгалтерия работает в 1С</span></label>
           <label><input type="checkbox" id="f-api" name="f" value="custom_api"><span>Нужна интеграция через API / собственная ERP</span></label>
           <label><input type="checkbox" id="f-business-card" name="f" value="business_card"><span>Компания использует бизнес-карту Сбера</span></label>
           <label><input type="checkbox" id="f-gig" name="f" value="gig"><span>Есть самозанятые или договоры ГПХ</span></label>
@@ -2330,10 +2331,13 @@ for(var k=0;k<6;k++){var y0=150+k*5,d='M0 '+y0;for(var x2=0;x2<=872;x2+=50)d+=' 
 })();
 
 
-/* 1.6D: current local date only. No URL-controlled clock. Idempotent refresh. */
+/* 1.6E: Moscow banking day (not viewer locale), no URL clock override. Idempotent refresh. */
 (function(){'use strict';
   var todayPrev='';
-  function todayString(){var d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+  function todayString(){
+    try{var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());var p={};parts.forEach(function(x){if(x.type==='year'||x.type==='month'||x.type==='day')p[x.type]=x.value});return p.year+'-'+p.month+'-'+p.day;}
+    catch(e){var d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');}
+  }
   function refresh(){
     var today=todayString();
     if(today===todayPrev)return;
@@ -2381,7 +2385,7 @@ for(var k=0;k<6;k++){var y0=150+k*5,d='M0 '+y0;for(var x2=0;x2<=872;x2+=50)d+=' 
     if(typeof window.SZB_CAL_REFRESH==='function')window.SZB_CAL_REFRESH();
   }
   var timer;
-  function schedule(){clearTimeout(timer);var now=new Date();var midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1);timer=setTimeout(function(){refresh();schedule()},Math.max(1000,midnight-now));}
+  function schedule(){clearTimeout(timer);timer=setTimeout(function(){refresh();schedule()},60000);}
   window.SZB_REFRESH_DATE=function(){refresh();schedule()};
   document.addEventListener('visibilitychange',function(){if(!document.hidden)window.SZB_REFRESH_DATE()});
   window.addEventListener('pageshow',window.SZB_REFRESH_DATE);
@@ -2608,7 +2612,7 @@ var UPDATES=[
   var btn=document.getElementById('srch-open'); if(!btn) return;
   var idx=null;
   function build(){
-    idx=[].slice.call(document.querySelectorAll('section.view')).map(function(v){
+    idx=[].slice.call(document.querySelectorAll('section.view')).filter(function(v){return !v.classList.contains('is-expired') && !v.hasAttribute('data-gone');}).map(function(v){
       var h=v.querySelector('h2'); var tag=v.querySelector('.crumbs .tag');
       var title=h?h.childNodes[0].textContent.trim():v.id;
       var parts=[].slice.call(v.querySelectorAll('.view-head p, .body')).map(function(e){var tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,arr=[];while((n=tw.nextNode()))arr.push(n.nodeValue);return arr.join(' ')});
@@ -2667,7 +2671,7 @@ var UPDATES=[
     var src=a.split(' ').map(function(p){return p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/е/g,'[её]')+'[A-Za-zА-Яа-яЁё0-9%]*'}).join('\\s');
     o=o.replace(new RegExp('(^|[^A-Za-zА-Яа-яЁё0-9])('+src+')','gi'),'$1<mark>$2</mark>')})});return o}
   function run(){
-    if(!idx) build();
+    build(); // Lifecycle can archive an offer after the previous search: index must reflect current status.
     var raw=q.value.trim(); list.innerHTML=''; items=[]; sel=0;
     if(raw.length<2){list.innerHTML='<li class="sr-empty">Введите хотя бы 2 символа. Ищет по всем разделам, возражениям и источникам.</li>';return}
     var nq=norm(raw).replace(/ +/g,' '), words=nq.trim().split(' ').filter(function(w){return w&&STOP.indexOf(' '+w+' ')<0});
@@ -2814,7 +2818,13 @@ var UPDATES=[
     var oc=document.getElementById('op-calc'); if(oc) oc.onclick=function(){window.CALC_PREFILL={n:{s:30,m:150,l:500,xl:1500}[size]||150,s:{p0:50000,p70:100000,p150:250000,p500:600000}[pay]||80000}};
     out._text=['ТОП фич для компании — '+prof.join(', '),'', 'Дата подготовки шпаргалки: '+new Date().toLocaleDateString('ru-RU')+'.', 'База сведений: 19.11.2026; выборочная проверка условий: 23.11.2026 (не полная верификация).', 'Важно: условия сверить по действующим тарифам и договору конкретного клиента.', ''].concat(top.map(function(x,i){return (i+1)+'. '+x.f.t0+' — '+x.d+(x.why.length?' Почему для них: '+x.why.join(', ')+'.':'')+' Сказать: '+x.say+(VERIFY[x.f.id]?' Проверить: '+VERIFY[x.f.id]:'')})).concat(specialToCheck.length?['','Проверить перед предложением:'].concat(specialToCheck.map(function(x){return '— '+x.f.t0+': индивидуальные условия и тариф проверить перед включением в предложение.'})):[]).concat(objs.length?[''].concat(['Отработка возражений:'],objs.map(function(k){return '— '+OB[k].t+' '+OB[k].a})):[]).concat(['','Важно обсудить с компанией:'],topics.map(function(w){return '— '+w})).join('\n');
     var top_=true; try{top_=window.self===window.top}catch(e){top_=false}
-    var pb=document.getElementById('op-print'); if(top_){pb.hidden=false;pb.onclick=function(){document.documentElement.classList.add('printing-pick');window.print();setTimeout(function(){document.documentElement.classList.remove('printing-pick')},500)}}
+    var pb=document.getElementById('op-print'); if(top_){pb.hidden=false;pb.onclick=function(){
+      var root=document.documentElement;root.classList.add('printing-pick');
+      var cleanup=function(){root.classList.remove('printing-pick');window.removeEventListener('afterprint',cleanup)};
+      window.addEventListener('afterprint',cleanup);
+      try{window.print()}catch(e){cleanup();}
+      setTimeout(cleanup,30000); // Fallback for browsers that do not emit afterprint.
+    }}
     document.getElementById('op-copy').onclick=function(){
       var msg=document.getElementById('op-msg'), t=out._text;
       var ok=function(){msg.textContent='Скопировано'}, fail=function(){var ta=document.createElement('textarea');ta.value=t;ta.className='op-ta';out.appendChild(ta);ta.select();msg.textContent='Выделено — нажмите «Копировать»'};
