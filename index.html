@@ -936,6 +936,26 @@ footer.site p{margin:0}
 .szb162-subnote a{color:#116244;font-weight:650;overflow-wrap:anywhere}
 @media(max-width:430px){.szb162-step--arrow{display:none}.szb162-steps{display:grid;grid-template-columns:1fr;gap:8px}.szb162-card h3{font-size:19px}.szb162-links{gap:8px}}
 @media print{.szb162-card,.szb162-subnote{break-inside:avoid;box-shadow:none;background:#fff}}
+
+/* SZB 1.6F.3: two newly available personal options, isolated to this section. */
+#biz-preferences .pref26-note{font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+#biz-preferences .pref26{background:linear-gradient(135deg,#ecf8f1,#fff 75%);border:1px solid #c7e2d1;border-radius:18px;min-width:0}
+#biz-preferences .pref26-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+#biz-preferences .pref26-top h3{margin:6px 0 8px;font-size:clamp(19px,2.3vw,26px);line-height:1.25}
+#biz-preferences .pref26-top p{margin:0;font-size:14px;color:var(--muted);max-width:65ch;line-height:1.55}
+#biz-preferences .pref26-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#126941;font-weight:700}
+#biz-preferences .pref26-status{padding:6px 11px;border-radius:999px;background:#d5f0df;color:#126d43;font-weight:750;font-size:12px;white-space:nowrap}
+#biz-preferences .pref26-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#biz-preferences .pref26-item{min-width:0;background:#fff;border:1px solid #d5e7db;border-radius:14px;padding:clamp(15px,2vw,21px);display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+#biz-preferences .pref26-item .pref26-symbol{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:#e0f5e7;color:#126b42;font-size:23px;line-height:1}
+#biz-preferences .pref26-item h4{margin:0;color:#173d2e;font-size:clamp(18px,2vw,22px);line-height:1.25}
+#biz-preferences .pref26-item p{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#biz-preferences .pref26-item .pref26-sub{color:#27804f;font-weight:750}
+#biz-preferences .pref26-item a{font-size:13px;font-weight:700;margin-top:auto;color:#126b42;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#biz-preferences .pref26-caution{font-size:13px;line-height:1.6;padding:13px 15px;border-left:3px solid #18894d;background:#f5faf7;border-radius:0 9px 9px 0;margin:15px 0 0;overflow-wrap:anywhere}
+#biz-preferences .pref26-caution a{color:#126b42;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){#biz-preferences .pref26-grid{grid-template-columns:1fr}#biz-preferences .pref26-top{flex-wrap:wrap;gap:10px}}
+@media print{#biz-preferences .pref26{break-inside:avoid}#biz-preferences .pref26-item{break-inside:avoid}}
 </style>
 <!-- 1.6E technical hotfix: explicit 1C confirmation, archived search, Moscow expiry, afterprint cleanup. Product copy unchanged. -->
 </head>
@@ -1084,7 +1104,7 @@ footer.site p{margin:0}
 </div>
 </div>
       <div class="stamp">
-        <div><b>Версия сайта: 1.6F.2, обновлена 16.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Два новых материала (1С/«Парус» и Литрес) дополнительно сверены 16.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
+        <div><b>Версия сайта: 1.6F.3, обновлена 17.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; раздел «Конструктор преференций» — 17.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
         <div>Ставки и тарифы меняются. Перед встречей сверьте цифры с действующими условиями.</div>
         <div class="upd-widget" data-upd></div>
         <div>Пометки у строк: <span class="flag">Пилот</span> — работает только на части территорий, <span class="flag">РГС · КСБ</span> — только для этих сегментов, <span class="flag new">Новое</span> — недавно запущенная опция.</div>
@@ -1341,7 +1361,7 @@ footer.site p{margin:0}
 
 <section class="view biz" id="biz-preferences" aria-labelledby="t-biz-preferences"><div class="wrap">
   <div class="crumbs"><a href="#home">← Главная</a><a class="tag" href="#companies">Компании</a><span>5 из 11</span></div>
-  <div class="view-head"><div><h2 id="t-biz-preferences">Конструктор преференций</h2><p class="intro">Компания сама выбирает в СберБизнесе, какие дополнительные опции и привилегии получат её сотрудники. Соцпакет собирается под задачи бизнеса.</p><p class="sec-meta"><span>База сведений на 19.11.2026</span><span>· обновлено 28.10.2026</span><span>· <button type="button" class="sec-src">источник ↓</button></span></p></div><div class="big">с 9.10<small>Конструктор выгод: бизнес-залы, ДМС, СберСпасибо 5%; скоро — телемедицина и образовательная платформа</small></div></div>
+  <div class="view-head"><div><h2 id="t-biz-preferences">Конструктор преференций</h2><p class="intro">Компания формирует в СберБизнесе набор дополнительных привилегий для сотрудников. Возможность предоставления и назначение персональных опций определяются условиями соглашения с банком.</p><p class="sec-meta"><span>База сведений на 19.11.2026</span><span>· опции сверены 17.12.2026</span><span>· <button type="button" class="sec-src">источник ↓</button></span></p></div><div class="big">Доступны<small>«Библиотека роста» и «Врачи онлайн» — персональные опции при назначении банком</small></div></div>
   <!-- SZB micro-banner v1.5: biz-preferences; decorative scene has no independent product claim -->
   <div class="sp-micro sp-micro--mint sp-micro--symbol" data-sp-section="biz-preferences" role="group" aria-label="Кратко о разделе: Соберите свой соцпакет">
     <div class="sp-copy"><span class="sp-kicker">КОНСТРУКТОР ПРЕФЕРЕНЦИЙ</span><div class="sp-headline">Соберите свой соцпакет</div><p class="sp-desc">Выбирайте опции под задачи команды.</p></div>
@@ -1355,11 +1375,13 @@ footer.site p{margin:0}
       <span class="chip">Подписка СберПрайм</span>
       <span class="chip">Сниженная ставка по кредиту наличными</span>
     </div></section>
-    <section class="panel"><h3>С 9 октября 2026 — Конструктор выгод <span class="flag new" data-new="2026-10-28">Новое</span></h3><div class="chips">
+    <section class="panel"><h3>Конструктор выгод — персональные привилегии <span class="flag new" data-new="2026-12-17">Обновлено</span></h3><div class="chips">
+      <span class="chip new">Библиотека роста · онлайн-курсы</span>
+      <span class="chip new">Врачи онлайн</span>
       <span class="chip new">Бизнес-залы</span>
       <span class="chip new">ДМС</span>
       <span class="chip new">СберСпасибо 5% в супермаркетах и на АЗС</span>
-    </div></section>
+    </div><p class="pref26-note">Опции группы 2 становятся доступными конкретному сотруднику после назначения банком и отображения в СберБанк Онлайн. Условия акции с бонусами СберСпасибо необходимо проверять отдельно.</p></section>
     <!-- DMS-2026-12-07: expanded source-backed benefit; no universal/free-coverage claim -->
     <section class="full panel dms26" aria-labelledby="dms26-title">
       <div class="dms26-header">
@@ -1402,18 +1424,35 @@ footer.site p{margin:0}
         <a class="dms26-source" href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod_dms.pdf" target="_blank" rel="noopener noreferrer">Программа страхования ДМС ↗</a>
       </div>
     </section>
-    <section class="full panel"><h3>Скоро на полке <span class="flag">Скоро</span></h3><div class="chips">
-      <span class="chip">Телемедицина</span>
-      <span class="chip">Электронная образовательная платформа</span>
-    </div></section>
-    <section class="full"><h3>Как использовать в разговоре</h3><ul class="ticks">
-      <li>Для собственника и HR это готовый инструмент удержания: привилегии выбираются в том же кабинете, где проходят выплаты.</li>
-      <li>Начните с вопроса, что компания уже даёт сотрудникам и чего не хватает, — и покажите, какие опции закрывают этот запрос.</li>
-      <li>Состав опций и их стоимость для конкретной компании уточняйте перед встречей.</li>
-    </ul></section>
-    <section class="full script"><span class="eyebrow">Формулировка для руководителя</span>«В СберБизнесе есть конструктор преференций: вы сами выбираете, что получат сотрудники, — подписку СберПрайм, сниженную ставку по кредиту, а с 9 октября в Конструкторе выгод ещё бизнес-залы, ДМС и 5% бонусами СберСпасибо в супермаркетах и на АЗС. Скоро появятся телемедицина и электронная образовательная платформа».</section>
+    <!-- SZB 1.6F.3: verified personal benefits, clauses 5.1 and 5.4 of official policy -->
+<section class="full panel pref26" aria-labelledby="pref26-title">
+  <div class="pref26-top"><div><span class="pref26-kicker">Персональные привилегии · доступны по условиям соглашения</span><h3 id="pref26-title">Ещё две возможности для команды</h3><p>Опции предусмотрены действующими условиями «Конструктора выгод». Предоставление конкретному сотруднику — после назначения банком.</p></div><span class="pref26-status">Доступны</span></div>
+  <div class="pref26-grid">
+    <article class="pref26-item" aria-labelledby="pref26-learn">
+      <span class="pref26-symbol" aria-hidden="true">◫</span>
+      <h4 id="pref26-learn">Библиотека роста</h4>
+      <p class="pref26-sub">Онлайн-курсы на платформе «Нетология»</p>
+      <p>Доступ к подборке обучающих курсов на платформе партнёра. Для начала использования сотрудник проходит авторизацию через Сбер ID и регистрацию у партнёра.</p>
+      <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf#page=10" target="_blank" rel="noopener noreferrer">Правила опции · п. 5.1 ↗</a>
+    </article>
+    <article class="pref26-item" aria-labelledby="pref26-health">
+      <span class="pref26-symbol" aria-hidden="true">✚</span>
+      <h4 id="pref26-health">Врачи онлайн</h4>
+      <p class="pref26-sub">Дистанционные медицинские консультации</p>
+      <p>Онлайн-консультации через СберЗдоровье для сотрудника, которому назначена опция, а также его детей от 1 года, не достигших 18 лет, при соблюдении условий программы. Вход через Сбер ID и регистрацию у партнёра.</p>
+      <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf#page=11" target="_blank" rel="noopener noreferrer">Правила опции · п. 5.4 ↗</a>
+    </article>
   </div>
-  <p class="src">Источники: внутренние документы банка (детали — у закреплённого МЗП/СЗП); <a href="https://digital.sber.ru/ru/inform" target="_blank" rel="noopener noreferrer">раздел документов «Конструктор выгод» на сайте Сбера</a>. Акценты ДМС — по представленным материалам и <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod_dms.pdf" target="_blank" rel="noopener noreferrer">программе страхования</a>.</p>
+  <p class="pref26-caution"><strong>Важно для оформления:</strong> наличие опции в каталоге не гарантирует её назначение всем сотрудникам. <strong>Количество, состав, стоимость и условия предоставления</strong> для конкретной компании уточняйте у закреплённого <strong>КМ и/или МЗП/СЗП</strong>; доступность получателю проверяется в СберБанк Онлайн. <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf#page=6" target="_blank" rel="noopener noreferrer">Официальные условия · п. 3.3 ↗</a></p>
+</section>
+    <section class="full"><h3>Как использовать в разговоре</h3><ul class="ticks">
+      <li>Для собственника и HR это инструмент формирования дополнительного соцпакета: корпоративные опции обсуждаются в СберБизнесе, а персональные привилегии назначаются в соответствии с условиями банка.</li>
+      <li>Начните с вопроса, что компания уже даёт сотрудникам и чего не хватает, — и покажите, какие опции закрывают этот запрос.</li>
+      <li>Количество, состав, стоимость и условия опций для конкретной компании уточняйте у закреплённого КМ и/или МЗП/СЗП. Не обещайте автоматическое предоставление всем сотрудникам.</li>
+    </ul></section>
+    <section class="full script"><span class="eyebrow">Формулировка для руководителя</span>«В СберБизнесе можно сформировать дополнительный пакет привилегий для сотрудников. Среди действующих персональных опций «Конструктора выгод» — бизнес-залы, ДМС, «Библиотека роста» с курсами Нетологии и «Врачи онлайн» от СберЗдоровья. Бонусы СберСпасибо предоставляются по условиям соответствующей акции. Количество и условия опций для вашей компании мы уточним у закреплённого КМ и/или МЗП/СЗП; конкретному сотруднику привилегия становится доступна после назначения банком».</section>
+  </div>
+  <p class="src">Источники: <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf" target="_blank" rel="noopener noreferrer">тарифы и условия «Конструктора выгод» (09.09.2026–31.12.2029)</a>, пп. 3.1.2, 3.3, 5.1 и 5.4. Детали корпоративного соглашения, количество и условия опций — у закреплённого КМ и/или МЗП/СЗП; <a href="https://digital.sber.ru/ru/inform" target="_blank" rel="noopener noreferrer">официальный перечень документов Сбера</a>. Дополнительные подробности ДМС — по <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod_dms.pdf" target="_blank" rel="noopener noreferrer">программе страхования</a> (сверять актуальную редакцию).</p>
   <div class="fb-box" hidden><span class="fb-q">Раздел полезен?</span><button type="button" class="fb-b" data-v="up"><span aria-hidden="true">👍</span> Да</button><button type="button" class="fb-b" data-v="down"><span aria-hidden="true">👎</span> Нет</button><div class="fb-more" hidden><label class="vh" for="fb-biz-preferences">Что улучшить в разделе</label><textarea id="fb-biz-preferences" maxlength="500" placeholder="Что улучшить? Необязательно. Без данных клиентов и сотрудников"></textarea><div><button type="button" class="fb-b" data-act="send">Отправить</button></div></div><span class="fb-msg" role="status"></span></div>
   <nav class="pager" aria-label="Соседние разделы"><a href="#biz-cards"><span>Назад</span>← Выпуск карт</a><a href="#biz-citycard"><span>Дальше</span>Карта жителя →</a></nav>
 </div></section>
@@ -2262,13 +2301,14 @@ footer.site p{margin:0}
     
   </div>
 
-  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.6F от 08.12.2026. База условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
+  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.6F.3 от 17.12.2026. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
 <section class="full szb162-card" aria-labelledby="szb162-src-title">
- <div class="szb162-eyebrow">Проверено по открытым источникам · 16.12.2026</div>
- <h3 id="szb162-src-title">Источники новых материалов 1.6F.2</h3>
+ <div class="szb162-eyebrow">Новые материалы сверены · 16–17.12.2026</div>
+ <h3 id="szb162-src-title">Источники новых материалов 1.6F.2–1.6F.3</h3>
  <p><b>Импорт реквизитов:</b> <a href="https://www.sberbank.ru/ru/s_m_business/news_salary/article?blockID=3c9f1b0a-f551-4244-b945-dc5fae755e3e&amp;lang=ru&amp;newsID=093dfe5e-68f5-40f3-b68f-599cf1f248fb&amp;regionID=77&amp;type=NEWS" target="_blank" rel="noopener noreferrer">новость от 11.12.2026 ↗</a> · <a href="https://www.sberbank.ru/help/business/sbbol/salary/cards/100833" target="_blank" rel="noopener noreferrer">инструкция СберБизнеса ↗</a>.</p>
+ <p><b>«Конструктор выгод», «Библиотека роста» и «Врачи онлайн»:</b> <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf" target="_blank" rel="noopener noreferrer">официальные условия, разделы 3 и 5</a>; сверка 17.12.2026. Корпоративная доступность и назначение — по соглашению с банком.</p>
  <p><b>Литрес:</b> <a href="https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&amp;lang=ru&amp;newsID=e21a983a-bd44-485c-80f1-0c70c155a259&amp;regionID=77&amp;type=NEWS" target="_blank" rel="noopener noreferrer">новость от 05.11.2026 ↗</a> · <a href="https://www.sberbank.ru/sberprime/static/pdf/services_conditions.pdf" target="_blank" rel="noopener noreferrer">правила подписки ↗</a>.</p>
- <p class="szb162-note">Эта дата относится только к двум новым материалам. Исторические продуктовые тарифы и индивидуальные условия из других разделов релизом 1.6F.2 повторно не подтверждаются.</p>
+ <p class="szb162-note">Сверка 16.12 касается материалов про 1С/«Парус» и Литрес, а 17.12 — персональных привилегий «Библиотека роста» и «Врачи онлайн». Исторические продуктовые тарифы и индивидуальные условия в других разделах этим релизом повторно не подтверждаются.</p>
 </section>
 
     <section><h3>Источники</h3><ul class="ticks">
@@ -2314,7 +2354,7 @@ footer.site p{margin:0}
   <a href="#objections" data-tab="obj"><span class="tb-dot obj"></span>Возражения</a>
 </nav>
 
-<footer class="site"><div class="wrap"><p class="disc">Неофициальный материал, собран из информации в открытых источниках. Это информационное саммари по продуктам и услугам Сбера для сотрудников банка; для передачи клиентам используйте только утверждённые формы офферов и презентаций. Не является публичной офертой. ПАО Сбербанк, генеральная лицензия Банка России № 1481. Актуальные условия — на <a href="https://www.sberbank.ru" target="_blank" rel="noopener">sberbank.ru</a>.</p><p>Пакет продавца · Зарплатный проект Сбера · версия 1.6F.2 (16.12.2026) · база сведений 19.11.2026 · новые материалы проверены 16.12.2026 · <a href="#updates">Обновления</a> · <a href="#sources">Источники</a></p></div></footer>
+<footer class="site"><div class="wrap"><p class="disc">Неофициальный материал, собран из информации в открытых источниках. Это информационное саммари по продуктам и услугам Сбера для сотрудников банка; для передачи клиентам используйте только утверждённые формы офферов и презентаций. Не является публичной офертой. ПАО Сбербанк, генеральная лицензия Банка России № 1481. Актуальные условия — на <a href="https://www.sberbank.ru" target="_blank" rel="noopener">sberbank.ru</a>.</p><p>Пакет продавца · Зарплатный проект Сбера · версия 1.6F.3 (17.12.2026) · база основных сведений 19.11.2026 · новые материалы выборочно проверены 16–17.12.2026 · <a href="#updates">Обновления</a> · <a href="#sources">Источники</a></p></div></footer>
 
 <script>/* r25: анимация в шапке — кольца, волны, масштаб, пауза вне экрана */
 (function(){var hs=document.querySelectorAll('.hero-anim');if(!hs.length)return;
@@ -2602,6 +2642,7 @@ for(var k=0;k<6;k++){var y0=150+k*5,d='M0 '+y0;for(var x2=0;x2<=872;x2+=50)d+=' 
    Как добавить запись: допишите объект в начало массива UPDATES.
    d — дата (ГГГГ-ММ-ДД), tag — раздел, t — заголовок, href — ссылка на раздел, x — короткое пояснение. */
 var UPDATES=[
+ {d:'2026-12-17',tag:'Компании · обновление',t:'«Библиотека роста» и «Врачи онлайн» — доступны',href:'#biz-preferences',x:'Ранее анонсированные опции перенесены в действующий перечень «Конструктора выгод». Назначаются банком при выполнении условий персональных привилегий группы 2; количество и условия для компании — у КМ и/или МЗП/СЗП. Официальные правила — в разделе.'},
  {d:'2026-12-16',tag:'Компании · новость',t:'Реквизиты из СберБизнеса — в 1С и «Парус»',href:'#biz-sberbusiness',x:'Новость Сбера от 11.12.2026: выгрузка XML-файла реквизитов сотрудников и импорт в поддерживаемые конфигурации 1С/«Парус». Это не отправка самой ведомости из 1С в банк. Инструкция и первоисточник — в разделе.'},
  {d:'2026-12-16',tag:'Сотрудникам · новость',t:'Литрес в СберПрайме: книги и аудиокниги',href:'#emp-partners',x:'Новость Сбера от 05.11.2026: сервис доступен с подходящей подпиской СберПрайм; версия 6 и платный каталог имеют ограничения. Официальные условия и ссылка — в разделе партнёрских сервисов.'},
  {d:'2026-12-08',tag:'Релиз-кандидат',t:'1.6F: согласованные уточнения и даты проверки',href:'#sources',x:'Разделены версия сайта и дата сверки открытых источников; уточнены кредитная карта, вклад, СберМобайл, зарплатные реквизиты и архивная акция. Индивидуальные условия не объявляются проверенными.'},
@@ -2881,7 +2922,7 @@ var UPDATES=[
     h+='<div class="op-actions"><a href="#calc" id="op-calc" class="op-calc">Посчитать выгоду для коллектива →</a><button type="button" id="op-copy">Скопировать текстом</button><button type="button" id="op-print" hidden>Печать / PDF</button><span id="op-msg" role="status"></span></div>';
     out.innerHTML=h;
     var oc=document.getElementById('op-calc'); if(oc) oc.onclick=function(){window.CALC_PREFILL={n:{s:30,m:150,l:500,xl:1500}[size]||150,s:{p0:50000,p70:100000,p150:250000,p500:600000}[pay]||80000}};
-    out._text=['ТОП фич для компании — '+prof.join(', '),'', 'Дата подготовки шпаргалки: '+new Date().toLocaleDateString('ru-RU')+'.', 'База сведений: 19.11.2026. Сверка открытых источников: 07.12.2026 (выборочная, не подтверждает все тарифы). Версия сайта: 1.6F от 08.12.2026.', 'Важно: условия сверить по действующим тарифам и договору конкретного клиента.', ''].concat(top.map(function(x,i){return (i+1)+'. '+x.f.t0+' — '+x.d+(x.why.length?' Почему для них: '+x.why.join(', ')+'.':'')+' Сказать: '+x.say+(VERIFY[x.f.id]?' Проверить: '+VERIFY[x.f.id]:'')})).concat(specialToCheck.length?['','Проверить перед предложением:'].concat(specialToCheck.map(function(x){return '— '+x.f.t0+': индивидуальные условия и тариф проверить перед включением в предложение.'})):[]).concat(objs.length?[''].concat(['Отработка возражений:'],objs.map(function(k){return '— '+OB[k].t+' '+OB[k].a})):[]).concat(['','Важно обсудить с компанией:'],topics.map(function(w){return '— '+w})).join('\n');
+    out._text=['ТОП фич для компании — '+prof.join(', '),'', 'Дата подготовки шпаргалки: '+new Date().toLocaleDateString('ru-RU')+'.', 'База сведений: 19.11.2026. Сверка открытых источников: 07.12.2026 (выборочная, не подтверждает все тарифы). Версия сайта: 1.6F.3 от 17.12.2026.', 'Важно: условия сверить по действующим тарифам и договору конкретного клиента.', ''].concat(top.map(function(x,i){return (i+1)+'. '+x.f.t0+' — '+x.d+(x.why.length?' Почему для них: '+x.why.join(', ')+'.':'')+' Сказать: '+x.say+(VERIFY[x.f.id]?' Проверить: '+VERIFY[x.f.id]:'')})).concat(specialToCheck.length?['','Проверить перед предложением:'].concat(specialToCheck.map(function(x){return '— '+x.f.t0+': индивидуальные условия и тариф проверить перед включением в предложение.'})):[]).concat(objs.length?[''].concat(['Отработка возражений:'],objs.map(function(k){return '— '+OB[k].t+' '+OB[k].a})):[]).concat(['','Важно обсудить с компанией:'],topics.map(function(w){return '— '+w})).join('\n');
     var top_=true; try{top_=window.self===window.top}catch(e){top_=false}
     var pb=document.getElementById('op-print'); if(top_){pb.hidden=false;pb.onclick=function(){
       var root=document.documentElement;root.classList.add('printing-pick');
