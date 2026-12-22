@@ -73,8 +73,15 @@ jobs:
           if duplicates: errors.append("Повторяющиеся id: " + ", ".join(duplicates[:10]))
           if len(re.findall(r"<section\b[^>]*class=\"[^\"]*\bview\b", html)) != 26:
               errors.append("Должно быть 26 разделов")
-          if html.count("class=\"sp-micro ") != 25:
-              errors.append("Должно быть 25 баннеров")
+          # 1.6F.4: сохранились 25 базовых микро-баннеров + 1 баннер СберАвто.
+          # Проверяем обе группы отдельно, чтобы не принять случайное добавление/удаление.
+          micro_blocks = re.findall(r"<div\b[^>]*class=\"sp-micro [^\"]*\"[^>]*>", html)
+          base_micro = [b for b in micro_blocks if "data-sp-section=\"szb164-auto\"" not in b]
+          sberauto_micro = [b for b in micro_blocks if "data-sp-section=\"szb164-auto\"" in b]
+          if len(base_micro) != 25 or len(sberauto_micro) != 1 or len(micro_blocks) != 26:
+              errors.append(f"Ожидалось 25 базовых + 1 баннер СберАвто; найдено {len(base_micro)} + {len(sberauto_micro)}")
+          if not re.search(r"<section\b[^>]*id=\"szb164-auto\"", html):
+              errors.append("Не найден раздел с новым баннером СберАвто")
           if "paket-prodavca-zp.pdf" not in html:
               errors.append("Отсутствует ссылка на PDF")
           if re.search(r"location\.search\.match\(/\[\?&\]today", html):
@@ -90,10 +97,20 @@ jobs:
               pdf = PdfReader(str(pdf_path))
               content = " ".join(page.extract_text() or "" for page in pdf.pages)
               annotations = sum(len(page.get("/Annots") or []) for page in pdf.pages)
-              if len(pdf.pages) != 4:
-                  errors.append("PDF должен содержать 4 страницы")
-              if "Редакция 24.11.2026" not in content:
-                  errors.append("PDF не соответствует согласованной редакции 24.11.2026")
+              # 1.6F.4: четыре прежние страницы + отдельное дополнение про СберАвто.
+              if len(pdf.pages) != 5:
+                  errors.append(f"PDF должен содержать 5 страниц (4 исходные + дополнение), сейчас {len(pdf.pages)}")
+              else:
+                  original_content = " ".join(page.extract_text() or "" for page in pdf.pages[:4])
+                  if "Редакция 24.11.2026" not in original_content:
+                      errors.append("Исходные 4 страницы PDF не соответствуют редакции 24.11.2026")
+                  appendix = pdf.pages[4].extract_text() or ""
+                  must_have = ("СберАвто", "ДО 1 МЛН", "3 000", "5 000", "28.02.2027")
+                  absent = [item for item in must_have if item not in appendix]
+                  if absent:
+                      errors.append("В PDF-дополнении СберАвто отсутствуют условия: " + ", ".join(absent))
+                  if len(pdf.pages[4].get("/Annots") or []) < 3:
+                      errors.append("В PDF-дополнении СберАвто должно быть не менее трёх ссылок на условия")
               if annotations < 4:
                   errors.append("PDF: менее 4 активных ссылок")
           except Exception as exc:
