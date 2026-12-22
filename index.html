@@ -956,6 +956,41 @@ footer.site p{margin:0}
 #biz-preferences .pref26-caution a{color:#126b42;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){#biz-preferences .pref26-grid{grid-template-columns:1fr}#biz-preferences .pref26-top{flex-wrap:wrap;gap:10px}}
 @media print{#biz-preferences .pref26{break-inside:avoid}#biz-preferences .pref26-item{break-inside:avoid}}
+
+/* SZB 1.6F.4: SberAuto offer — isolated, no external assets, visual only */
+#emp-partners .szb164-auto{grid-column:1/-1;min-width:0;border:1px solid #b7d5c8;border-radius:20px;background:linear-gradient(145deg,#f2faf5 0%,#fff 68%);box-shadow:0 14px 30px -28px #184c3a;margin:19px 0 22px;padding:clamp(13px,2.2vw,23px)}
+#emp-partners .szb164-eyebrow{font:600 11px/1.45 var(--mono);letter-spacing:.10em;text-transform:uppercase;color:#147750;margin:3px 0 7px}
+#emp-partners .szb164-title{font-size:clamp(21px,2.5vw,28px);line-height:1.22;letter-spacing:-.025em;color:#104836;margin:0 0 13px}
+#emp-partners .szb164-motion{min-height:154px;margin:0 0 16px;grid-template-columns:minmax(0,1fr) minmax(215px,42%);background:linear-gradient(118deg,#082c28,#0f6b50 75%,#137653)}
+#emp-partners .szb164-motion .sp-headline{max-width:23ch}
+#emp-partners .szb164-scene{width:100%;max-width:308px;height:124px;overflow:visible}
+#emp-partners .szb164-scene .szb164-road{stroke:rgba(194,255,225,.35);stroke-width:1.7;stroke-linecap:round}
+#emp-partners .szb164-scene .szb164-line{stroke:#c9ffe0;stroke-width:2;stroke-linecap:round;stroke-dasharray:16 18;opacity:.72;animation:szb164-road 3.8s linear infinite;animation-play-state:paused}
+#emp-partners .szb164-scene .szb164-vehicle{animation:szb164-cruise 4.6s ease-in-out infinite;animation-play-state:paused}
+#emp-partners .szb164-scene .szb164-wheel{transform-box:fill-box;transform-origin:center;animation:szb164-spin 3s linear infinite;animation-play-state:paused}
+#emp-partners .szb164-scene .szb164-coupon{transform-box:fill-box;transform-origin:center;animation:szb164-coupon 5.5s ease-in-out infinite;animation-play-state:paused}
+#emp-partners .szb164-motion.is-active .szb164-line,#emp-partners .szb164-motion.is-active .szb164-vehicle,#emp-partners .szb164-motion.is-active .szb164-wheel,#emp-partners .szb164-motion.is-active .szb164-coupon{animation-play-state:running}
+@keyframes szb164-road{from{stroke-dashoffset:0}to{stroke-dashoffset:-68}}
+@keyframes szb164-cruise{0%,100%{transform:translateX(-5px)}50%{transform:translateX(6px)}}
+@keyframes szb164-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes szb164-coupon{0%,16%,100%{transform:translateY(2px);opacity:.78}34%,75%{transform:translateY(-5px);opacity:1}}
+#emp-partners .szb164-offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#emp-partners .szb164-offer{min-width:0;background:#fff;border:1px solid #d3e5db;border-radius:14px;padding:17px 16px;box-shadow:0 2px 14px rgba(8,72,49,.035)}
+#emp-partners .szb164-offer--tire{border-color:#bad9c4;background:linear-gradient(155deg,#f7fcf8,#fff)}
+#emp-partners .szb164-offer-k{display:block;color:#37715a;text-transform:uppercase;letter-spacing:.07em;font:600 10px/1.4 var(--mono);margin-bottom:7px}
+#emp-partners .szb164-offer strong{display:block;color:#10553c;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.03em;margin-bottom:7px}
+#emp-partners .szb164-offer h4{margin:0 0 8px;color:#142f27;font-size:16px;line-height:1.35}
+#emp-partners .szb164-offer p{margin:7px 0;color:#405d52;font-size:13px;line-height:1.55}
+#emp-partners .szb164-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;counter-reset:szb164-step;margin:15px 0 11px;padding:0}
+#emp-partners .szb164-steps li{counter-increment:szb164-step;min-width:0;padding:13px 11px;border-radius:12px;background:#edf7f0;color:#34584b;font-size:12px;line-height:1.5}
+#emp-partners .szb164-steps li::before{content:counter(szb164-step);display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:#176d4d;color:#fff;font:bold 12px var(--mono);margin-right:7px;vertical-align:middle}
+#emp-partners .szb164-note{padding:11px 13px;border-left:3px solid #1b9060;border-radius:0 9px 9px 0;background:#eff8f2;color:#446658;font-size:12.5px;line-height:1.55;margin:12px 0}
+#emp-partners .szb164-links{display:flex;flex-wrap:wrap;gap:9px 16px;align-items:center;margin-top:13px}
+#emp-partners .szb164-links a{color:#106543;font-weight:650;font-size:13px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:720px){#emp-partners .szb164-motion{display:flex;flex-direction:column;gap:5px;padding:15px 16px 10px}#emp-partners .szb164-motion .sp-scene{height:110px;min-height:100px}#emp-partners .szb164-scene{height:115px}#emp-partners .szb164-offers{grid-template-columns:1fr}#emp-partners .szb164-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:350px){#emp-partners .szb164-steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#emp-partners .szb164-motion .szb164-line,#emp-partners .szb164-motion .szb164-vehicle,#emp-partners .szb164-motion .szb164-wheel,#emp-partners .szb164-motion .szb164-coupon{animation:none!important}}
+@media print{#emp-partners .szb164-motion{display:none!important}}
 </style>
 <!-- 1.6E technical hotfix: explicit 1C confirmation, archived search, Moscow expiry, afterprint cleanup. Product copy unchanged. -->
 </head>
@@ -1049,7 +1084,7 @@ footer.site p{margin:0}
         <a href="#bank-site">Сайт банка</a>
         <a href="paket-prodavca-zp.pdf" target="_blank" rel="noopener nofollow">Пакет продавца (PDF)</a>
       </nav>
-      <p class="hub-date">Кандидат 1.6F · подготовлен 08.12.2026 · условия по действующим тарифам</p>
+      <p class="hub-date">Версия сайта 1.6F.4 · 22.12.2026 · тарифы уточнять по действующим условиям</p>
     </section>
 
     <div class="hero">
@@ -1104,7 +1139,7 @@ footer.site p{margin:0}
 </div>
 </div>
       <div class="stamp">
-        <div><b>Версия сайта: 1.6F.3, обновлена 17.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; раздел «Конструктор преференций» — 17.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
+        <div><b>Версия сайта: 1.6F.4, обновлена 22.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; раздел «Конструктор преференций» — 17.12.2026; предложения СберАвто — 22.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
         <div>Ставки и тарифы меняются. Перед встречей сверьте цифры с действующими условиями.</div>
         <div class="upd-widget" data-upd></div>
         <div>Пометки у строк: <span class="flag">Пилот</span> — работает только на части территорий, <span class="flag">РГС · КСБ</span> — только для этих сегментов, <span class="flag new">Новое</span> — недавно запущенная опция.</div>
@@ -1146,7 +1181,7 @@ footer.site p{margin:0}
           <li><a href="#emp-credit"><span class="fig">−2 <small>п.п.</small></span><span><span class="tt">Кредиты и ипотека</span><span class="ds">Скидки к ставке, «Деньги до зарплаты», кредитная карта 120 дней без процентов</span></span><span class="go">→</span></a></li>
           <li><a href="#emp-savings"><span class="fig">12,65<small>%</small></span><span><span class="tt">Вклады и счета</span><span class="ds">Зарплатный Максимум и вся линейка сбережений</span></span><span class="go">→</span></a></li>
           <li data-until="2027-12-31" data-until-text="Акция СберМобайл «Для профессионалов» завершилась 31.12.2027. Актуальные условия — на sberbank.ru."><a href="#emp-mobile"><span class="fig">0 <small>₽/мес</small></span><span><span class="tt">СберМобайл</span><span class="ds">Тариф «Для профессионалов» бесплатно до 12 месяцев</span></span><span class="go">→</span></a></li>
-          <li><a href="#emp-partners"><span class="fig">−40<small>%</small></span><span><span class="tt">Скидки партнёров</span><span class="ds">СберЗдоровье, СберПраво, СитиДрайв и раздел «Для жизни»</span></span><span class="go">→</span></a></li>
+          <li><a href="#emp-partners"><span class="fig">−40<small>%</small></span><span><span class="tt">Скидки партнёров <span class="flag new" data-new="2026-12-22">Новое</span></span><span class="ds">Литрес, СберАвто: скидка на новое авто и шиномонтаж, СберЗдоровье и другие сервисы</span></span><span class="go">→</span></a></li>
           <li data-until="2026-11-30" data-until-text="Приём зарплатных зачислений для акции «185 млн бонусов» завершился 30.11.2026. Не предлагайте акцию клиентам — актуальные акции смотрите на sberbank.ru."><a href="#emp-promo"><span class="fig">185 <small>млн</small></span><span><span class="tt">Акция «185 млн бонусов»</span><span class="ds">1 000 победителей. Этап 2 — любое зарплатное зачисление с 1 по 30 ноября</span></span><span class="go">→</span></a></li>
           <li data-until="2027-02-28" data-until-text="Пилот бесплатного СберПрайм завершился 28.02.2027. Условия после пилота уточняйте у закреплённого МЗП/СЗП."><a href="#emp-premium"><span class="fig">150+ <small>тыс.</small></span><span><span class="tt">Высокий доход</span><span class="ds">Бесплатные СберПрайм (от 150 тыс. ₽) и СберПремьер (от 500 тыс. ₽), пока выполняется зарплатный критерий <span class="flag">Пилот</span></span></span><span class="go">→</span></a></li>
           <li><a href="#emp-switch"><span class="fig">3 <small>шага</small></span><span><span class="tt">Как перейти</span><span class="ds">Памятка сотруднику: QR, ИНН работодателя, отделение, заявление</span></span><span class="go">→</span></a></li>
@@ -1928,7 +1963,7 @@ footer.site p{margin:0}
 
 <section class="view emp" id="emp-partners" aria-labelledby="t-emp-partners"><div class="wrap">
   <div class="crumbs"><a href="#home">← Главная</a><a class="tag" href="#employees">Сотрудникам</a><span>7 из 10</span></div>
-  <div class="view-head"><div><h2 id="t-emp-partners">Скидки партнёров</h2><p class="intro">Скидки СберМобайл и СберЗдоровье подключаются в СберБанк Онлайн: «Профиль» → «Ваши привилегии». У СберПраво свои правила акции, у СитиДрайв — промокод.</p><p class="sec-meta"><span>База сведений на 19.11.2026</span><span>· обновлено 23.10.2026</span><span>· <button type="button" class="sec-src">источник ↓</button></span></p></div><div class="big">−40%<small>на подписку и налоговую декларацию в СберПраво</small></div></div>
+  <div class="view-head"><div><h2 id="t-emp-partners">Скидки партнёров</h2><p class="intro">Скидки СберМобайл и СберЗдоровье подключаются в СберБанк Онлайн: «Профиль» → «Ваши привилегии». У СберПраво свои правила акции, у СитиДрайв — промокод. Новое: специальные предложения СберАвто на покупку автомобиля и шиномонтаж (условия независимы).</p><p class="sec-meta"><span>База сведений на 19.11.2026</span><span>· СберАвто дополнено 22.12.2026</span><span>· <button type="button" class="sec-src">источник ↓</button></span></p></div><div class="big">−40%<small>на подписку и налоговую декларацию в СберПраво</small></div></div>
   <!-- SZB micro-banner v1.5: emp-partners; decorative scene has no independent product claim -->
   <div class="sp-micro sp-micro--slate sp-micro--symbol" data-sp-section="emp-partners" role="group" aria-label="Кратко о разделе: Больше поводов для выгоды">
     <div class="sp-copy"><span class="sp-kicker">ПАРТНЁРСКИЕ СЕРВИСЫ</span><div class="sp-headline">Больше поводов для выгоды</div><p class="sp-desc">Предложения доступны при выполнении условий.</p></div>
@@ -1946,6 +1981,61 @@ footer.site p{margin:0}
   <p class="szb162-note">Важны версия подписки и условия партнёра: по опубликованным правилам СберПрайм версии 6 имеет исключение. Упомянутый Сбером каталог сервиса из более чем 800 тыс. материалов <b>не означает</b> бесплатный доступ к любой платной книге. Литрес не является автоматической привилегией любой зарплатной карты.</p>
   <div class="szb162-links"><a href="https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&amp;lang=ru&amp;newsID=e21a983a-bd44-485c-80f1-0c70c155a259&amp;regionID=77&amp;type=NEWS" target="_blank" rel="noopener noreferrer">Новость Сбера ↗</a><a href="https://www.sberbank.ru/sberprime" target="_blank" rel="noopener noreferrer">Подписка СберПрайм ↗</a><a href="https://www.sberbank.ru/sberprime/static/pdf/services_conditions.pdf" target="_blank" rel="noopener noreferrer">Условия сервиса Литрес ↗</a></div>
 </section>
+
+<!-- SZB 1.6F.4: SberAuto salary privileges. Sources separated deliberately: car offer vs tire-service offer. Verified 22.12.2026. -->
+<section class="szb164-auto" aria-labelledby="szb164-auto-title" id="szb164-auto">
+  <div class="szb164-eyebrow">СберАвто · зарплатные привилегии · проверено 22.12.2026</div>
+  <h3 class="szb164-title" id="szb164-auto-title">Новый автомобиль и шиномонтаж — два отдельных предложения</h3>
+  <div class="sp-micro sp-micro--forest szb164-motion" data-sp-section="szb164-auto" role="group" aria-label="Иллюстрация: автомобиль и персональный промокод на шиномонтаж">
+    <div class="sp-copy"><span class="sp-kicker">ДЛЯ ЗАРПЛАТНЫХ КЛИЕНТОВ</span>
+      <div class="sp-headline">От выбора авто — к заботе о нём</div>
+      <p class="sp-desc">Специальные предложения через СберАвто. Условия скидок проверяются отдельно.</p>
+    </div>
+    <div class="sp-scene" aria-hidden="true">
+      <svg class="szb164-scene" viewBox="0 0 310 128" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
+        <defs><linearGradient id="szb164-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fff0"/><stop offset="1" stop-color="#89eeb9"/></linearGradient></defs>
+        <path class="szb164-road" d="M15 106H298"/><path class="szb164-line" d="M18 119H292"/>
+        <g class="szb164-vehicle">
+          <path d="M47 88L64 63Q75 44 97 44H169Q188 45 201 62L217 79H242Q255 79 260 91L261 99H35V91Q37 86 47 88Z" fill="url(#szb164-body)" stroke="#c9ffe0" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M76 63Q84 51 99 51H126V75H65Z" fill="#1b6a5d" stroke="#d3ffde" stroke-width="1.8"/>
+          <path d="M137 51H168Q182 52 195 75H137Z" fill="#1b6a5d" stroke="#d3ffde" stroke-width="1.8"/>
+          <path d="M36 89H51M238 89H260" stroke="#f5fff7" stroke-width="4" stroke-linecap="round"/>
+          <g class="szb164-wheel" stroke="#c9ffe0" stroke-width="2"><circle cx="91" cy="98" r="14" fill="#133e36" stroke-width="3"/><path d="M91 88v20M81 98h20"/></g>
+          <g class="szb164-wheel" stroke="#c9ffe0" stroke-width="2"><circle cx="209" cy="98" r="14" fill="#133e36" stroke-width="3"/><path d="M209 88v20M199 98h20"/></g>
+        </g>
+        <g class="szb164-coupon"><rect x="216" y="19" width="78" height="34" rx="9" fill="#e6ffed" stroke="#b1eacb"/><text x="255" y="34" fill="#126344" font-size="10" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">3 000 ₽</text><text x="255" y="45" fill="#33775c" font-size="7" font-family="Arial,sans-serif" text-anchor="middle">ШИНОМОНТАЖ</text></g>
+      </svg>
+    </div><span class="sp-qualifier">По правилам партнёров</span>
+  </div>
+  <div class="szb164-offers">
+    <article class="szb164-offer">
+      <span class="szb164-offer-k">Предложение 1 · покупка</span><strong>До 1 млн ₽</strong>
+      <h4>Скидка на новый автомобиль</h4>
+      <p>На официальной странице зарплатных привилегий Сбера заявлена скидка на новое авто <b>до 1 млн ₽</b> через СберАвто. Это максимальная заявленная выгода, <b>не гарантированная скидка на любую модель</b>. Марки, комплектации, наличие автомобилей и итоговую цену уточняйте в конкретном предложении дилера-партнёра.</p>
+      <p>Условия скидки на автомобиль — отдельное предложение. Не смешивайте его с правилами акции на шиномонтаж.</p>
+    </article>
+    <article class="szb164-offer szb164-offer--tire" data-until="2027-02-28" data-until-text="Акция СберАвто на шиномонтаж завершилась 28.02.2027. Новые участия недоступны; ранее выданные промокоды действуют в течение года с даты получения.">
+      <span class="szb164-offer-k">Предложение 2 · после покупки</span><strong>3 000 ₽</strong>
+      <h4>Скидка на шиномонтаж</h4>
+      <p>Разовая скидка на шиномонтаж <b>именно приобретённого нового автомобиля</b> после онлайн-бронирования и покупки через дилера-партнёра СберАвто. Акция действует <time datetime="2026-11-18">с 18.11.2026</time> по <time datetime="2027-02-28">28.02.2027</time> включительно (МСК).</p>
+      <p>Только для соответствующих правилам зарплатных клиентов от 18 лет. Территория акции — РФ, кроме ДНР, ЛНР, Запорожской и Херсонской областей. Скидка не суммируется с другими акциями на шиномонтаж.</p>
+    </article>
+  </div>
+  <h4 style="margin:13px 0 8px;color:#184b37;font-size:16px">Как получить 3 000 ₽ на шиномонтаж</h4>
+  <ol class="szb164-steps">
+    <li>Из раздела Сбера <b>«Выгода и привилегии»</b> перейти в СберАвто и авторизоваться.</li>
+    <li>В период акции забронировать <b>новый автомобиль</b> у дилера-партнёра с депозитом <b>5 000 ₽</b> и затем выкупить его.</li>
+    <li>В период акции через чат СберАвто отправить читаемые копии <b>договора купли-продажи</b> и <b>акта приёма-передачи</b> (все листы).</li>
+    <li>Получить персональный промокод в течение <b>10 рабочих дней</b> после получения документов и применить его в течение <b>1 года</b> к шиномонтажу купленного авто через СберАвто.</li>
+  </ol>
+  <p class="szb164-note"><b>Нюансы:</b> скидка — однократная; промокод именной, не передаётся. Если услуга стоит меньше 3 000 ₽, клиент оплачивает <b>1 ₽</b> (скидка равна цене минус 1 ₽). Промокод выдаётся после выполнения всех условий, а не сразу после внесения депозита. Сроки и правила могут обновляться организатором.</p>
+  <div class="szb164-links">
+    <a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Выгоды зарплатным клиентам ↗</a>
+    <a href="https://sberauto.com/skidka-na-shinomontazh-pri-pokupke-novogo-avto" target="_blank" rel="noopener noreferrer">Полные правила акции на шиномонтаж ↗</a>
+    <a href="https://sberauto.com/partners" target="_blank" rel="noopener noreferrer">Дилеры и СТО — партнёры ↗</a>
+  </div>
+</section>
+
 <div class="kb16c" data-kb16c-group="partners" role="region" aria-label="Образовательные и партнёрские возможности"><div class="kb16c-heading"><div><span class="kb16c-eyebrow">Дополнение к базе знаний · 1.6C</span><h3>Образовательные и партнёрские возможности</h3><p>Это дополнительные предложения, а не автоматические привилегии по любой зарплатной карте. Условия могут меняться.</p></div></div><div class="kb16c-grid"><article class="kb16c-offer" data-kb16c-id="C04" data-kb16c-status="review" data-kb16c-verified-at="2026-11-23" data-kb16c-valid-until="" data-kb16c-archive-text="Срок действия предложения истёк. Архивное описание." ><div class="kb16c-offer__body"><h4>Фоксфорд</h4><p>Зарплатным клиентам могут быть доступны специальные предложения образовательной платформы «Фоксфорд». Размер скидки и срок действия проверяйте на официальной странице привилегий.</p></div><div class="kb16c-offer__meta"><span class="kb16c-state kb16c-state--review">Условия уточняются</span><span>Проверка в исследовании: 23.11.2026</span><a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Источник ↗</a><span class="kb16c-validity">Действующие условия — по ссылке</span></div></article><article class="kb16c-offer" data-kb16c-id="C05" data-kb16c-status="review" data-kb16c-verified-at="2026-11-23" data-kb16c-valid-until="" data-kb16c-archive-text="Срок действия предложения истёк. Архивное описание." ><div class="kb16c-offer__body"><h4>Нетология</h4><p>Для зарплатных клиентов могут действовать специальные предложения образовательной платформы «Нетология». Текущий размер скидки и применимость уточняйте на официальной странице привилегий.</p></div><div class="kb16c-offer__meta"><span class="kb16c-state kb16c-state--review">Условия уточняются</span><span>Проверка в исследовании: 23.11.2026</span><a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Источник ↗</a><span class="kb16c-validity">Действующие условия — по ссылке</span></div></article><article class="kb16c-offer" data-kb16c-id="C06" data-kb16c-status="review" data-kb16c-verified-at="2026-11-23" data-kb16c-valid-until="" data-kb16c-archive-text="Срок действия предложения истёк. Архивное описание." ><div class="kb16c-offer__body"><h4>Алгоритмика</h4><p>В числе образовательных предложений могут быть программы «Алгоритмики», включая ознакомительные занятия. Наличие бесплатных форматов и условия уточняйте на странице привилегий.</p></div><div class="kb16c-offer__meta"><span class="kb16c-state kb16c-state--review">Условия уточняются</span><span>Проверка в исследовании: 23.11.2026</span><a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Источник ↗</a><span class="kb16c-validity">Действующие условия — по ссылке</span></div></article><article class="kb16c-offer" data-kb16c-id="C07" data-kb16c-status="review" data-kb16c-verified-at="2026-11-23" data-kb16c-valid-until="" data-kb16c-archive-text="Срок действия предложения истёк. Архивное описание." ><div class="kb16c-offer__body"><h4>СберСтрахование — онлайн-скрининг</h4><p>В составе партнёрских предложений может быть доступен онлайн-скрининг здоровья от СберСтрахования. Доступность и условия сервиса проверьте на странице привилегий.</p></div><div class="kb16c-offer__meta"><span class="kb16c-state kb16c-state--review">Условия уточняются</span><span>Проверка в исследовании: 23.11.2026</span><a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Источник ↗</a><span class="kb16c-validity">Действующие условия — по ссылке</span></div></article></div></div>
   <div class="body">
     <section><h3>Для зарплатных клиентов</h3><ul class="ticks">
@@ -1960,7 +2050,7 @@ footer.site p{margin:0}
       <li>Афиша: кешбэк до 40%. ЕАптека: до 5% за заказ. Отелло: до 15%.</li>
       <li>Whoosh: бесплатный старт и бонусы.</li>
     </ul></section>
-    <section class="full script"><span class="eyebrow">Формулировка для сотрудника</span>«В СберЗдоровье и СберПраво действуют специальные предложения на отдельные услуги — по правилам и промокодам; актуальность и применимость проверяем перед подключением. По СитиДрайв условия уточняем отдельно».</section>
+    <section class="full script"><span class="eyebrow">Формулировка для сотрудника</span>«Для зарплатных клиентов предусмотрены специальные предложения СберАвто: скидка до 1 млн ₽ на отдельные новые автомобили и отдельная акция — 3 000 ₽ на шиномонтаж после покупки через онлайн-бронирование СберАвто. Для шиномонтажа нужны депозит 5 000 ₽, выкуп авто и документы; предложение действует по 28.02.2027. Размер скидки на автомобиль и доступность проверяем у партнёра. В СберЗдоровье и СберПраво действуют специальные предложения на отдельные услуги — по правилам и промокодам; актуальность и применимость проверяем перед подключением. По СитиДрайв условия уточняем отдельно».</section>
   </div>
   <p class="src">Источник: материалы банка.</p>
   <div class="fb-box" hidden><span class="fb-q">Раздел полезен?</span><button type="button" class="fb-b" data-v="up"><span aria-hidden="true">👍</span> Да</button><button type="button" class="fb-b" data-v="down"><span aria-hidden="true">👎</span> Нет</button><div class="fb-more" hidden><label class="vh" for="fb-emp-partners">Что улучшить в разделе</label><textarea id="fb-emp-partners" maxlength="500" placeholder="Что улучшить? Необязательно. Без данных клиентов и сотрудников"></textarea><div><button type="button" class="fb-b" data-act="send">Отправить</button></div></div><span class="fb-msg" role="status"></span></div>
@@ -2301,14 +2391,16 @@ footer.site p{margin:0}
     
   </div>
 
-  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.6F.3 от 17.12.2026. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
+  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.6F.4 от 22.12.2026. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
 <section class="full szb162-card" aria-labelledby="szb162-src-title">
- <div class="szb162-eyebrow">Новые материалы сверены · 16–17.12.2026</div>
- <h3 id="szb162-src-title">Источники новых материалов 1.6F.2–1.6F.3</h3>
+ <div class="szb162-eyebrow">Новые материалы сверены · 16–22.12.2026</div>
+ <h3 id="szb162-src-title">Источники дополнений 1.6F.2–1.6F.4</h3>
+ <p><b>СберАвто (проверено 22.12.2026):</b> <a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" rel="noopener noreferrer" target="_blank">официальная страница зарплатных привилегий — скидка до 1 млн ₽ на новое авто ↗</a>; <a href="https://sberauto.com/skidka-na-shinomontazh-pri-pokupke-novogo-avto" rel="noopener noreferrer" target="_blank">правила скидки 3 000 ₽ на шиномонтаж ↗</a> (дополнительно сверено по PDF «new_pravila_sberauto_skidka_shinomontage.pdf», пункты 5, 8–13 и 21). Эти предложения самостоятельные; скидка на покупку не следует из PDF о шиномонтаже.</p>
+
  <p><b>Импорт реквизитов:</b> <a href="https://www.sberbank.ru/ru/s_m_business/news_salary/article?blockID=3c9f1b0a-f551-4244-b945-dc5fae755e3e&amp;lang=ru&amp;newsID=093dfe5e-68f5-40f3-b68f-599cf1f248fb&amp;regionID=77&amp;type=NEWS" target="_blank" rel="noopener noreferrer">новость от 11.12.2026 ↗</a> · <a href="https://www.sberbank.ru/help/business/sbbol/salary/cards/100833" target="_blank" rel="noopener noreferrer">инструкция СберБизнеса ↗</a>.</p>
  <p><b>«Конструктор выгод», «Библиотека роста» и «Врачи онлайн»:</b> <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf" target="_blank" rel="noopener noreferrer">официальные условия, разделы 3 и 5</a>; сверка 17.12.2026. Корпоративная доступность и назначение — по соглашению с банком.</p>
  <p><b>Литрес:</b> <a href="https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&amp;lang=ru&amp;newsID=e21a983a-bd44-485c-80f1-0c70c155a259&amp;regionID=77&amp;type=NEWS" target="_blank" rel="noopener noreferrer">новость от 05.11.2026 ↗</a> · <a href="https://www.sberbank.ru/sberprime/static/pdf/services_conditions.pdf" target="_blank" rel="noopener noreferrer">правила подписки ↗</a>.</p>
- <p class="szb162-note">Сверка 16.12 касается материалов про 1С/«Парус» и Литрес, а 17.12 — персональных привилегий «Библиотека роста» и «Врачи онлайн». Исторические продуктовые тарифы и индивидуальные условия в других разделах этим релизом повторно не подтверждаются.</p>
+ <p class="szb162-note">Сверка 16.12 касается 1С/«Парус» и Литрес, 17.12 — «Библиотеки роста» и «Врачей онлайн», 22.12 — предложений СберАвто. Исторические продуктовые тарифы и индивидуальные условия в других разделах этим релизом повторно не подтверждаются.</p>
 </section>
 
     <section><h3>Источники</h3><ul class="ticks">
@@ -2642,6 +2734,7 @@ for(var k=0;k<6;k++){var y0=150+k*5,d='M0 '+y0;for(var x2=0;x2<=872;x2+=50)d+=' 
    Как добавить запись: допишите объект в начало массива UPDATES.
    d — дата (ГГГГ-ММ-ДД), tag — раздел, t — заголовок, href — ссылка на раздел, x — короткое пояснение. */
 var UPDATES=[
+ {d:'2026-12-22',tag:'Сотрудникам · новое предложение',t:'СберАвто: скидка на новое авто и 3 000 ₽ на шиномонтаж',href:'#emp-partners',x:'На странице зарплатных привилегий Сбера заявлена скидка до 1 млн ₽ на отдельные новые автомобили. По отдельным правилам — скидка 3 000 ₽ на шиномонтаж после онлайн-бронирования и выкупа нового автомобиля (депозит 5 000 ₽, документы, промокод); срок акции до 28.02.2027. Два предложения не смешиваются.'},
  {d:'2026-12-17',tag:'Компании · обновление',t:'«Библиотека роста» и «Врачи онлайн» — доступны',href:'#biz-preferences',x:'Ранее анонсированные опции перенесены в действующий перечень «Конструктора выгод». Назначаются банком при выполнении условий персональных привилегий группы 2; количество и условия для компании — у КМ и/или МЗП/СЗП. Официальные правила — в разделе.'},
  {d:'2026-12-16',tag:'Компании · новость',t:'Реквизиты из СберБизнеса — в 1С и «Парус»',href:'#biz-sberbusiness',x:'Новость Сбера от 11.12.2026: выгрузка XML-файла реквизитов сотрудников и импорт в поддерживаемые конфигурации 1С/«Парус». Это не отправка самой ведомости из 1С в банк. Инструкция и первоисточник — в разделе.'},
  {d:'2026-12-16',tag:'Сотрудникам · новость',t:'Литрес в СберПрайме: книги и аудиокниги',href:'#emp-partners',x:'Новость Сбера от 05.11.2026: сервис доступен с подходящей подпиской СберПрайм; версия 6 и платный каталог имеют ограничения. Официальные условия и ссылка — в разделе партнёрских сервисов.'},
