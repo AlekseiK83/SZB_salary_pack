@@ -101,9 +101,21 @@ jobs:
               if len(pdf.pages) != 5:
                   errors.append(f"PDF должен содержать 5 страниц (4 исходные + дополнение), сейчас {len(pdf.pages)}")
               else:
-                  original_content = " ".join(page.extract_text() or "" for page in pdf.pages[:4])
-                  if "Редакция 24.11.2026" not in original_content:
-                      errors.append("Исходные 4 страницы PDF не соответствуют редакции 24.11.2026")
+                  # Keep PDF edition labels in sync with the actual site release.
+                  release = re.search(r"Версия сайта: ([0-9A-Za-z._-]+), обновлена (\d{2}\.\d{2}\.\d{4})", html)
+                  if not release:
+                      errors.append("Не удалось определить версию и дату сайта для сверки PDF")
+                  else:
+                      version, edition = release.groups()
+                      for page_number, page in enumerate(pdf.pages, 1):
+                          page_text = page.extract_text() or ""
+                          if "Версия " + version not in page_text or "Редакция " + edition not in page_text:
+                              errors.append(f"PDF: страница {page_number} должна показывать версию {version} и редакцию {edition}")
+                          if f"стр. {page_number} / {len(pdf.pages)}" not in page_text:
+                              errors.append(f"PDF: неверная нумерация страницы {page_number}")
+                      title = str((pdf.metadata or {}).get("/Title", ""))
+                      if version not in title or edition not in title:
+                          errors.append("PDF: версия или дата в свойствах файла не совпадает с сайтом")
                   appendix = pdf.pages[4].extract_text() or ""
                   must_have = ("СберАвто", "ДО 1 МЛН", "3 000", "5 000", "28.02.2027")
                   absent = [item for item in must_have if item not in appendix]
