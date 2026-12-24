@@ -134,6 +134,8 @@ jobs:
               sys.exit(1)
           print("Статическая проверка пройдена")
           '
+      - name: Проверить алгоритм подбора 1.7A
+        run: node .github/scripts/validate-pick.js index.html
       - name: Установить Chromium
         run: python -m playwright install --with-deps chromium
       - name: Проверить интерфейс Chromium
@@ -167,6 +169,46 @@ jobs:
                   assert page.locator("#onepage .op-top li").count() == 7
                   page.locator("#f-api").evaluate("(el) => { el.checked = false; el.dispatchEvent(new Event(\"change\", {bubbles:true})); }")
                   passed += 3
+                  # 1.7A: actual label interaction, goal limit, profile-bound confirmation, copy and mobile layout.
+                  page.locator("label").filter(has=page.locator("#pick-goal-accounting")).click()
+                  page.locator("label").filter(has=page.locator("#pick-goal-hr")).click()
+                  page.locator("label").filter(has=page.locator("#pick-goal-employee")).click()
+                  assert page.locator("#pick-goal-finance").is_disabled()
+                  assert page.locator("#pick-goal-count").inner_text() == "Выбрано 3 из 3"
+                  page.locator("label").filter(has=page.locator("#pick-goal-hr")).click()
+                  assert page.locator("#pick-goal-finance").is_enabled()
+                  page.locator("label").filter(has=page.locator("#f-api")).click()
+                  page.locator("label").filter(has=page.locator("#f-1c")).click()
+                  assert page.locator("#onepage .op-top [data-argument]").count() == 7
+                  assert page.locator("#onepage .op-top [data-argument=c1]").count() == 1
+                  assert page.locator("#onepage .op-top [data-argument=api]").count() == 1
+                  assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"Подбор: горизонтальная прокрутка {width}"
+                  page.locator("label").filter(has=page.locator("#rko-other")).click()
+                  page.locator("label").filter(has=page.locator("#f-multibank")).click()
+                  assert page.locator("#onepage .op-restrictions [data-argument=multi]").count() == 1
+                  page.locator("label").filter(has=page.locator("#f-verified-multi")).click()
+                  page.locator("label").filter(has=page.locator("#f-verified-rko")).click()
+                  page.locator("label").filter(has=page.locator("#pick-profile-known")).click()
+                  assert page.locator("#onepage .op-restrictions [data-argument=multi]").count() == 0
+                  page.locator("#pick-region").select_option("spb")
+                  assert not page.locator("#f-verified-multi").is_checked()
+                  assert not page.locator("#f-verified-rko").is_checked()
+                  assert not page.locator("#pick-profile-known").is_checked()
+                  assert page.locator("#onepage .op-restrictions [data-argument=multi]").count() == 1
+                  assert "заново" in page.locator("#pick-confirm-note").inner_text()
+                  copied = page.evaluate("document.getElementById(\"onepage\")._text")
+                  assert "Дополнительные аргументы" in copied and "Проверить перед предложением" in copied
+                  assert "https://alekseik83.github.io/SZB_salary_pack/#biz-anybank" in copied
+                  page.locator("#op-copy").click()
+                  page.wait_for_function("document.getElementById(\"op-msg\").textContent.length > 0")
+                  assert any(s in page.locator("#op-msg").inner_text() for s in ("Скопировано", "Выделено"))
+                  assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
+                  page.locator("#pick-form button[type=reset]").click()
+                  page.wait_for_function("document.getElementById(\"pick-goal-count\").textContent === \"Выбрано 0 из 3\"")
+                  assert not page.locator("#f-api").is_checked()
+                  assert not page.locator("#f-verified-multi").is_checked()
+                  assert page.locator("#onepage .op-top li").count() == 7
+                  passed += 26
                   page.evaluate("location.hash = \"calc\"; window.dispatchEvent(new Event(\"hashchange\"));")
                   page.locator("#cl-n").fill("0")
                   assert "Проверьте поля" in page.locator("#calc-out").inner_text()
@@ -204,6 +246,36 @@ jobs:
                   assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"Горизонтальная прокрутка {width}"
                   passed += 2
                   page.close()
+              # 1.7A: generate a real print PDF from an actual multi-block profile.
+              import io
+              from pypdf import PdfReader
+              paper = browser.new_page(viewport={"width": 1440, "height": 900}, timezone_id="Europe/Moscow")
+              paper.clock.install(time=datetime(2026, 12, 24, 9, tzinfo=timezone.utc))
+              paper.set_content(html, wait_until="load")
+              paper.evaluate("location.hash = \"pick\"; window.dispatchEvent(new Event(\"hashchange\"));")
+              paper.evaluate("""() => {
+                const f=document.getElementById("pick-form");
+                for (const id of ["rko-other","pay-4","f-multibank","f-1c","f-api","f-cash","pick-goal-accounting"]) document.getElementById(id).checked=true;
+                f.dispatchEvent(new Event("change",{bubbles:true}));
+              }""")
+              expected=paper.evaluate("document.getElementById(\"onepage\")._pickResult")
+              assert expected["pending"] and expected["pilots"] and expected["objections"] and expected["reserve"]
+              paper.evaluate("document.documentElement.classList.add(\"printing-pick\")")
+              rendered=PdfReader(io.BytesIO(paper.pdf(format="A4", print_background=True)))
+              page_texts=[" ".join((p.extract_text() or "").split()) for p in rendered.pages]
+              all_text=" ".join(page_texts)
+              assert all(page_texts), "Печать: пустая страница"
+              for phrase in ("Дополнительные аргументы", "Проверить перед предложением", "Пилотные предложения", "Отработка возражений", "Материалы для сотрудников"):
+                  assert phrase in all_text, f"Печать потеряла блок: {phrase}"
+              for argument in expected["top"]:
+                  assert argument["title"] in all_text, f"Печать потеряла аргумент: {argument}"
+              paper.evaluate("document.documentElement.classList.remove(\"printing-pick\")")
+              paper.locator("#op-example").click()
+              paper.wait_for_function("location.hash === \"#calc\"")
+              assert paper.locator("#cl-n").input_value() == str(expected["example"]["n"])
+              assert paper.locator("#cl-s").input_value() == str(expected["example"]["s"])
+              passed += 11
+              paper.close()
               # E02: даты тестируются через часы браузера, без URL-подмены ?today=.
               dates = browser.new_page(timezone_id="Europe/Moscow")
               dates.clock.install(time=datetime(2026, 11, 30, 12, tzinfo=timezone.utc))
