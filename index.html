@@ -296,11 +296,36 @@ footer.site{border-top:1px solid var(--line);padding-block:22px;font-size:13px;c
 @media (prefers-reduced-motion:reduce){.beta-badge i::after{animation:none}}
 @media (max-width:380px){.beta-badge{right:10px;font-size:9.5px;gap:6px;padding:5px 9px 5px 8px}}
 @media (max-width:860px){.pick{grid-template-columns:1fr}.pick-form{position:static}.op-grid{grid-template-columns:1fr}.onepage{padding:18px 16px}}
+/* 1.7A: new picker UI only */
+#pick .checks input:disabled+span{opacity:.55;cursor:not-allowed}
+#pick .op-profile-state{margin:6px 0 10px;color:var(--muted);font-size:13px;font-weight:600}
+#pick .op-goals,#pick .op-guide{font-size:14px;margin:12px 0;color:var(--muted)}
+#pick .op-label{font-size:12px;color:var(--biz);font-weight:600;margin:4px 0}
+#pick .op-check,#pick .op-next{font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+#pick .op-more ul,#pick .op-restrictions ul{display:grid;gap:10px;margin:8px 0 0;padding-left:18px}
+#pick .op-more li>div,#pick .op-restrictions li>div{font-size:13px;margin:3px 0}
+#pick .op-more h4{margin:0;color:var(--ink)}
+#pick .op-extra-title{margin-top:14px}
+#pick .op-employee{margin-top:18px}
+#pick .op-edition{font-size:12px;color:var(--muted);margin-top:18px;overflow-wrap:anywhere}
+#pick .op-calc-note{flex-basis:100%;font-size:13px;margin:0;color:var(--muted)}
+#pick .op-actions button{max-width:100%;white-space:normal}
+#pick .pick-form input:disabled+span{cursor:not-allowed}
+#pick .pick-form .checks label{min-width:0}
 @media print{
-  .printing-pick body *{visibility:hidden}
-  .printing-pick .onepage,.printing-pick .onepage *{visibility:visible}
-  .printing-pick .onepage{position:absolute;left:0;top:0;width:100%;border:0;padding:0}
-  .printing-pick .op-actions{display:none}
+  html.printing-pick body{background:#fff!important;padding:0!important}
+  html.printing-pick body::before{display:none!important}
+  html.printing-pick body>:not(main),html.printing-pick main>:not(#pick){display:none!important}
+  html.printing-pick #pick{display:block!important;margin:0;padding:0}
+  html.printing-pick #pick .wrap{max-width:none;width:auto;margin:0;padding:0}
+  html.printing-pick #pick .wrap>:not(.pick),html.printing-pick #pick .pick>:not(.onepage){display:none!important}
+  html.printing-pick #pick .pick,html.printing-pick #pick .op-top{display:block!important;margin:0}
+  html.printing-pick #pick .onepage{position:static!important;border:0;padding:0;width:auto;box-shadow:none}
+  html.printing-pick #pick .op-top li{break-inside:avoid;page-break-inside:avoid;margin:0 0 12px;display:block}
+  html.printing-pick #pick .op-n{float:left;margin-right:10px}
+  html.printing-pick #pick .op-top li:after{content:"";display:block;clear:both}
+  html.printing-pick #pick .op-more li,html.printing-pick #pick .op-restrictions li{break-inside:avoid}
+  html.printing-pick #pick .op-actions{display:none!important}
 }
 
 /* v1.1 — безопасные уточнения в существующем подборе, без новых страниц */
@@ -1008,7 +1033,7 @@ footer.site p{margin:0}
       <a href="#bank-site">Сайт банка</a>
       <a href="#sources">Источники</a>
       <button class="srch" type="button" id="srch-open" aria-label="Поиск по пакету" title="Поиск по пакету (клавиша /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <a class="pdf" href="paket-prodavca-zp.pdf?v=1.6G.2" target="_blank" rel="noopener nofollow">PDF · пакет продавца</a>
+      <a class="pdf" href="paket-prodavca-zp.pdf?v=1.7A" target="_blank" rel="noopener nofollow">PDF · пакет продавца</a>
     </nav>
   </div>
 </header>
@@ -1082,9 +1107,9 @@ footer.site p{margin:0}
       <nav class="hub-links" aria-label="Быстрые ссылки">
         <a href="#objections">Возражения</a>
         <a href="#bank-site">Сайт банка</a>
-        <a href="paket-prodavca-zp.pdf?v=1.6G.2" target="_blank" rel="noopener nofollow">Пакет продавца (PDF)</a>
+        <a href="paket-prodavca-zp.pdf?v=1.7A" target="_blank" rel="noopener nofollow">Пакет продавца (PDF)</a>
       </nav>
-      <p class="hub-date">Версия сайта 1.6G.2 · 23.12.2026 · тарифы уточнять по действующим условиям</p>
+      <p class="hub-date">Версия сайта 1.7A · 24.12.2026 · тарифы уточнять по действующим условиям</p>
     </section>
 
     <div class="hero">
@@ -1139,7 +1164,7 @@ footer.site p{margin:0}
 </div>
 </div>
       <div class="stamp">
-        <div><b>Версия сайта: 1.6G.2, обновлена 23.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; опции «Библиотека роста» и «Врачи онлайн» — 23.12.2026; предложения СберАвто — 22.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
+        <div><b>Версия сайта: 1.7A, обновлена 24.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; опции «Библиотека роста» и «Врачи онлайн» — 23.12.2026; предложения СберАвто — 22.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
         <div>Ставки и тарифы меняются. Перед встречей сверьте цифры с действующими условиями.</div>
         <div class="upd-widget" data-upd></div>
         <div>Пометки у строк: <span class="flag">Пилот</span> — работает только на части территорий, <span class="flag">РГС · КСБ</span> — только для этих сегментов, <span class="flag new">Новое</span> — недавно запущенная опция.</div>
@@ -2160,7 +2185,7 @@ footer.site p{margin:0}
 <!-- ============================ ПОДБОР ТОП-ФИЧ ============================ -->
 <section class="view neutral" id="pick" aria-labelledby="t-pick"><div class="wrap">
   <div class="crumbs"><a href="#home">← Главная</a><span class="tag">Подбор</span><span class="flag">Бета-версия</span></div>
-  <div class="view-head"><div><h2 id="t-pick">ТОП фич для компании</h2><p class="intro">Отметьте, что знаете о клиенте. Рядом (на телефоне — ниже) сразу соберётся шпаргалка для менеджера: какие возможности рассказать первыми, почему именно этой компании, что сказать и что важно обсудить с компанией.</p></div><div class="big">1 стр.<small>готовая шпаргалка к встрече</small></div></div>
+  <div class="view-head"><div><h2 id="t-pick">ТОП фич для компании</h2><p class="intro">Отметьте, что знаете о клиенте. Рядом (на телефоне — ниже) сразу соберётся шпаргалка для менеджера: какие возможности рассказать первыми, почему именно этой компании, что сказать и что важно обсудить с компанией.</p></div><div class="big">ТОП-7<small>аргументы к встрече</small></div></div>
   <!-- SZB micro-banner v1.5: pick; decorative scene has no independent product claim -->
   <div class="sp-micro sp-micro--slate sp-micro--flow" data-sp-section="pick" role="group" aria-label="Кратко о разделе: Рекомендации под клиента">
     <div class="sp-copy"><span class="sp-kicker">ПОДГОТОВКА К ВСТРЕЧЕ</span><div class="sp-headline">Рекомендации под клиента</div><p class="sp-desc">Профиль формирует список аргументов для обсуждения.</p></div>
@@ -2169,7 +2194,7 @@ footer.site p{margin:0}
   </div>
 
 
-  <p class="pick-status" role="note">Подбор основан на базе сведений 19.11.2026 и не проверяет тарифы в реальном времени. Условия, географию пилотов и доступность продуктов подтвердите перед предложением клиенту.</p>
+  <p class="pick-status" role="note">Подбор учитывает задачи и профиль компании, не проверяет тарифы в реальном времени. Начальные параметры — типовой пример. Условия, географию пилотов и доступность продуктов подтвердите перед предложением клиенту.</p>
   <div class="pick">
     <form class="pick-form" id="pick-form" autocomplete="off">
       <fieldset>
@@ -2248,13 +2273,33 @@ footer.site p{margin:0}
           <label><input type="checkbox" id="f-cmp" name="f" value="cmp"><span>Считают, что у сотрудников в другом банке условия лучше</span></label>
         </div>
       </fieldset>
+      <fieldset>
+        <legend>8. Что важно клиенту</legend>
+        <p class="pick-note">Выберите до трёх задач. Неотмеченная задача не считается исключённой.</p>
+        <div class="checks">
+          <label><input type="checkbox" name="goal" value="economy" id="pick-goal-economy"><span>Снижение расходов компании</span></label>
+          <label><input type="checkbox" name="goal" value="accounting" id="pick-goal-accounting"><span>Упрощение работы бухгалтерии</span></label>
+          <label><input type="checkbox" name="goal" value="hr" id="pick-goal-hr"><span>Найм и удержание сотрудников</span></label>
+          <label><input type="checkbox" name="goal" value="delivery" id="pick-goal-delivery"><span>Организация выдачи карт</span></label>
+          <label><input type="checkbox" name="goal" value="employee" id="pick-goal-employee"><span>Привлекательность зарплатного проекта</span></label>
+          <label><input type="checkbox" name="goal" value="finance" id="pick-goal-finance"><span>Финансирование бизнеса</span></label>
+          <label><input type="checkbox" name="goal" value="other" id="pick-goal-other"><span>Другая задача</span></label>
+        </div>
+        <p class="pick-note" id="pick-goal-count" role="status" aria-live="polite">Выбрано 0 из 3</p>
+      </fieldset>
+      <fieldset>
+        <legend>9. Уточнение профиля</legend>
+        <div class="checks"><label><input type="checkbox" name="profile_known" id="pick-profile-known" value="yes"><span>Основные параметры профиля уточнены у компании</span></label></div>
+        <p class="pick-note">При изменении параметров отметка сбрасывается. Для другой компании сбросьте анкету.</p>
+      </fieldset>
       <fieldset id="pick-verified-conditions">
-        <legend>8. Подтверждение специальных условий</legend>
-        <p class="pick-note">Отмечайте только после документальной проверки условий именно этой компании. Галочка не проверяет тариф автоматически и действует только в текущей анкете.</p>
+        <legend>10. Подтверждение специальных условий</legend>
+        <p class="pick-note">Отмечайте только после документальной проверки условий именно этой компании. Галочка не проверяет тариф автоматически. При изменении параметров профиля потребуется подтверждение заново.</p>
         <div class="checks">
           <label><input type="checkbox" id="f-verified-multi" name="confirmed" value="multi"><span>Мультиреестр: доступность и тариф подтверждены</span></label>
           <label><input type="checkbox" id="f-verified-rko" name="confirmed" value="rko"><span>Зарплатный договор без РКО в Сбере: условия подтверждены</span></label>
         </div>
+        <p class="pick-note" id="pick-confirm-note" role="status" aria-live="polite"></p>
       </fieldset>
       <p class="pick-note pick-important">Важно: неподтверждённые специальные условия и пилотные предложения не включаются в ТОП автоматически. Проверяйте доступность и тариф по договору.</p>
       <button type="reset" class="pick-reset" id="pick-reset">Сбросить</button>
@@ -2264,7 +2309,7 @@ footer.site p{margin:0}
       <!-- заполняется скриптом -->
     </article>
   </div>
-  <p class="src">Подбор строится по правилам, которые собраны из материалов пакета и открытых источников (22.10.2026). Это подсказка к встрече, а не расчёт условий: тарифы и условия для конкретного клиента подтверждайте по действующим документам. Для бюджетных организаций вопрос о расчётном счёте скрыт: у них лицевые счета в казначействе.</p>
+  <p class="src">Методика подбора 1.7A от 24.12.2026: сначала задачи клиента, затем профиль, затем базовые аргументы. Это подсказка к встрече, не официальный скоринг банка и не расчёт условий. Тарифы и условия для конкретного клиента подтверждайте по действующим документам. Для бюджетных организаций вопрос о расчётном счёте скрыт: у них лицевые счета в казначействе.</p>
   <div class="fb-box" hidden><span class="fb-q">Раздел полезен?</span><button type="button" class="fb-b" data-v="up"><span aria-hidden="true">👍</span> Да</button><button type="button" class="fb-b" data-v="down"><span aria-hidden="true">👎</span> Нет</button><div class="fb-more" hidden><label class="vh" for="fb-pick">Что улучшить в разделе</label><textarea id="fb-pick" maxlength="500" placeholder="Что улучшить? Необязательно. Без данных клиентов и сотрудников"></textarea><div><button type="button" class="fb-b" data-act="send">Отправить</button></div></div><span class="fb-msg" role="status"></span></div>
   <nav class="pager" aria-label="Соседние разделы"><a href="#home"><span>Назад</span>← Главная</a><a href="#calc"><span>Дальше</span>Выгода для коллектива →</a></nav>
 </div></section>
@@ -2395,7 +2440,7 @@ footer.site p{margin:0}
   <div class="panel" role="note" style="margin:16px 0"><h3>Вклады, СберПрайм и связь — сверка 23.12.2026</h3><p>У «Ключевого» подтверждена переменная формула, у «Лучшего % Золотого» — прекращение новых открытий. Ставки премиальных продуктов показаны через действующие условия. Лимит 15 млн ₽ проверяется по подходящему зарплатному счёту. У СберПрайма подтверждены месячная и годовая цены; пробный период зависит от предложения. Для связи подтверждены базовая плата 630 ₽, 50 ГБ и 300 минут.</p><p><a href="https://www.sberbank.ru/ru/person/contributions/deposits/vklad_kluchevoy" target="_blank" rel="noopener noreferrer">Ключевой</a> · <a href="https://www.sberbank.ru/ru/person/contributions/deposits/vklad/vklad_luchshiy_procent" target="_blank" rel="noopener noreferrer">Лучший %</a> · <a href="https://www.sberbank.ru/ru/person/contributions/deposits/luchshiy_procent_zolotoy" target="_blank" rel="noopener noreferrer">Лучший % Золотой</a> · <a href="https://www.sberbank.ru/ru/person/contributions/deposits/deposits_premium" target="_blank" rel="noopener noreferrer">Премиум</a> · <a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">зарплатные привилегии</a> · <a href="https://www.sberbank.ru/sberprime" target="_blank" rel="noopener noreferrer">СберПрайм</a> · <a href="https://sbermobile.ru/faq/tariffs/dlya_kogo_prednaznachen_tarif_dlya_vseh_.html" target="_blank" rel="noopener noreferrer">FAQ СберМобайла</a></p><p class="cap">Это выборочная сверка перечисленных возможностей. Даты базы и проверки остальных сведений сохранены.</p></div>
   <div class="panel" role="note" style="margin:16px 0"><h3>Заявления и расчётные листки — сверка 23.12.2026</h3><p>Банковский канал передачи заявления не заменяет требования работодателя к КЭДО. Для расчётных листков требуется согласие работника на передачу данных банку; при отсутствии надлежащего электронного порядка сохраняется бумажная выдача. Доступность сервиса и редакцию договора уточняйте для конкретной компании.</p><p><a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Цифровое заявление</a> · <a href="https://www.sberbank.ru/help/business/sbbol/salary/other_inform/100459" target="_blank" rel="noopener noreferrer">Инструкция по расчётным листкам</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/s_m_business/salary/uslovija_predostavlenija_uslug_28072026.pdf#page=27" target="_blank" rel="noopener noreferrer">Условия сервиса, приложение 4</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/a0a891ee650687026ef53d5d1194983419be6793/" target="_blank" rel="noopener noreferrer">ст. 136 ТК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/6dda95f9b6acf89a431a0737944b9443695b9df9/" target="_blank" rel="noopener noreferrer">ст. 22.1</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/f9c7ee89ea58b2910a7cfff23b04240bb094e871/" target="_blank" rel="noopener noreferrer">ст. 22.2</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/00a8ce6ce116fc26361a0c9a23eebf37074acf6e/" target="_blank" rel="noopener noreferrer">ст. 22.3</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/693c16ad10f7f494a958cb007737bd678c221d4c/" target="_blank" rel="noopener noreferrer">ст. 88 ТК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/6c94959bc017ac80140621762d2ac59f6006b08c/" target="_blank" rel="noopener noreferrer">ст. 9 152-ФЗ</a> · <a href="https://www.kontur-extern.ru/info/normativ/document/8/441238-pismo-mintruda-rf-ot-20-01-2023-n-14-6-oog-296?rangeId=6549927" target="_blank" rel="noopener noreferrer">позиция Минтруда от 20.01.2023</a>.</p></div>
   <div class="panel" role="note" style="margin:16px 0"><h3>Условия продуктов — сверка 23.12.2026</h3><p><a href="https://www.sberbank.ru/mmb/help/business/salary" target="_blank" rel="noopener noreferrer">СберБизнес без РКО</a> · <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf#page=10" target="_blank" rel="noopener noreferrer">ДМС: условия, п. 5.2</a> · <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod_dms.pdf" target="_blank" rel="noopener noreferrer">Программа ДМС</a> · <a href="https://www.sberbank.ru/mmb/help/business/sbbol/salary/self_employed/100460" target="_blank" rel="noopener noreferrer">НПД: инструкция</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/s_m_business/salary/uslovija_predostavlenija_uslug_28072026.pdf" target="_blank" rel="noopener noreferrer">Единый реестр</a> · <a href="https://www.sberbank.ru/ru/person/credits/money/credit_na_obrazovanie" target="_blank" rel="noopener noreferrer">Образовательный кредит</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener noreferrer">СберМобайл — условия банка</a> · <a href="https://sbermobile.ru/upload/dlya_prof_rules.pdf" target="_blank" rel="noopener noreferrer">Условия оператора</a> · <a href="https://sbermobile.ru/oferta/main/" target="_blank" rel="noopener noreferrer">Общие тарифные условия</a> · <a href="https://sbermobile.ru/mnp/" target="_blank" rel="noopener noreferrer">Удвоение трафика</a> · <a href="https://sbermobile.ru/faq/tariffs/ya-perenesu-nomer-budet-li-udvoenie-gb.html" target="_blank" rel="noopener noreferrer">Исключение тарифа «Для профессионалов»</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/pravila_citydrive_zp.pdf" target="_blank" rel="noopener noreferrer">СитиДрайв: правила акции до 31.12.2026 (МСК)</a>.</p><p>Специальный сценарий Мультиреестра без РКО и условия для отдельных сегментов подтверждайте у закреплённого менеджера. Правила СберМобайла и общие условия оператора расходятся по сроку подключения; после 31.12.2026 необходима дополнительная сверка. Архив акции СберСпасибо — <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/185bonus_zarplata.pdf" target="_blank" rel="noopener noreferrer">официальные правила</a>, не отчёт о фактических победителях или начислениях.</p></div>
-  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.6G.2 от 23.12.2026. Дата редакции показывает обновление материалов, а не повторную проверку всех тарифов. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
+  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.7A от 24.12.2026. Дата редакции показывает обновление материалов, а не повторную проверку всех тарифов. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
 <section class="full szb162-card" aria-labelledby="szb162-src-title">
  <div class="szb162-eyebrow">Новые материалы сверены · 16–23.12.2026</div>
  <h3 id="szb162-src-title">Источники новых возможностей</h3>
@@ -2450,7 +2495,7 @@ footer.site p{margin:0}
   <a href="#objections" data-tab="obj"><span class="tb-dot obj"></span>Возражения</a>
 </nav>
 
-<footer class="site"><div class="wrap"><p class="disc">Неофициальный материал, собран из информации в открытых источниках. Это информационное саммари по продуктам и услугам Сбера для сотрудников банка; для передачи клиентам используйте только утверждённые формы офферов и презентаций. Не является публичной офертой. ПАО Сбербанк, генеральная лицензия Банка России № 1481. Актуальные условия — на <a href="https://www.sberbank.ru" target="_blank" rel="noopener">sberbank.ru</a>.</p><p>Пакет продавца · Зарплатный проект Сбера · версия 1.6G.2 (23.12.2026) · база основных сведений 19.11.2026 · новые материалы выборочно проверены 16–23.12.2026 · <a href="#updates">Обновления</a> · <a href="#sources">Источники</a></p></div></footer>
+<footer class="site"><div class="wrap"><p class="disc">Неофициальный материал, собран из информации в открытых источниках. Это информационное саммари по продуктам и услугам Сбера для сотрудников банка; для передачи клиентам используйте только утверждённые формы офферов и презентаций. Не является публичной офертой. ПАО Сбербанк, генеральная лицензия Банка России № 1481. Актуальные условия — на <a href="https://www.sberbank.ru" target="_blank" rel="noopener">sberbank.ru</a>.</p><p>Пакет продавца · Зарплатный проект Сбера · версия 1.7A (24.12.2026) · база основных сведений 19.11.2026 · новые материалы выборочно проверены 16–23.12.2026 · <a href="#updates">Обновления</a> · <a href="#sources">Источники</a></p></div></footer>
 
 <script>/* r25: анимация в шапке — кольца, волны, масштаб, пауза вне экрана */
 (function(){var hs=document.querySelectorAll('.hero-anim');if(!hs.length)return;
@@ -2745,6 +2790,28 @@ for(var k=0;k<6;k++){var y0=150+k*5,d='M0 '+y0;for(var x2=0;x2<=872;x2+=50)d+=' 
    Как добавить запись: допишите объект в начало массива UPDATES.
    d — дата (ГГГГ-ММ-ДД), tag — раздел, t — заголовок, href — ссылка на раздел, x — короткое пояснение. */
 var UPDATES=[
+ {
+  "d": "2026-12-24",
+  "tag": "Подбор",
+  "t": "Аргументы по задачам конкретной компании",
+  "href": "#pick",
+  "x": "Укажите до трёх задач: подбор расставит аргументы по потребностям клиента, отдельно покажет вопросы и условия, которые нужно уточнить.",
+  "r": "1.7A"
+},
+ {
+  "d": "2026-12-24",
+  "tag": "Подбор",
+  "t": "Актуальные сценарии для встречи",
+  "href": "#pick",
+  "x": "В шпаргалке обновлены преференции, расчётные листки, выплаты самозанятым и условия работы с 1С; отмечено, что необходимо подтвердить перед предложением."
+},
+ {
+  "d": "2026-12-24",
+  "tag": "Подбор",
+  "t": "Готовая шпаргалка и переход к расчёту выгоды",
+  "href": "#pick",
+  "x": "В подборке видны причины выбора, следующие действия, резерв и вопросы. Их можно скопировать или распечатать; пример для калькулятора подставляется отдельно."
+},
  {
   "d":"2026-12-23",
   "tag":"Компании",
@@ -3107,7 +3174,7 @@ var UPDATES=[
   if(big) big.firstChild.nodeValue=dt(last).slice(0,5);
   if(list){
     var days={},order=[];UPDATES.forEach(function(u){if(!days[u.d]){days[u.d]=[];order.push(u.d)}days[u.d].push(u)});
-    list.innerHTML=order.map(function(d){return '<div class="upd-day"><h3>'+dt(d)+'</h3>'+days[d].map(function(u){return '<div class="upd-item"><span class="flag">'+esc(u.tag)+'</span><a href="'+u.href+'">'+esc(u.t)+'</a><p>'+esc(u.x)+'</p>'+(u.pdf?'<a class="upd-doc" href="paket-prodavca-zp.pdf?v=1.6G.2" target="_blank" rel="noopener noreferrer">Скачать PDF-пакет ↗</a>':'')+'</div>'}).join('')+'</div>'}).join('');
+    list.innerHTML=order.map(function(d){return '<div class="upd-day"><h3>'+dt(d)+'</h3>'+days[d].map(function(u){return '<div class="upd-item"><span class="flag">'+esc(u.tag)+'</span><a href="'+u.href+'">'+esc(u.t)+'</a><p>'+esc(u.x)+'</p>'+(u.pdf?'<a class="upd-doc" href="paket-prodavca-zp.pdf?v=1.7A" target="_blank" rel="noopener noreferrer">Скачать PDF-пакет ↗</a>':'')+'</div>'}).join('')+'</div>'}).join('');
   }
   // точки у строк главной: обновления за 14 дней
   var lim=new Date(last); lim.setDate(lim.getDate()-14);
@@ -3241,122 +3308,860 @@ var UPDATES=[
     if(e.key==='/'&&wrap.hidden&&!/input|textarea|select/i.test((e.target.tagName||''))){e.preventDefault();open()}
   });
 })();
-/* ===== Подбор ТОП-фич для компании ===== */
+/* ===== Подбор ТОП-фич для компании · 1.7A ===== */
 (function(){
-  var form=document.getElementById('pick-form'); if(!form) return;
-  var out=document.getElementById('onepage');
-  var D; try{D=JSON.parse(decodeURIComponent(escape(atob('eyJTRUciOnsia2V5Ijoi0JrRgNGD0L/QvdC10LnRiNC40Lkg0LHQuNC30L3QtdGBIiwia3NiIjoi0JrRgNGD0L/QvdGL0Lkg0Lgg0YHRgNC10LTQvdC40Lkg0LHQuNC30L3QtdGBICjQmtCh0JEpIiwibW1iIjoi0JzQsNC70YvQuSDQuCDQvNC40LrRgNC+0LHQuNC30L3QtdGBIiwiZ292Ijoi0JHRjtC00LbQtdGC0L3QsNGPINC+0YDQs9Cw0L3QuNC30LDRhtC40Y8iLCJza20iOiLQodCa0JwgKNC80LDRiNC40L3QvtGB0YLRgNC+0LXQvdC40LUpIn0sIlNJWkUiOnsicyI6ItC00L4gNTAg0YHQvtGC0YDRg9C00L3QuNC60L7QsiIsIm0iOiI1MOKAkzI1MCDRgdC+0YLRgNGD0LTQvdC40LrQvtCyIiwibCI6IjI1MOKAkzEwMDAg0YHQvtGC0YDRg9C00L3QuNC60L7QsiIsInhsIjoiMTAwMCsg0YHQvtGC0YDRg9C00L3QuNC60L7QsiJ9LCJQQVkiOnsicDAiOiLRgdGA0LXQtNC90Y/RjyDQl9CfINC00L4gNzAg0YLRi9GBLiDigr0iLCJwNzAiOiLRgdGA0LXQtNC90Y/RjyDQl9CfIDcw4oCTMTUwINGC0YvRgS4g4oK9IiwicDE1MCI6ItGB0YDQtdC00L3Rj9GPINCX0J8gMTUw4oCTNTAwINGC0YvRgS4g4oK9IiwicDUwMCI6ItGB0YDQtdC00L3Rj9GPINCX0J8g0L7RgiA1MDAg0YLRi9GBLiDigr0ifSwiRiI6W3siaWQiOiJ1bml2IiwicGluIjp0cnVlLCJ0MCI6ItCj0L3QuNCy0LXRgNGB0LDQu9GM0L3Ri9C5INC90LDQsdC+0YAg0LTQu9GPINC60LDQttC00L7Qs9C+INGB0L7RgtGA0YPQtNC90LjQutCwIiwiaHJlZiI6IiNlbXAtY2FyZCIsInciOlszLDMsMyw0LDRdLCJ0Ijp7InJldGFpbiI6MSwiaGlyZSI6MSwiY2FzaCI6MiwiY21wIjozLCJuZXdwYXkiOjF9LCJzYXkiOiLCq9ChINC/0LXRgNCy0L7QuSDQt9Cw0YDQv9C70LDRgtC+0Lkg0L3QsCDQutCw0YDRgtGDINCh0LHQtdGA0LAg0YHQvtGC0YDRg9C00L3QuNC6INC/0L7Qu9GD0YfQsNC10YIg0LHQtdGB0L/Qu9Cw0YLQvdC+0LUg0L7QsdGB0LvRg9C20LjQstCw0L3QuNC1INC4INGD0LLQtdC00L7QvNC70LXQvdC40Y8sINC/0L7QstGL0YjQtdC90L3Ri9C5INC60LXRiNCx0Y3QuiDQuCDRgdC60LjQtNC60Lgg0L/QviDQutGA0LXQtNC40YLQsNC8LCDQsCDQv9GA0Lgg0L/QtdGA0LXQvdC+0YHQtSDQvdC+0LzQtdGA0LAg4oCUINGB0LLRj9C30Ywg0LfQsCAwIOKCvcK7LiIsImQiOiLQkdC10YHQv9C70LDRgtC90L7QtSDQvtCx0YHQu9GD0LbQuNCy0LDQvdC40LUg0LrQsNGA0YLRiyDQuCDRg9Cy0LXQtNC+0LzQu9C10L3QuNGPLiDQndC+0LLRi9C8INC/0L7Qu9GD0YfQsNGC0LXQu9GP0Lwg0LfQsNGA0L/Qu9Cw0YLRiyDQvdCwINCh0LHQtdGA0JrQsNGA0YLRgyDigJQg0KHQsdC10YDQn9GA0LDQudC8INCX0LDRgNC/0LvQsNGC0L3Ri9C5OiA0INC60LDRgtC10LPQvtGA0LjQuCDQutC10YjQsdGN0LrQsCDQtNC+IDEwJSwg0LTQviAyIDAwMCDQsdC+0L3Rg9GB0L7QsiDQsiDQvNC10YHRj9GGOyDQu9GM0LPQvtGC0L3Ri9C5INC/0YDQvtCx0L3Ri9C5INC/0LXRgNC40L7QtCDQv9C+0LvQvdC+0Lkg0L/QvtC00L/QuNGB0LrQuCDQodCx0LXRgNCf0YDQsNC50LwgKNGD0YHQu9C+0LLQuNGPIOKAlCDQsiDQodCx0LXRgNCR0LDQvdC6INCe0L3Qu9Cw0LnQvSkuINCe0L/Qu9Cw0YLQsCDQltCa0KUg0LHQtdC3INC60L7QvNC40YHRgdC40LgsINGB0L3Rj9GC0LjQtSDQtNC+IDMwMCAwMDAg4oK9INCyINGB0YPRgtC60LgsINC/0LXRgNC10LLQvtC00Ysg0LrQu9C40LXQvdGC0LDQvCDQodCx0LXRgNCwINCx0LXQtyDQutC+0LzQuNGB0YHQuNC4INC00L4gMzAwIDAwMCDigr0g0LIg0LzQtdGB0Y/Rhi4g0KHQsdC10YDQnNC+0LHQsNC50LsgMCDigr0g0LTQviAxMiDQvNC10YHRj9GG0LXQsiDQv9GA0Lgg0L/QtdGA0LXQvdC+0YHQtSDQvdC+0LzQtdGA0LAg0Lgg0LXQttC10LzQtdGB0Y/Rh9C90L7QuSDQt9Cw0YDQv9C70LDRgtC1INC90LAg0LrQsNGA0YLRgyDQodCx0LXRgNCwLiDQodGC0LDQstC60LAg0L/QviDQutGA0LXQtNC40YLRgyDQvdC40LbQtSDQvdCwIDIg0L8u0L8uLCDQv9C+INC40L/QvtGC0LXQutC1IOKAlCDQvdCwIDEg0L8u0L8uLCDCq9CU0LXQvdGM0LPQuCDQtNC+INC30LDRgNC/0LvQsNGC0YvCuywg0LLQutC70LDQtCDCq9CX0LDRgNC/0LvQsNGC0L3Ri9C5INCc0LDQutGB0LjQvNGD0LzCuy4iLCJkNzAiOiLQkdC10YHQv9C70LDRgtC90L7QtSDQvtCx0YHQu9GD0LbQuNCy0LDQvdC40LUg0LrQsNGA0YLRiyDQuCDRg9Cy0LXQtNC+0LzQu9C10L3QuNGPLiDQndC+0LLRi9C8INC/0L7Qu9GD0YfQsNGC0LXQu9GP0Lwg0LfQsNGA0L/Qu9Cw0YLRiyDQvdCwINCh0LHQtdGA0JrQsNGA0YLRgyDigJQg0KHQsdC10YDQn9GA0LDQudC8INCX0LDRgNC/0LvQsNGC0L3Ri9C5OiA0INC60LDRgtC10LPQvtGA0LjQuCDQutC10YjQsdGN0LrQsCDQtNC+IDEwJSwg0L/RgNC4INC30LDRgNC/0LvQsNGC0LUg0L7RgiA3MCDRgtGL0YEuIOKCvSDigJQgMSUg0L3QsCDQstGB0ZEg0Lgg0LTQviA1IDAwMCDQsdC+0L3Rg9GB0L7QsiDQsiDQvNC10YHRj9GGOyDQu9GM0LPQvtGC0L3Ri9C5INC/0YDQvtCx0L3Ri9C5INC/0LXRgNC40L7QtCDQv9C+0LvQvdC+0Lkg0L/QvtC00L/QuNGB0LrQuCDQodCx0LXRgNCf0YDQsNC50LwgKNGD0YHQu9C+0LLQuNGPIOKAlCDQsiDQodCx0LXRgNCR0LDQvdC6INCe0L3Qu9Cw0LnQvSkuINCe0L/Qu9Cw0YLQsCDQltCa0KUg0LHQtdC3INC60L7QvNC40YHRgdC40LgsINGB0L3Rj9GC0LjQtSDQtNC+IDMwMCAwMDAg4oK9INCyINGB0YPRgtC60LgsINC/0LXRgNC10LLQvtC00Ysg0LrQu9C40LXQvdGC0LDQvCDQodCx0LXRgNCwINCx0LXQtyDQutC+0LzQuNGB0YHQuNC4INC00L4gMzAwIDAwMCDigr0g0LIg0LzQtdGB0Y/Rhi4g0KHQsdC10YDQnNC+0LHQsNC50LsgMCDigr0g0LTQviAxMiDQvNC10YHRj9GG0LXQsiDQv9GA0Lgg0L/QtdGA0LXQvdC+0YHQtSDQvdC+0LzQtdGA0LAg0Lgg0LXQttC10LzQtdGB0Y/Rh9C90L7QuSDQt9Cw0YDQv9C70LDRgtC1INC90LAg0LrQsNGA0YLRgyDQodCx0LXRgNCwLiDQodGC0LDQstC60LAg0L/QviDQutGA0LXQtNC40YLRgyDQvdC40LbQtSDQvdCwIDIg0L8u0L8uLCDQv9C+INC40L/QvtGC0LXQutC1IOKAlCDQvdCwIDEg0L8u0L8uLCDCq9CU0LXQvdGM0LPQuCDQtNC+INC30LDRgNC/0LvQsNGC0YvCuywg0LLQutC70LDQtCDCq9CX0LDRgNC/0LvQsNGC0L3Ri9C5INCc0LDQutGB0LjQvNGD0LzCuy4ifSx7ImlkIjoiZnJlZSIsInQwIjoi0JHQtdGB0L/Qu9Cw0YLQvdC+0LUg0LfQsNGH0LjRgdC70LXQvdC40LUg0LfQsNGA0L/Qu9Cw0YLRiyIsImQiOiLQl9Cw0YDQv9C70LDRgtCwINC90LAg0LrQsNGA0YLRiyDQodCx0LXRgNCwINC4INCy0YvQv9C70LDRgtGLINGB0LDQvNC+0LfQsNC90Y/RgtGL0Lwg4oCUINCx0LXQtyDQutC+0LzQuNGB0YHQuNC4LCDQvtGCIDEg0LzQuNC90YPRgtGLLCDQsiDRgtC+0Lwg0YfQuNGB0LvQtSDQsiDQstGL0YXQvtC00L3Ri9C1LiIsInNheSI6IsKr0JfQsNGH0LjRgdC70LXQvdC40LUg0LfQsNGA0L/Qu9Cw0YLRiyDQvdCwINC60LDRgNGC0Ysg0KHQsdC10YDQsCDQtNC70Y8g0LLQsNGBINCx0LXRgdC/0LvQsNGC0L3QvtC1IOKAlCDQuCDQsiDQsdGD0LTQvdC4LCDQuCDQsiDQstGL0YXQvtC00L3Ri9C1wrsuIiwiaHJlZiI6IiNiaXotbW9uZXkiLCJ3IjpbMiwzLDQsNCwzXSwidCI6eyJjYXNoIjozLCJuZXdwYXkiOjJ9fSx7ImlkIjoicmVxIiwidDAiOiLQoNC10LrQstC40LfQuNGC0Ysg0LjQtyDQodCx0LXRgNCR0LDQvdC6INCe0L3Qu9Cw0LnQvSDQv9C+IFFSINC40LvQuCDQmNCd0J0iLCJkIjoi0KHQvtGC0YDRg9C00L3QuNC6INGB0LDQvCDQvtGC0L/RgNCw0LLQu9GP0LXRgiDRgNC10LrQstC40LfQuNGC0Ysg0YDQsNCx0L7RgtC+0LTQsNGC0LXQu9GOINC40Lcg0L/RgNC40LvQvtC20LXQvdC40Y8uINCh0L/QvtGB0L7QsSDQv9C+INCY0J3QnSDigJQg0YHQvtCx0YHRgtCy0LXQvdC90LDRjyDRgNCw0LfRgNCw0LHQvtGC0LrQsCDQodCx0LXRgNCwLiIsInNheSI6IsKr0KHQvtCx0LjRgNCw0YLRjCDRgNC10LrQstC40LfQuNGC0Ysg0L3QtSDQv9GA0LjQtNGR0YLRgdGPOiDRgdC+0YLRgNGD0LTQvdC40Log0L7RgtC/0YDQsNCy0LjRgiDQuNGFINC40Lcg0L/RgNC40LvQvtC20LXQvdC40Y8g0L/QviDQstCw0YjQtdC80YMgUVIt0LrQvtC00YMg0LjQu9C4INCY0J3QnSDQutC+0LzQv9Cw0L3QuNC4wrsuIiwiaHJlZiI6IiNiaXotcmVxdWlzaXRlcyIsInciOlszLDQsNCwzLDNdLCJ0Ijp7ImwiOjEsInhsIjoxLCJzaXRlcyI6MSwiY2FzaCI6MSwibmV3cGF5IjoyfX0seyJpZCI6ImMxIiwidDAiOiLQktC10LTQvtC80L7RgdGC0Ywg0L/RgNGP0LzQviDQuNC3IDHQoSIsImQiOiLQoSAyMS4xMC4yMDI2INCy0LXQtNC+0LzQvtGB0YLRjCDRg9GF0L7QtNC40YIg0LIg0KHQsdC10YAg0L/RgNGP0LzQviDQuNC3INC40L3RgtC10YDRhNC10LnRgdCwIDHQoSAoMdChOtCU0LjRgNC10LrRgtCR0LDQvdC6KSwg0YHRgtCw0YLRg9GBINCy0L7Qt9Cy0YDQsNGJ0LDQtdGC0YHRjyDQsiAx0KE7INC/0YDQuNCy0YvRh9C90YvQuSDRgdC/0L7RgdC+0LEg4oCUINCy0YvQs9GA0YPQt9C60LAg0Lgg0LfQsNCz0YDRg9C30LrQsCDQsiDQodCx0LXRgNCR0LjQt9C90LXRgSDQt9CwIDPigJM0INC60LvQuNC60LAuIiwic2F5IjoiwqvQkdGD0YXQs9Cw0LvRgtC10YAg0L7RgtC/0YDQsNCy0LvRj9C10YIg0LLQtdC00L7QvNC+0YHRgtGMINC/0YDRj9C80L4g0LjQtyAx0KEg0Lgg0LLQuNC00LjRgiDRgdGC0LDRgtGD0YEg0LfQsNGH0LjRgdC70LXQvdC40Y8g0YLQsNC8INC20LXCuy4iLCJocmVmIjoiI2Jpei1zYmVyYnVzaW5lc3MiLCJ3IjpbMSwyLDMsMiwyXSwidCI6eyJjMSI6NX19LHsiaWQiOiJhcGkiLCJ0MCI6ItCY0L3RgtC10LPRgNCw0YbQuNGPINGH0LXRgNC10LcgU2JlciBBUEkiLCJkIjoi0JLRi9C/0YPRgdC6INC60LDRgNGCLCDQstC10LTQvtC80L7RgdGC0Lgg0Lgg0YHRgtCw0YLRg9GB0Ysg0YfQtdGA0LXQtyBBUEkg4oCUINC00LvRjyDRgdC+0LHRgdGC0LLQtdC90L3Ri9GFINGD0YfRkdGC0L3Ri9GFINGB0LjRgdGC0LXQvCDQuCDRhdC+0LvQtNC40L3Qs9C+0LLRi9GFINC/0YDQvtGG0LXRgdGB0L7Qsi4iLCJzYXkiOiLCq9CX0LDRgNC/0LvQsNGC0L3Ri9C5INC/0YDQvtGG0LXRgdGBINC80L7QttC90L4g0LLRgdGC0YDQvtC40YLRjCDQsiDQstCw0YjQuCDRgdC40YHRgtC10LzRiyDRh9C10YDQtdC3IFNiZXIgQVBJwrsuIiwiaHJlZiI6IiNiaXotc2JlcmJ1c2luZXNzIiwidyI6WzQsMiwwLDAsMV0sInQiOnsieGwiOjF9fSx7ImlkIjoibXVsdGkiLCJ0MCI6ItCc0YPQu9GM0YLQuNGA0LXQtdGB0YLRgCDigJQg0LfQsNGA0L/Qu9Cw0YLQsCDQsiDQu9GO0LHQvtC5INCx0LDQvdC6IiwiZCI6ItCS0YvQv9C70LDRgtGLINGB0L7RgtGA0YPQtNC90LjQutCw0Lwg0YHQviDRgdGH0LXRgtCw0LzQuCDQsiDRgNCw0LfQvdGL0YUg0LHQsNC90LrQsNGFINC+0LTQvdC40Lwg0YDQtdC10YHRgtGA0L7QvCDigJQg0L/RgNC4INC/0L7QtNGC0LLQtdGA0LbQtNC10L3QuNC4INC00L7RgdGC0YPQv9C90L7RgdGC0Lgg0L7Qv9GG0LjQuCDQtNC70Y8g0LrQvtC80L/QsNC90LjQuC4g0KHQv9C+0YHQvtCxINC+0YLQv9GA0LDQstC60Lgg0Lgg0YLQsNGA0LjRhCDRg9GC0L7Rh9C90Y/QudGC0LUg0YMg0LfQsNC60YDQtdC/0LvRkdC90L3QvtCz0L4g0JzQl9CfL9Ch0JfQny4iLCJzYXkiOiLCq9Ce0LTQuNC9INGA0LXQtdGB0YLRgCDQvdCwINCy0YHQtdGFINGB0L7RgtGA0YPQtNC90LjQutC+0LIsINC00LDQttC1INC10YHQu9C4INC+0L3QuCDQv9C+0LvRg9GH0LDRjtGCINC30LDRgNC/0LvQsNGC0YMg0LIg0YDQsNC30L3Ri9GFINCx0LDQvdC60LDRhS4g0KPRgdC70L7QstC40Y8g0Lgg0YLQsNGA0LjRhCDQtNC70Y8g0LLQsNGI0LXQuSDQutC+0LzQv9Cw0L3QuNC4INGPINC/0L7QtNGC0LLQtdGA0LbRgyDQtNC+INC/0L7QtNC/0LjRgdCw0L3QuNGPwrsuIiwiaHJlZiI6IiNiaXotYW55YmFuayIsInciOlsyLDIsMCwwLDBdLCJ0Ijp7Im11bHRpYmFuayI6NCwib3RoZXIiOjF9LCJuZWVkIjpbIm11bHRpYmFuayJdLCJzZWdzIjpbImtleSIsImtzYiJdfSx7ImlkIjoicmtvIiwidDAiOiLQl9Cw0YDQv9C70LDRgtC90YvQuSDQv9GA0L7QtdC60YIg0LHQtdC3INC/0LXRgNC10YXQvtC00LAg0L3QsCDQoNCa0J4iLCJkIjoi0KDQtdC10YHRgtGAINC30LDQs9GA0YPQttCw0LXRgtGB0Y8g0LIg0KHQsdC10YDQkdC40LfQvdC10YEsINC/0LvQsNGC0ZHQttC90L7QtSDQv9C+0YDRg9GH0LXQvdC40LUg0L3QsCDRgdGD0LzQvNGDINGA0LXQtdGB0YLRgNCwINC40LTRkdGCINC40Lcg0LHQsNC90LrQsCDQutC70LjQtdC90YLQsC4g0KLQsNGA0LjRhCAwJS4iLCJzYXkiOiLCq9Cg0LDRgdGH0ZHRgtC90YvQuSDRgdGH0ZHRgiDQvNC+0LbQvdC+INC+0LHRgdGD0LTQuNGC0Ywg0L7RgtC00LXQu9GM0L3Qvjog0YPRgtC+0YfQvdGOLCDQtNC+0YHRgtGD0L/QtdC9INC70Lgg0LLQsNGI0LXQuSDQutC+0LzQv9Cw0L3QuNC4INC30LDRgNC/0LvQsNGC0L3Ri9C5INC00L7Qs9C+0LLQvtGAINCx0LXQtyDRgdGH0ZHRgtCwINCyINCh0LHQtdGA0LUsINC4INCy0LXRgNC90YPRgdGMINGBINGD0YHQu9C+0LLQuNGP0LzQuMK7LiIsImhyZWYiOiIjYml6LWFueWJhbmsiLCJ3IjpbMSwxLDAsMCwwXSwidCI6eyJvdGhlciI6NX0sIm5lZWQiOlsib3RoZXIiXSwic2VncyI6WyJrZXkiLCJrc2IiXX0seyJpZCI6ImdpZyIsInQwIjoi0KHQsNC80L7Qt9Cw0L3Rj9GC0YvQtTogMCUg0Lgg0LDQstGC0L7Rg9C/0LvQsNGC0LAg0L3QsNC70L7Qs9CwIiwiZCI6ItCS0YvQv9C70LDRgtGLINGB0LDQvNC+0LfQsNC90Y/RgtGL0Lwg0LHQtdC3INC60L7QvNC40YHRgdC40LgsINCw0LLRgtC+0L/RgNC+0LLQtdGA0LrQsCDRgdGC0LDRgtGD0YHQsDsg0YfQtdC60Lgg0YTQvtGA0LzQuNGA0YPRjtGC0YHRjyDQsNCy0YLQvtC80LDRgtC40YfQtdGB0LrQuCwg0LXRgdC70Lgg0YHQsNC80L7Qt9Cw0L3Rj9GC0YvQuSDQt9Cw0YDQtdCz0LjRgdGC0YDQuNGA0L7QstCw0L0g0LIg0YHQtdGA0LLQuNGB0LUgwqvQodCy0L7RkSDQtNC10LvQvsK7OyDQv9C+INGD0LrQsNC30LDQvdC40Y4g0LrQu9C40LXQvdGC0LAg0LHQsNC90Log0YHQsNC8INGA0LDRgdGB0YfQuNGC0YvQstCw0LXRgiDQuCDRg9C/0LvQsNGH0LjQstCw0LXRgiDQndCf0JQuIiwic2F5IjoiwqvQodCw0LzQvtC30LDQvdGP0YLRi9C8INC/0LvQsNGC0LjRgtC1INCx0LXQtyDQutC+0LzQuNGB0YHQuNC4LCDRgdGC0LDRgtGD0YEg0LHQsNC90Log0L/RgNC+0LLQtdGA0LjRgiDRgdCw0LwsINCwINGD0L/Qu9Cw0YLRgyDQvdCw0LvQvtCz0LAg0LzQvtC20L3QviDQv9C+0YDRg9GH0LjRgtGMINCx0LDQvdC60YPCuy4iLCJocmVmIjoiI2Jpei1naWciLCJ3IjpbMSwxLDIsMCwwXSwidCI6eyJnaWciOjV9LCJuZWVkIjpbImdpZyJdfSx7ImlkIjoiZm9yZWlnbiIsInQwIjoi0JjQvdC+0YHRgtGA0LDQvdC90YvQtSDRgNCw0LHQvtGC0L3QuNC60LgiLCJkIjoi0JLRi9C/0LvQsNGC0Ysg0L3QtdGA0LXQt9C40LTQtdC90YLQsNC8INC/0L4g0JPQn9ClOiDQvdC1INGC0YDQtdCx0YPQtdGC0YHRjyDQstCw0LvRjtGC0L3Ri9C5INC60L7QvdGC0YDQvtC70Ywg0L/QviDQutCw0LbQtNC+0Lkg0L7RgtC00LXQu9GM0L3QvtC5INC+0L/QtdGA0LDRhtC40LguINCg0LDQsdC+0YLQsC7RgNGDLCDRhtC40YTRgNC+0LLQsNGPINC/0LvQsNGC0YTQvtGA0LzQsCDQvdCw0LnQvNCwINC40Lct0LfQsCDRgNGD0LHQtdC20LAsINC/0LDQutC10YIg0LzQuNCz0YDQsNC90YLQsC4g0JIg0KHQsNC90LrRgi3Qn9C10YLQtdGA0LHRg9GA0LPQtSDQuCDQm9C10L3QvtCx0LvQsNGB0YLQuCDigJQg0Y3Qu9C10LrRgtGA0L7QvdC90LDRjyDQutCw0YDRgtCwINGC0YDRg9C00L7QstC+0LPQviDQvNC40LPRgNCw0L3RgtCwICjQrdCa0KLQnCkg0L7RgiDQodCx0LXRgNCwLiIsInNheSI6IsKr0J/QviDQstGL0L/Qu9Cw0YLQsNC8INC40L3QvtGB0YLRgNCw0L3RhtCw0Lwg0L3QsCDQk9Cf0KUg0L3QtSDQvdGD0LbQtdC9INCy0LDQu9GO0YLQvdGL0Lkg0LrQvtC90YLRgNC+0LvRjCDQv9C+INC60LDQttC00L7QuSDQvtC/0LXRgNCw0YbQuNC4LCDQsCDRgSDQvdCw0LnQvNC+0Lwg0L/QvtC80L7QttC10YIg0KDQsNCx0L7RgtCwLtGA0YPCuy4iLCJocmVmIjoiI2Jpei1ociIsInciOlsxLDEsMSwwLDFdLCJ0Ijp7ImZvcmVpZ24iOjUsIm53IjoxfSwibmVlZCI6WyJmb3JlaWduIl19LHsiaWQiOiJjYXJkcyIsInQwIjoi0JLRi9C10LfQtNC90LDRjyDQstGL0LTQsNGH0LAg0LzQvtC80LXQvdGC0LDQu9GM0L3Ri9GFINC60LDRgNGCIiwiZCI6ItCX0LDRj9Cy0LrQsCDQsiDQodCx0LXRgNCR0LjQt9C90LXRgdC1LCDQstGL0LHQvtGAINC00L3RjyDQuCDQstGA0LXQvNC10L3QuCwg0LLRi9C00LDRh9CwINC90LAg0L/Qu9C+0YnQsNC00LrQtSDRgNC10LfQuNC00LXQvdGC0LDQvCDQuCDQvdC10YDQtdC30LjQtNC10L3RgtCw0LwuINChIDEyLjExLjIwMjYg0LfQsNGA0L/Qu9Cw0YLQvdGL0LUg0KHQsdC10YDQmtCw0YDRgtGLINCc0JjQoCDQstGL0L/Rg9GB0LrQsNGO0YLRgdGPINCyINC90L7QstC+0Lwg0LTQuNC30LDQudC90LUuIiwic2F5IjoiwqvQmtCw0YDRgtGLINC/0YDQuNCy0LXQt9GR0Lwg0Log0LLQsNC8INC90LAg0L/Qu9C+0YnQsNC00LrRgyDQsiDRg9C00L7QsdC90YvQuSDQtNC10L3RjMK7LiIsImhyZWYiOiIjYml6LWNhcmRzIiwidyI6WzMsMiwwLDIsM10sInQiOnsibCI6MSwieGwiOjIsInNpdGVzIjoyLCJjYXNoIjoyLCJtIjoxfX0seyJpZCI6InByZWYiLCJ0MCI6ItCa0L7QvdGB0YLRgNGD0LrRgtC+0YAg0L/RgNC10YTQtdGA0LXQvdGG0LjQuSIsImQiOiLQmtC+0LzQv9Cw0L3QuNGPINGB0LDQvNCwINCy0YvQsdC40YDQsNC10YIg0L/RgNC40LLQuNC70LXQs9C40Lgg0YHQvtGC0YDRg9C00L3QuNC60LDQvCDQsiDQodCx0LXRgNCR0LjQt9C90LXRgdC1OiDQv9Cw0LrQtdGC0YssINCh0LHQtdGA0J/RgNCw0LnQvCwg0YHQvdC40LbQtdC90L3QsNGPINGB0YLQsNCy0LrQsCDQv9C+INC60YDQtdC00LjRgtGDOyDRgSA5INC+0LrRgtGP0LHRgNGPINCyINCa0L7QvdGB0YLRgNGD0LrRgtC+0YDQtSDQstGL0LPQvtC0IOKAlCDQsdC40LfQvdC10YEt0LfQsNC70YssINCU0JzQoSwg0KHQsdC10YDQodC/0LDRgdC40LHQviA1JTsg0YHQutC+0YDQviDigJQg0YLQtdC70LXQvNC10LTQuNGG0LjQvdCwINC4INGN0LvQtdC60YLRgNC+0L3QvdCw0Y8g0L7QsdGA0LDQt9C+0LLQsNGC0LXQu9GM0L3QsNGPINC/0LvQsNGC0YTQvtGA0LzQsC4iLCJzYXkiOiLCq9Ch0L7RhtC/0LDQutC10YIg0LzQvtC20L3QviDRgdC+0LHRgNCw0YLRjCDRgdCw0LzQuNC8OiDQvtGCINCh0LHQtdGA0J/RgNCw0LnQvNCwINC00L4g0JTQnNChINC4INCx0LjQt9C90LXRgS3Qt9Cw0LvQvtCywrsuIiwiaHJlZiI6IiNiaXotcHJlZmVyZW5jZXMiLCJ3IjpbMyw0LDEsMCwxXSwidCI6eyJyZXRhaW4iOjMsImhpcmUiOjEsImNtcCI6Mn19LHsiaWQiOiJwaWxvdCIsInQwIjoi0J/QuNC70L7RgiDQtNC70Y8g0LLRi9GB0L7QutC40YUg0LfQsNGA0L/Qu9Cw0YI6INCx0LXRgdC/0LvQsNGC0L3Ri9C1INCh0LHQtdGA0J/RgNCw0LnQvCDQuCDQodCx0LXRgNCf0YDQtdC80YzQtdGAIiwiaHJlZiI6IiNlbXAtcHJlbWl1bSIsInciOlsxLDEsMSwwLDFdLCJ0Ijp7InMxNTAiOjMsInM1MDAiOjIsInRvcCI6Mn0sIm5lZWRBbnkiOlsiczE1MCIsInRvcCJdLCJzYXkiOiLCq9Ch0L7RgtGA0YPQtNC90LjQutCw0Lwg0YEg0LLRi9GB0L7QutC+0Lkg0LfQsNGA0L/Qu9Cw0YLQvtC5IOKAlCDQsdC10YHQv9C70LDRgtC90LDRjyDQv9C+0LTQv9C40YHQutCwINC40LvQuCDQv9GA0LXQvNC40LDQu9GM0L3QvtC1INC+0LHRgdC70YPQttC40LLQsNC90LjQtSwg0L/QvtC60LAg0LfQsNGA0L/Qu9Cw0YLQsCDQv9GA0LjRhdC+0LTQuNGCINC90LAg0LrQsNGA0YLRgyDQodCx0LXRgNCwwrsuIiwiZCI6ItCf0LjQu9C+0YIg0LTQvtGB0YLRg9C/0LXQvSDQsiDRh9Cw0YHRgtC4INGC0LXRgNGA0LjRgtC+0YDQuNC5IOKAlCDQs9C10L7Qs9GA0LDRhNC40Y4g0YPRgtC+0YfQvdGP0LnRgtC1INGDINC30LDQutGA0LXQv9C70ZHQvdC90L7Qs9C+INCc0JfQny/QodCX0J8uINCh0L7RgtGA0YPQtNC90LjQutCw0Lwg0YEg0LfQsNGA0L/Qu9Cw0YLQvtC5INC+0YIgMTUwINGC0YvRgS4g4oK9INCyINC80LXRgdGP0YYg4oCUINCx0LXRgdC/0LvQsNGC0L3QsNGPINC/0L7QtNC/0LjRgdC60LAg0KHQsdC10YDQn9GA0LDQudC8ICjQv9C40LvQvtGCINC00L4gMjguMDIuMjAyNyksINC+0YIgNTAwINGC0YvRgS4g4oK9IOKAlCDQsdC10YHQv9C70LDRgtC90YvQuSDQodCx0LXRgNCf0YDQtdC80YzQtdGAIDIt0LPQviDRg9GA0L7QstC90Y8gKNC/0LjQu9C+0YIg0LTQviAwNy4wMi4yMDI3KS4g0JHQtdGB0L/Qu9Cw0YLQvdC+LCDQv9C+0LrQsCDQstGL0L/QvtC70L3Rj9C10YLRgdGPINC30LDRgNC/0LvQsNGC0L3Ri9C5INC60YDQuNGC0LXRgNC40Lk7INC/0YDQvtCy0LXRgNC60LAgNy3Qs9C+INGH0LjRgdC70LAuIn0seyJpZCI6InRvcCIsInQwIjoi0J/RgNC10LzQuNGD0Lwg0LTQu9GPINGA0YPQutC+0LLQvtC00YHRgtCy0LAiLCJkIjoi0KHQsdC10YDQn9GA0LXQvNGM0LXRgCDQuCDQodCx0LXRgNCf0LXRgNCy0YvQuSAoRnJhbmsgUHJlbWl1bSBCYW5raW5nIEF3YXJkIDIwMjYpLCDCq9Ce0YHQvtCx0LDRjyDQt9Cw0Y/QstC60LDCuyDQv9C+INC60YDQtdC00LjRgtCw0Lwg0Lgg0LjQv9C+0YLQtdC60LUuIiwic2F5IjoiwqvQlNC70Y8g0YDRg9C60L7QstC+0LTRgdGC0LLQsCDigJQg0L/RgNC10LzQuNCw0LvRjNC90L7QtSDQvtCx0YHQu9GD0LbQuNCy0LDQvdC40LUsINC/0YDQuNC30L3QsNC90L3QvtC1INC70YPRh9GI0LjQvCDQutC+0LzQv9C70LXQutGB0L3Ri9C8INGA0LXRiNC10L3QuNC10Lwg0L/QviDQstC10YDRgdC40LggRnJhbmsgUkfCuy4iLCJocmVmIjoiI2Jpei10ZWFtIiwidyI6WzMsMiwxLDAsMV0sInQiOnsidG9wIjo0LCJzNTAwIjoyfX0seyJpZCI6ImhlYWx0aCIsInQwIjoi0JjQmC3Qv9C+0LzQvtGJ0L3QuNC6INCh0LHQtdGA0JfQtNC+0YDQvtCy0YzRjyDQuCDRgtC10LvQtdC80LXQtNC40YbQuNC90LAiLCJkIjoi0JDQu9GM0YLQtdGA0L3QsNGC0LjQstCwINCU0JzQoSDQtNC70Y8g0LrQvtC70LvQtdC60YLQuNCy0LAuINCj0YHQu9C+0LLQuNGPINC/0L7QtNC60LvRjtGH0LXQvdC40Y8g0LTQu9GPINC60L7QvNC/0LDQvdC40Lgg0YPRgtC+0YfQvdGP0LnRgtC1INGDINC/0YDQvtGE0LjQu9GM0L3QvtCz0L4g0L/QvtC00YDQsNC30LTQtdC70LXQvdC40Y8uIiwic2F5IjoiwqvQlNC70Y8g0LLRgdC10LPQviDQutC+0LvQu9C10LrRgtC40LLQsCDigJQg0JjQmC3Qv9C+0LzQvtGJ0L3QuNC6INCh0LHQtdGA0JfQtNC+0YDQvtCy0YzRjyDQuCDRgtC10LvQtdC80LXQtNC40YbQuNC90LAg0LrQsNC6INCw0LvRjNGC0LXRgNC90LDRgtC40LLQsCDQlNCc0KHCuy4iLCJocmVmIjoiI2Jpei10ZWFtIiwidyI6WzEsMiwzLDMsMl0sInQiOnsicmV0YWluIjoyLCJjbXAiOjF9fSx7ImlkIjoiY2l0eSIsInQwIjoi0JfQsNGA0L/Qu9Cw0YLQsCDQvdCwIMKr0JrQsNGA0YLRgyDQttC40YLQtdC70Y/CuyIsImQiOiLQldCa0J8g0LIg0KHQn9CxLCDQm9C10L3QvtCx0LvQsNGB0YLQuCwg0J/RgdC60L7QstC1INC4INCa0LDRgNC10LvQuNC4OiDQvtC00L3QsCDQutCw0YDRgtCwINC00LvRjyDQt9Cw0YDQv9C70LDRgtGLLCDRgdC60LjQtNC+0Log0Lgg0YDQtdCz0LjQvtC90LDQu9GM0L3Ri9GFINGB0LXRgNCy0LjRgdC+0LIuIiwic2F5IjoiwqvQl9Cw0YDQv9C70LDRgtGDINC80L7QttC90L4g0L/QvtC70YPRh9Cw0YLRjCDQv9GA0Y/QvNC+INC90LAg0LrQsNGA0YLRgyDQttC40YLQtdC70Y/Cuy4iLCJocmVmIjoiI2Jpei1jaXR5Y2FyZCIsInciOlsxLDEsMSwyLDFdLCJ0Ijp7Im53IjoyfSwibmVlZCI6WyJudyJdfSx7ImlkIjoicGF5c2xpcCIsInQwIjoi0KDQsNGB0YfRkdGC0L3Ri9C1INC70LjRgdGC0LrQuCDQsiDQodCx0LXRgNCR0LDQvdC6INCe0L3Qu9Cw0LnQvSIsImQiOiLQl9Cw0LPRgNGD0LfQutCwINCyINCh0LHQtdGA0JHQuNC30L3QtdGBINCy0LzQtdGB0YLQviDQv9C10YfQsNGC0Lgg0Lgg0YDQsNGB0YHRi9C70L7Qui4iLCJzYXkiOiLCq9Cg0LDRgdGH0ZHRgtC90YvQtSDQu9C40YHRgtC60Lgg0YHQvtGC0YDRg9C00L3QuNC60Lgg0YPQstC40LTRj9GCINCyINGB0LLQvtGR0Lwg0L/RgNC40LvQvtC20LXQvdC40LjCuy4iLCJocmVmIjoiI2Jpei1zYmVyYnVzaW5lc3MiLCJ3IjpbMiwyLDEsMywyXSwidCI6eyJsIjoxLCJ4bCI6MSwic2l0ZXMiOjF9fSx7ImlkIjoic2FmZSIsInQwIjoi0J3QsNC00ZHQttC90L7RgdGC0Ywg0Lgg0LfQsNGJ0LjRgtCwINC+0YIg0LzQvtGI0LXQvdC90LjQutC+0LIiLCJkIjoi0KHQuNGB0YLQtdC80L3QviDQt9C90LDRh9C40LzRi9C5INCx0LDQvdC6LCDRgNC10LnRgtC40L3QsyDQkNCa0KDQkCBBQUEoUlUpLCAzMCsg0LHQtdGB0L/Qu9Cw0YLQvdGL0YUg0LjQvdGB0YLRgNGD0LzQtdC90YLQvtCyINC30LDRidC40YLRiyDQsiDQodCx0LXRgNCR0LDQvdC6INCe0L3Qu9Cw0LnQvS4iLCJzYXkiOiLCq9CU0LXQvdGM0LPQuCDRgdC+0YLRgNGD0LTQvdC40LrQvtCyINCyINGB0LjRgdGC0LXQvNC90L4g0LfQvdCw0YfQuNC80L7QvCDQsdCw0L3QutC1INGBINCx0LXRgdC/0LvQsNGC0L3QvtC5INC30LDRidC40YLQvtC5INC+0YIg0LzQvtGI0LXQvdC90LjQutC+0LLCuy4iLCJocmVmIjoiI2VtcC1zZWN1cml0eSIsInciOlsxLDEsMSwzLDNdLCJ0Ijp7ImNhc2giOjEsImNtcCI6Mn19LHsiaWQiOiJjcmVkaXQiLCJ0MCI6ItCh0LrQuNC00LrQsCDQtNC+IDIg0L8u0L8uINC/0L4g0LrRgNC10LTQuNGC0YMg0LTQu9GPINCx0LjQt9C90LXRgdCwICjQnNCc0JEpIiwiZCI6ItCU0LvRjyDQutC70LjQtdC90YLQvtCyINGB0LXQs9C80LXQvdGC0LAg0JzQnNCRINC30LDRgNC/0LvQsNGC0L3Ri9C5INC/0YDQvtC10LrRgiDRgdC90LjQttCw0LXRgiDRgdGC0LDQstC60YMg0L/QviDQutGA0LXQtNC40YLRgyDQtNC70Y8g0LrQvtC80L/QsNC90LjQuCDigJQg0LTQviAyINC/LtC/LiIsInNheSI6IsKr0JXRgdC70Lgg0L3Rg9C20LXQvSDQutGA0LXQtNC40YIg4oCUINC00LvRjyDQvNCw0LvQvtCz0L4g0LHQuNC30L3QtdGB0LAg0LfQsNGA0L/Qu9Cw0YLQvdGL0Lkg0L/RgNC+0LXQutGCINC00LDRkdGCINGB0LrQuNC00LrRgyDQtNC+IDIg0L8u0L8uwrsuIiwiaHJlZiI6IiNiaXotbW9uZXkiLCJ3IjpbMSwyLDMsMCwwXSwidCI6e30sInNlZ3MiOlsibW1iIl19LHsiaWQiOiJoaXJlIiwidDAiOiLQn9C+0LTQsdC+0YAg0L/QtdGA0YHQvtC90LDQu9CwIiwiZCI6ItCg0LDQsdC+0YLQsC7RgNGDOiDQv9C+0LjRgdC6INC60LDQvdC00LjQtNCw0YLQvtCyLCDRgNCw0LfRgNC10YjQtdC90LjRjyDQuCDQstC40LfRiywg0YHQvtC/0YDQvtCy0L7QttC00LXQvdC40LUg0L3QsNC50LzQsCwg0LIg0YLQvtC8INGH0LjRgdC70LUg0LjQvdC+0YHRgtGA0LDQvdC90YvRhSDRgNCw0LHQvtGC0L3QuNC60L7Qsi4iLCJzYXkiOiLCq9Cf0YDQuCDQtNC10YTQuNGG0LjRgtC1INC60LDQtNGA0L7QsiDQv9C+0LzQvtC20LXRgiDQoNCw0LHQvtGC0LAu0YDRgyDigJQg0L7RgiDQv9C+0LjRgdC60LAg0LrQsNC90LTQuNC00LDRgtC+0LIg0LTQviDQstGL0YXQvtC00LAg0L3QsCDRgNCw0LHQvtGC0YPCuy4iLCJocmVmIjoiI2Jpei1ociIsInciOlswLDEsMiwwLDBdLCJ0Ijp7ImhpcmUiOjR9LCJuZWVkIjpbImhpcmUiXX0seyJpZCI6ImJyYW5kIiwidDAiOiLQmtCw0YDRgtGLINCyINC60L7RgNC/0L7RgNCw0YLQuNCy0L3QvtC8INC00LjQt9Cw0LnQvdC1IOKAlCAwIOKCvSIsImQiOiLQl9Cw0YDQv9C70LDRgtC90YvQtSDQutCw0YDRgtGLINGBINGB0LjQvNCy0L7Qu9C40LrQvtC5INC60L7QvNC/0LDQvdC40Lgg0LHQtdGB0L/Qu9Cw0YLQvdC+INCyINGA0LDQvNC60LDRhSDQt9Cw0YDQv9C70LDRgtC90L7Qs9C+INC/0YDQvtC10LrRgtCwLiDQoNCw0LHQvtGC0LDQtdGCINC90LAgSFIt0LHRgNC10L3QtC4iLCJzYXkiOiLCq9Ca0LDRgNGC0Ysg0LzQvtC20L3QviDQstGL0L/Rg9GB0YLQuNGC0Ywg0LIg0LLQsNGI0LXQvCDRhNC40YDQvNC10L3QvdC+0Lwg0LTQuNC30LDQudC90LUg4oCUINCyINGA0LDQvNC60LDRhSDQt9Cw0YDQv9C70LDRgtC90L7Qs9C+INC/0YDQvtC10LrRgtCwINGN0YLQviDQsdC10YHQv9C70LDRgtC90L7Cuy4iLCJocmVmIjoiI2Jpei1jYXJkcyIsInciOlsyLDIsMSwwLDFdLCJ0Ijp7InJldGFpbiI6MSwieGwiOjEsImhpcmUiOjF9fSx7ImlkIjoiYXdhcmQiLCJ0MCI6ItCb0YPRh9GI0LjQuSDQt9Cw0YDQv9C70LDRgtC90YvQuSDQvtC90LvQsNC50L0t0LHQsNC90LoiLCJkIjoiRnJhbmsgQXdhcmQgMjAyNjog0KHQsdC10YAg4oCUIMKr0JvRg9GH0YjQuNC5INC30LDRgNC/0LvQsNGC0L3Ri9C5INC+0L3Qu9Cw0LnQvS3QsdCw0L3QuiDQtNC70Y8g0LrQvtGA0L/QvtGA0LDRgtC40LLQvdGL0YUg0LrQu9C40LXQvdGC0L7QssK7LiIsInNheSI6IsKr0J/QviDQstC10YDRgdC40LggRnJhbmsgUkcg0YMg0L3QsNGBINC70YPRh9GI0LjQuSDQt9Cw0YDQv9C70LDRgtC90YvQuSDQvtC90LvQsNC50L0t0LHQsNC90Log0LTQu9GPINC60L7QvNC/0LDQvdC40LnCuy4iLCJocmVmIjoiI2Jpei1tb25leSIsInciOlsxLDEsMSwxLDFdLCJ0Ijp7fX1dLCJBU0siOnsia2V5IjpbItCf0LXRgNC40LzQtdGC0YA6INGB0LrQvtC70YzQutC+INGO0YDQu9C40YYg0Lgg0L/Qu9C+0YnQsNC00L7QuiIsItCSINC60LDQutC+0Lkg0YHQuNGB0YLQtdC80LUg0YHRh9C40YLQsNC10YLRgdGPINC30LDRgNC/0LvQsNGC0LAgKDHQoTrQl9Cj0J8sIFNBUCwg0YHQvtCx0YHRgtCy0LXQvdC90LDRjykiLCLQkiDQutCw0LrQuNGFINCx0LDQvdC60LDRhSDRgdC10LnRh9Cw0YEg0L/QvtC70YPRh9Cw0Y7RgiDQt9Cw0YDQv9C70LDRgtGDINGB0L7RgtGA0YPQtNC90LjQutC4INC4INC60LDQuiDRg9GB0YLRgNC+0LXQvSDRgtC10LrRg9GJ0LjQuSDQt9Cw0YDQv9C70LDRgtC90YvQuSDQv9GA0L7QtdC60YIiXSwia3NiIjpbItCT0LTQtSDRgdC10LnRh9Cw0YEg0LfQsNGA0L/Qu9Cw0YLQvdGL0Lkg0L/RgNC+0LXQutGCINC4INGH0YLQviDQsiDQvdGR0Lwg0LzQvtC20L3QviDRg9C70YPRh9GI0LjRgtGMIiwi0JIg0YHQutC+0LvRjNC60LjRhSDQsdCw0L3QutCw0YUg0L/QvtC70YPRh9Cw0Y7RgiDQt9Cw0YDQv9C70LDRgtGDINGB0L7RgtGA0YPQtNC90LjQutC4Iiwi0KfRgtC+INC60L7QvNC/0LDQvdC40Y8g0YPQttC1INC00LDRkdGCINGB0L7RgtGA0YPQtNC90LjQutCw0Lwg0LIg0YHQvtGG0L/QsNC60LXRgtC1Il0sIm1tYiI6WyLQmtGC0L4g0LLQtdC00ZHRgiDQt9Cw0YDQv9C70LDRgtGDIOKAlCDQsdGD0YXQs9Cw0LvRgtC10YAsINCw0YPRgtGB0L7RgNGBINC40LvQuCDRgdC+0LHRgdGC0LLQtdC90L3QuNC6Iiwi0KHQutC+0LvRjNC60L4g0LLRi9C/0LvQsNGCINGB0LDQvNC+0LfQsNC90Y/RgtGL0Lwg0LIg0LzQtdGB0Y/RhiIsItCf0LvQsNC90Ysg0L/QviDQutGA0LXQtNC40YLQvtCy0LDQvdC40Y4g0LHQuNC30L3QtdGB0LAiXSwiZ292IjpbItCa0YLQviDQv9GA0LjQvdC40LzQsNC10YIg0YDQtdGI0LXQvdC40LUg4oCUINGD0YfRgNC10LbQtNC10L3QuNC1LCDRhtC10L3RgtGA0LDQu9C40LfQvtCy0LDQvdC90LDRjyDQsdGD0YXQs9Cw0LvRgtC10YDQuNGPINC40LvQuCDRg9GH0YDQtdC00LjRgtC10LvRjCIsItCT0LTQtSDQsdC70LjQttCw0LnRiNC40LUg0L7RgtC00LXQu9C10L3QuNGPINC4INCx0LDQvdC60L7QvNCw0YLRiyDQodCx0LXRgNCwIiwi0JrQsNC60LjQvNC4INC60LDRgNGC0LDQvNC4INGB0LXQudGH0LDRgSDQv9C+0LvRjNC30YPRjtGC0YHRjyDRgdC+0YLRgNGD0LTQvdC40LrQuCJdLCJza20iOlsi0KHQutC+0LvRjNC60L4g0L/Qu9C+0YnQsNC00L7QuiDQuCDRgdC80LXQvSwg0L3Rg9C20L3QsCDQu9C4INCy0YvQtdC30LTQvdCw0Y8g0LLRi9C00LDRh9CwINC60LDRgNGCIiwi0J/QvtGA0Y/QtNC+0Log0LTQvtGB0YLRg9C/0LAg0L3QsCDRgtC10YDRgNC40YLQvtGA0LjRjiDQtNC70Y8g0LLRi9C00LDRh9C4INC60LDRgNGCIiwi0KHQutC+0LvRjNC60L4g0YHQvtGC0YDRg9C00L3QuNC60L7QsiDQuCDQsiDQutCw0LrQuNGFINGA0LXQs9C40L7QvdCw0YUg0YDQsNCx0L7RgtCw0LXRgiDQv9GA0LXQtNC/0YDQuNGP0YLQuNC1Il19LCJXSFkiOnsibXVsdGliYW5rIjoi0YHQvtGC0YDRg9C00L3QuNC60Lgg0LIg0YDQsNC30L3Ri9GFINCx0LDQvdC60LDRhSIsImMxIjoi0LHRg9GF0LPQsNC70YLQtdGA0LjRjyDQsiAx0KEiLCJnaWciOiLQtdGB0YLRjCDRgdCw0LzQvtC30LDQvdGP0YLRi9C1IC8g0JPQn9ClIiwiZm9yZWlnbiI6ItC10YHRgtGMINC40L3QvtGB0YLRgNCw0L3QvdGL0LUg0YDQsNCx0L7RgtC90LjQutC4IiwiaGlyZSI6ItC00LXRhNC40YbQuNGCINC60LDQtNGA0L7QsiIsInJldGFpbiI6ItCy0LDQttC90L4g0YPQtNC10YDQttCw0L3QuNC1IiwidG9wIjoi0YHQuNC70YzQvdGL0Lkg0KLQntCfLdC80LXQvdC10LTQttC80LXQvdGCIiwic2l0ZXMiOiLQvdC10YHQutC+0LvRjNC60L4g0L/Qu9C+0YnQsNC00L7QuiIsIm53Ijoi0YDQtdCz0LjQvtC9INGBINC60LDRgNGC0L7QuSDQttC40YLQtdC70Y8iLCJvdGhlciI6ItGB0YfRkdGCINCyINC00YDRg9Cz0L7QvCDQsdCw0L3QutC1IiwibCI6IjI1MOKAkzEwMDAg0YHQvtGC0YDRg9C00L3QuNC60L7QsiIsInhsIjoiMTAwMCsg0YHQvtGC0YDRg9C00L3QuNC60L7QsiIsInMxNTAiOiLRgdGA0LXQtNC90Y/RjyDQl9CfINC+0YIgMTUwINGC0YvRgS4g4oK9IiwiczUwMCI6ItGB0YDQtdC00L3Rj9GPINCX0J8g0L7RgiA1MDAg0YLRi9GBLiDigr0iLCJjYXNoIjoi0YHQtdC50YfQsNGBINC/0LvQsNGC0Y/RgiDQvdCw0LvQuNGH0L3Ri9C80LgiLCJjbXAiOiLRgdGA0LDQstC90LjQstCw0Y7RgiDRgSDRg9GB0LvQvtCy0LjRj9C80Lgg0LTRgNGD0LPQvtCz0L4g0LHQsNC90LrQsCIsIm5ld3BheSI6ItC90L7QstGL0LUg0L/QvtC70YPRh9Cw0YLQtdC70Lgg0LfQsNGA0L/Qu9Cw0YLRiyIsIm0iOiLRh9C40YHQu9C10L3QvdC+0YHRgtGMIDUw4oCTMjUwINGB0L7RgtGA0YPQtNC90LjQutC+0LIiLCJidXNpbmVzc19jYXJkIjoi0LjRgdC/0L7Qu9GM0LfRg9C10YLRgdGPINCx0LjQt9C90LXRgS3QutCw0YDRgtCwINCh0LHQtdGA0LAiLCJjdXN0b21fYXBpIjoi0L3Rg9C20L3QsCDRgdC+0LHRgdGC0LLQtdC90L3QsNGPIEFQSS3QuNC90YLQtdCz0YDQsNGG0LjRjyJ9LCJTSSI6eyJrZXkiOjAsImtzYiI6MSwibW1iIjoyLCJnb3YiOjMsInNrbSI6NH0sIkVYIjp7Im11bHRpIjoi0JrQsNC6INGB0LXQudGH0LDRgSDQstGL0L/Qu9Cw0YfQuNCy0LDQtdGC0YHRjyDQt9Cw0YDQv9C70LDRgtCwINCyINGA0LDQt9C90YvQtSDQsdCw0L3QutC4IOKAlCDQstC+0LfQvNC+0LbQvdC+0YHRgtGMINCc0YPQu9GM0YLQuNGA0LXQtdGB0YLRgNCwINC00LvRjyDRjdGC0L7Qs9C+INC60LvQuNC10L3RgtCwINGD0YLQvtGH0L3QuNGC0LUg0YMg0LfQsNC60YDQtdC/0LvRkdC90L3QvtCz0L4g0JzQl9CfL9Ch0JfQnyIsInJrbyI6ItCT0LTQtSDQvtGC0LrRgNGL0YIg0YDQsNGB0YfRkdGC0L3Ri9C5INGB0YfRkdGCIOKAlCDQstC+0LfQvNC+0LbQvdC+0YHRgtGMINC30LDRgNC/0LvQsNGC0L3QvtCz0L4g0L/RgNC+0LXQutGC0LAg0LHQtdC3INCg0JrQniDQsiDQodCx0LXRgNC1INGD0YLQvtGH0L3QuNGC0LUg0YMg0LfQsNC60YDQtdC/0LvRkdC90L3QvtCz0L4g0JzQl9CfL9Ch0JfQnyJ9LCJPQkoiOnsiY2FzaCI6eyJ0IjoiwqvQnNGLINC/0LvQsNGC0LjQvCDQt9Cw0YDQv9C70LDRgtGDINC90LDQu9C40YfQvdGL0LzQuMK7LiIsImEiOiLQrdC60L7QvdC+0LzQuNGPINC00LvRjyDQsdC40LfQvdC10YHQsCDQstCw0LbQvdCwLCDQsCDQsdC10LfQvdCw0LvQuNGH0L3Ri9C1INC/0LvQsNGC0LXQttC4INC4INCy0YvQv9C70LDRgtGLINC00LDQstC90L4g0LXRgdGC0Ywg0LLQviDQstGB0LXRhSDRgdGE0LXRgNCw0YUuINCf0YDQtdC00LvQvtC20LjRgtC1INC90LDRh9Cw0YLRjCDRgSDRh9Cw0YHRgtC4INCy0YvQv9C70LDRgiwg0L3QsNC/0YDQuNC80LXRgCDRgdGD0LzQvNGLINCyINGA0LDQt9C80LXRgNC1INCc0KDQntCiOiDRg9C20LUg0L/QvtGB0LvQtSDQv9C10YDQstC+0LPQviDQt9Cw0YfQuNGB0LvQtdC90LjRjyDRgdC+0YLRgNGD0LTQvdC40Log0L/QvtC70YPRh9Cw0LXRgiDQv9GA0LjQstC40LvQtdCz0LjQuCDQt9Cw0YDQv9C70LDRgtC90L7Qs9C+INC60LvQuNC10L3RgtCwINC4INC90LDRh9C40L3QsNC10YIg0Y3QutC+0L3QvtC80LjRgtGMINC4INC30LDRgNCw0LHQsNGC0YvQstCw0YLRjCwg0LAg0LrQvtC80L/QsNC90LjQuCDQvdC1INC90YPQttC90L4g0YHQvdC40LzQsNGC0YwsINC/0LXRgNC10YHRh9C40YLRi9Cy0LDRgtGMINC4INCy0YvQtNCw0LLQsNGC0Ywg0L3QsNC70LjRh9C90YvQtS4iLCJhc2siOiLQmtCw0LrRg9GOINGH0LDRgdGC0Ywg0LLRi9C/0LvQsNGCINC60L7QvNC/0LDQvdC40Y8g0LPQvtGC0L7QstCwINC/0LXRgNC10LLQtdGB0YLQuCDQvdCwINC60LDRgNGC0Ysg0Lgg0YfRgtC+INC/0L7QutCwINGD0LTQtdGA0LbQuNCy0LDQtdGCINC+0YIg0LHQtdC30L3QsNC70LjRh9C90L7QuSDQt9Cw0YDQv9C70LDRgtGLIn0sImNtcCI6eyJ0IjoiwqvQoyDRgdC+0YLRgNGD0LTQvdC40LrQvtCyINCyINC00YDRg9Cz0LjRhSDQsdCw0L3QutCw0YUg0YPRgdC70L7QstC40Y8g0LvRg9GH0YjQtcK7LiIsImEiOiLQodGA0LDQstC90LjQstCw0YLRjCDRg9GB0LvQvtCy0LjRjyDQv9GA0LDQstC40LvRjNC90L46INGC0LDQuiDRgNCw0LHQvtGC0L7QtNCw0YLQtdC70Ywg0LfQsNCx0L7RgtC40YLRgdGPINC+INGB0L7RgtGA0YPQtNC90LjQutCw0YUuINCh0L/RgNC+0YHQuNGC0LUsINC60LDQutC40LUg0L7Qv9GG0LjQuCDQtNGA0YPQs9C+0LPQviDQsdCw0L3QutCwINGB0L7RgtGA0YPQtNC90LjQutC4INGG0LXQvdGP0YIg0LHQvtC70YzRiNC1INCy0YHQtdCz0L4sINC4INC/0YDQtdC00LvQvtC20LjRgtC1INC/0L7QutCw0LfQsNGC0Ywg0LLRi9Cz0L7QtNGDINC90LDRiNC10LPQviDQv9GA0LXQtNC70L7QttC10L3QuNGPINC40LzQtdC90L3QviDQv9C+INC90LjQvCDigJQg0LrQvtC80L/QsNC90LjQuCwg0LAg0L/RgNC4INC20LXQu9Cw0L3QuNC4INC4INGB0LDQvNC40Lwg0YHQvtGC0YDRg9C00L3QuNC60LDQvC4iLCJhc2siOiLQmtCw0LrQuNC1INC+0L/RhtC40Lgg0LTRgNGD0LPQvtCz0L4g0LHQsNC90LrQsCDRgdC+0YLRgNGD0LTQvdC40LrQuCDRhtC10L3Rj9GCINCx0L7Qu9GM0YjQtSDQstGB0LXQs9C+IOKAlCDRh9GC0L7QsdGLINGB0YDQsNCy0L3QuNGC0Ywg0L3QsNCz0LvRj9C00L3QviJ9fX0='))))}catch(e){return}
-  var SEG=D.SEG,SIZE=D.SIZE,PAY=D.PAY,F=D.F,ASK=D.ASK,WHY=D.WHY,SI=D.SI,EX=D.EX;
-  var REGION={unknown:'Регион не уточнён',spb:'Санкт-Петербург',lo:'Ленинградская область',pskov:'Псковская область',karelia:'Республика Карелия',other:'Другой регион'};
-  var PAYROLL={unknown:'Статус получателей не уточнён',new:'Новые получатели зарплаты',existing:'Действующие получатели зарплаты'};
-  var VERIFY={
-    univ:'Отдельные привилегии зависят от статуса получателя и действующего тарифа.',
-    credit:'Скидка для бизнеса зависит от одобрения и условий кредитного продукта.',
-    multi:'Доступность опции и тариф зависят от сегмента и условий зарплатного договора.',
-    rko:'Подключение и тариф подтверждаются с учётом сегмента клиента и договора.',
-    health:'Доступность сервисов и стоимость подключения уточняйте у профильного подразделения.',
-    pref:'Состав и стоимость опций зависят от компании и действующего предложения.',
-    city:'Региональную карту и доступность её выпуска нужно подтвердить по территории.',
-    foreign:'ЭКТМ относится только к Санкт-Петербургу и Ленинградской области.',
-    top:'Условия премиального обслуживания зависят от индивидуального статуса.',
-    gig:'Автоуплата НПД требует настройки и соблюдения условий подключения.'
-  };
-  function universalText(payroll){
-    var base='Бесплатное обслуживание зарплатной карты и базовые сервисы банка — с учётом условий продукта. Условия повышенного кешбэка, мобильной связи, кредитов и подписок проверяются отдельно.';
-    if(payroll==='new') return base+' Новым получателям зарплаты на СберКарту может быть доступен «СберПрайм Зарплатный»: проверьте критерии подключения и действующие ограничения.';
-    if(payroll==='existing') return base+' Действующим получателям нельзя автоматически обещать преимущества специального тарифа для новых клиентов.';
-    return base+' Уточните, получает ли сотрудник зарплату в Сбере сейчас, прежде чем обсуждать специальный тариф для новых клиентов.';
+  var form=document.getElementById('pick-form'), out=document.getElementById('onepage');
+  if(!form||!out)return;
+  // Open, auditable catalogue. Product wording follows the published sections.
+  var D={
+  "SEG": {
+    "key": "Крупнейший бизнес",
+    "ksb": "Крупный и средний бизнес (КСБ)",
+    "mmb": "Малый и микробизнес",
+    "gov": "Бюджетная организация",
+    "skm": "СКМ (машиностроение)"
+  },
+  "SIZE": {
+    "s": "до 50 сотрудников",
+    "m": "50–250 сотрудников",
+    "l": "250–1000 сотрудников",
+    "xl": "1000+ сотрудников"
+  },
+  "PAY": {
+    "p0": "средняя ЗП до 70 тыс. ₽",
+    "p70": "средняя ЗП 70–150 тыс. ₽",
+    "p150": "средняя ЗП 150–500 тыс. ₽",
+    "p500": "средняя ЗП от 500 тыс. ₽"
+  },
+  "F": [
+    {
+      "id": "univ",
+      "pin": true,
+      "t0": "Универсальный набор для каждого сотрудника",
+      "href": "#emp-card",
+      "w": [
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "t": {
+        "retain": 1,
+        "hire": 1,
+        "cash": 2,
+        "cmp": 3,
+        "newpay": 1
+      },
+      "say": "«Проверим, какие привилегии доступны именно вашим сотрудникам».",
+      "d": "Бесплатное обслуживание зарплатной СберКарты и базовые банковские сервисы — по условиям продукта. Дополнительные привилегии зависят от статуса получателя и конкретного тарифа.",
+      "check": "Статус получателя и действующие условия конкретных услуг.",
+      "action": "Уточнить состав коллектива и предложить подходящие сотрудникам возможности.",
+      "decisions": [
+        "F061",
+        "F076",
+        "F077",
+        "F079",
+        "F098",
+        "F103",
+        "F124"
+      ]
+    },
+    {
+      "id": "free",
+      "t0": "Бесплатное зачисление зарплаты",
+      "d": "Зачисление зарплаты на карты Сбера и выплаты самозанятым — без комиссии по применимому тарифу зарплатного договора; от 1 минуты, в том числе в выходные. Прочие выплаты и перечисления в другие банки тарифицируются отдельно.",
+      "say": "«Сравним стоимость зачисления зарплаты на карты Сбера с вашим текущим тарифом и отдельно проверим прочие выплаты».",
+      "href": "#biz-money",
+      "w": [
+        2,
+        3,
+        4,
+        4,
+        3
+      ],
+      "t": {
+        "cash": 3,
+        "newpay": 2
+      },
+      "check": "Тариф зарплатного договора и виды перечислений.",
+      "action": "Сверить текущую комиссию и ФОТ с условиями договора.",
+      "decisions": [
+        "F007",
+        "F008",
+        "F009",
+        "F010",
+        "F014"
+      ]
+    },
+    {
+      "id": "req",
+      "t0": "Реквизиты из СберБанк Онлайн по QR или ИНН",
+      "d": "Сотрудник передаёт зарплатные реквизиты из приложения по QR-коду или ИНН работодателя. При смене реквизитов требуется заявление; порядок электронного или бумажного оформления — в разделе по реквизитам.",
+      "say": "«Сотрудник отправит реквизиты из приложения; согласуем с HR порядок приёма заявления».",
+      "href": "#biz-requisites",
+      "w": [
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "t": {
+        "l": 1,
+        "xl": 1,
+        "sites": 1,
+        "cash": 1,
+        "newpay": 2
+      },
+      "check": "Наличие КЭДО для электронного заявления либо бумажный порядок.",
+      "action": "Проверить QR/ИНН работодателя и процесс приёма заявлений.",
+      "decisions": [
+        "F015",
+        "F018",
+        "F122"
+      ]
+    },
+    {
+      "id": "c1",
+      "t0": "Ведомость прямо из 1С",
+      "d": "При поддерживаемой конфигурации 1С и настроенном обмене через 1С:ДиректБанк ведомость отправляется из интерфейса 1С, статус обработки возвращается туда же. Альтернатива — выгрузка реестра и импорт в СберБизнес.",
+      "say": "«Проверим вашу конфигурацию 1С и возможность отправлять ведомость напрямую, без ручного импорта».",
+      "href": "#biz-sberbusiness",
+      "w": [
+        1,
+        2,
+        3,
+        2,
+        2
+      ],
+      "t": {
+        "c1": 5
+      },
+      "check": "Конфигурация 1С, настройка 1С:ДиректБанк и совместимость ранее настроенной интеграции.",
+      "action": "Уточнить конфигурацию и способ интеграции; проверить обмен на тестовом реестре.",
+      "decisions": [
+        "F023",
+        "F126"
+      ]
+    },
+    {
+      "id": "api",
+      "t0": "Интеграция через Sber API",
+      "d": "Выпуск карт, ведомости и статусы через API — для собственных учётных систем и холдинговых процессов.",
+      "say": "«Зарплатный процесс можно встроить в ваши системы через Sber API».",
+      "href": "#biz-sberbusiness",
+      "w": [
+        4,
+        2,
+        0,
+        0,
+        1
+      ],
+      "t": {
+        "xl": 1
+      },
+      "check": "Совместимость собственной системы, доступность API для компании и условия интеграции.",
+      "action": "Уточнить ERP, сценарий обмена и доступные методы API с профильным специалистом.",
+      "decisions": [
+        "F023",
+        "F126"
+      ]
+    },
+    {
+      "id": "multi",
+      "t0": "Мультиреестр — зарплата в любой банк",
+      "d": "Выплаты сотрудникам со счетами в разных банках одним реестром — при подтверждении доступности опции для компании. Способ отправки и тариф уточняйте у закреплённого МЗП/СЗП.",
+      "say": "«Один реестр на всех сотрудников, даже если они получают зарплату в разных банках. Условия и тариф для вашей компании я подтвержу до подписания».",
+      "href": "#biz-anybank",
+      "w": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "t": {
+        "multibank": 4,
+        "other": 1
+      },
+      "need": [
+        "multibank"
+      ],
+      "segs": [
+        "key",
+        "ksb"
+      ],
+      "check": "Доступность специальной опции и тариф именно для компании; способ отправки и условия договора.",
+      "action": "Сверить подтверждение, структуру получателей и способ отправки реестра.",
+      "decisions": [
+        "F056",
+        "F057",
+        "F058",
+        "F059",
+        "F060",
+        "F127"
+      ]
+    },
+    {
+      "id": "rko",
+      "t0": "Зарплатный проект без перехода на РКО",
+      "d": "Для работы с зарплатным проектом используется СберБизнес; открывать расчётный счёт в Сбере необязательно. Для специального сценария реестр загружается в СберБизнес, платёжное поручение на сумму реестра направляется из банка клиента. Тариф 0% — для подтверждённого сценария по условиям договора.",
+      "say": "«Проверим условия зарплатного договора без обязательного открытия РКО Сбера».",
+      "href": "#biz-anybank",
+      "w": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "t": {
+        "other": 5
+      },
+      "need": [
+        "other"
+      ],
+      "segs": [
+        "key",
+        "ksb"
+      ],
+      "check": "Подтверждение применимости специального сценария и тарифа именно этой компании.",
+      "action": "Уточнить условия у закреплённого МЗП/СЗП.",
+      "decisions": [
+        "F024",
+        "F055",
+        "F057",
+        "F127"
+      ]
+    },
+    {
+      "id": "gig",
+      "t0": "Самозанятые: 0% и автоуплата налога",
+      "d": "Выплаты самозанятым — по условиям зарплатного договора, с автоматической проверкой статуса. Чеки формируются при регистрации получателя в сервисе «Своё дело». Для авторасчёта и перечисления налога на ЕНС нужен подключённый сервис «Самозанятость» у получателя; для самостоятельной уплаты — отдельный реестр. Автоматический чек — отдельная функция.",
+      "say": "«Разберём виды выплат: отдельно самозанятые, отдельно ГПХ. Для самозанятых проверим сервисы и возможность автоматизации».",
+      "href": "#biz-gig",
+      "w": [
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      "t": {
+        "gig": 5
+      },
+      "need": [
+        "gig"
+      ],
+      "check": "Статус самозанятого, подключение нужных сервисов, отдельный реестр; для иных выплат ГПХ — тариф договора.",
+      "action": "Уточнить долю самозанятых, ГПХ, необходимый способ уплаты налога и формирования чеков.",
+      "decisions": [
+        "F008",
+        "F040",
+        "F042",
+        "F044",
+        "F140"
+      ]
+    },
+    {
+      "id": "foreign",
+      "t0": "Иностранные работники",
+      "d": "Выплаты нерезидентам по ГПХ: не требуется валютный контроль по каждой отдельной операции; это отдельный вид выплат по договору. Работа.ру и цифровая платформа найма из-за рубежа помогают с подбором и оформлением.",
+      "say": "«Обсудим, какие работники и виды выплат есть у компании, и подберём подходящий процесс».",
+      "href": "#biz-hr",
+      "w": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "t": {
+        "foreign": 5,
+        "nw": 1
+      },
+      "need": [
+        "foreign"
+      ],
+      "check": "Вид договора, статус получателя, регион и применимые условия.",
+      "action": "Уточнить географию и виды выплат, при необходимости подключить специалиста по найму.",
+      "decisions": [
+        "F044",
+        "F051"
+      ]
+    },
+    {
+      "id": "cards",
+      "t0": "Выездная выдача моментальных карт",
+      "d": "Заявка в СберБизнесе, выбор дня и времени, выдача на площадке новым клиентам банка — резидентам и нерезидентам. С 12.11.2026 зарплатные СберКарты МИР выпускаются в новом дизайне.",
+      "say": "«Обсудим выездную выдачу карт новым клиентам на вашей площадке и согласуем график».",
+      "href": "#biz-cards",
+      "w": [
+        3,
+        2,
+        0,
+        2,
+        3
+      ],
+      "t": {
+        "l": 1,
+        "xl": 2,
+        "sites": 2,
+        "cash": 2,
+        "m": 1
+      },
+      "check": "Состав получателей, возможность выезда и сроки по территории.",
+      "action": "Уточнить количество новых клиентов и места выдачи.",
+      "decisions": [
+        "F028",
+        "F030"
+      ]
+    },
+    {
+      "id": "pref",
+      "t0": "Конструктор преференций",
+      "d": "Компания формирует в СберБизнесе дополнительный пакет привилегий: пакеты услуг, СберПрайм, сниженная ставка по кредиту — по условиям соглашения; среди действующих персональных опций «Конструктора выгод» — бизнес-залы, ДМС, «Библиотека роста», «Врачи онлайн», СберСпасибо 5% в супермаркетах и на АЗС по условиям соответствующей акции. Привилегия доступна сотруднику после назначения банком.",
+      "say": "«Подберём нужные коллективу опции — от ДМС и бизнес-залов до „Библиотеки роста“ и „Врачей онлайн“».",
+      "href": "#biz-preferences",
+      "w": [
+        3,
+        4,
+        1,
+        0,
+        1
+      ],
+      "t": {
+        "retain": 3,
+        "hire": 1,
+        "cmp": 2
+      },
+      "check": "Количество, состав, стоимость и условия опций для конкретной компании — у закреплённого КМ и/или МЗП/СЗП.",
+      "action": "Уточнить востребованные опции и запросить доступный состав для компании.",
+      "decisions": [
+        "F031",
+        "F032",
+        "F033"
+      ]
+    },
+    {
+      "id": "pilot",
+      "t0": "Пилот для высоких зарплат: бесплатные СберПрайм и СберПремьер",
+      "href": "#emp-premium",
+      "w": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "t": {
+        "s150": 3,
+        "s500": 2,
+        "top": 2
+      },
+      "needAny": [
+        "s150",
+        "top"
+      ],
+      "say": "«Уточним, доступен ли пилот конкретным сотрудникам».",
+      "d": "Пилотные предложения для высоких зарплат обсуждаются отдельно при подтверждении территории, индивидуального права и срока.",
+      "check": "География, индивидуальные условия и срок.",
+      "action": "Запросить подтверждение у МЗП/СЗП.",
+      "decisions": [
+        "F115",
+        "F116",
+        "F117"
+      ]
+    },
+    {
+      "id": "top",
+      "t0": "Премиум для руководства",
+      "d": "СберПремьер и СберПервый (Frank Premium Banking Award 2026), «Особая заявка» по кредитам и ипотеке.",
+      "say": "«Для руководства — премиальное обслуживание, признанное лучшим комплексным решением по версии Frank RG».",
+      "href": "#biz-team",
+      "w": [
+        3,
+        2,
+        1,
+        0,
+        1
+      ],
+      "t": {
+        "top": 4,
+        "s500": 2
+      },
+      "check": "Индивидуальный статус, действующие условия премиального обслуживания; специальные пилоты проверяются отдельно.",
+      "action": "Уточнить потребности руководителей и право на нужный пакет.",
+      "decisions": [
+        "F048",
+        "F115",
+        "F116",
+        "F117",
+        "F118"
+      ]
+    },
+    {
+      "id": "health",
+      "t0": "ИИ-помощник СберЗдоровья и телемедицина",
+      "d": "ИИ-помощник СберЗдоровья и телемедицина для коллектива — вариант обсуждения альтернативы ДМС. Это самостоятельный сценарий медицинских сервисов работодателю, а не персональная опция «Врачи онлайн» в Конструкторе выгод.",
+      "say": "«Обсудим медицинские сервисы для коллектива и условия их подключения».",
+      "href": "#biz-team",
+      "w": [
+        1,
+        2,
+        3,
+        3,
+        2
+      ],
+      "t": {
+        "retain": 2,
+        "cmp": 1
+      },
+      "check": "Доступность сервисов и стоимость подключения — у профильного подразделения.",
+      "action": "Уточнить, нужна ли корпоративная программа или персональные опции.",
+      "decisions": [
+        "F049"
+      ]
+    },
+    {
+      "id": "city",
+      "t0": "Зарплата на «Карту жителя»",
+      "d": "Зарплата на региональную карту жителя: доступный выпуск и наименование зависят от выбранной территории.",
+      "say": "«Проверим, можно ли использовать карту жителя для зарплаты в вашем регионе».",
+      "href": "#biz-citycard",
+      "w": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "t": {
+        "nw": 2
+      },
+      "need": [
+        "nw"
+      ],
+      "check": "Доступность выпуска по территории.",
+      "action": "Уточнить регион и возможность выпуска нужной карты.",
+      "decisions": [
+        "F035",
+        "F036",
+        "F037",
+        "F038"
+      ]
+    },
+    {
+      "id": "payslip",
+      "t0": "Расчётные листки в СберБанк Онлайн",
+      "d": "Расчётные листки можно направлять в СберБанк Онлайн с согласия работника на передачу данных банку. Отказ от бумажной выдачи возможен при соблюдении требований трудового законодательства к электронному документообороту.",
+      "say": "«При соблюдении условий сотрудники смогут получать расчётные листки прямо в приложении».",
+      "href": "#biz-sberbusiness",
+      "w": [
+        2,
+        2,
+        1,
+        3,
+        2
+      ],
+      "t": {
+        "l": 1,
+        "xl": 1,
+        "sites": 1
+      },
+      "check": "Согласие работника, формат расчётных листков и порядок электронного документооборота.",
+      "action": "Согласовать с бухгалтерией и HR процесс передачи листков.",
+      "decisions": [
+        "F022"
+      ]
+    },
+    {
+      "id": "safe",
+      "t0": "Надёжность и защита от мошенников",
+      "d": "Системно значимый банк, рейтинг АКРА AAA(RU), 30+ бесплатных инструментов защиты в СберБанк Онлайн.",
+      "say": "«Деньги сотрудников в системно значимом банке с бесплатной защитой от мошенников».",
+      "href": "#emp-security",
+      "w": [
+        1,
+        1,
+        1,
+        3,
+        3
+      ],
+      "t": {
+        "cash": 1,
+        "cmp": 2
+      },
+      "check": "Актуальный набор защитных сервисов и условия подключения.",
+      "action": "Показать сотрудникам доступные средства защиты.",
+      "decisions": [
+        "F069",
+        "F071",
+        "F073"
+      ]
+    },
+    {
+      "id": "credit",
+      "t0": "Скидка до 2 п.п. по кредиту для бизнеса (ММБ)",
+      "d": "Для клиентов сегмента ММБ зарплатный проект снижает ставку по кредиту для компании — до 2 п.п.",
+      "say": "«Если нужен кредит — для малого бизнеса зарплатный проект даёт скидку до 2 п.п.».",
+      "href": "#biz-money",
+      "w": [
+        1,
+        2,
+        3,
+        0,
+        0
+      ],
+      "t": {},
+      "segs": [
+        "mmb"
+      ],
+      "check": "РКО, бизнес-карта, зарплатный проект, одобрение и действующие условия кредитного продукта.",
+      "action": "Уточнить цель финансирования и направить на проверку условий.",
+      "decisions": []
+    },
+    {
+      "id": "hire",
+      "t0": "Подбор персонала",
+      "d": "Работа.ру: поиск кандидатов, разрешения и визы, сопровождение найма, в том числе иностранных работников.",
+      "say": "«При дефиците кадров поможет Работа.ру — от поиска кандидатов до выхода на работу».",
+      "href": "#biz-hr",
+      "w": [
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "t": {
+        "hire": 4
+      },
+      "need": [
+        "hire"
+      ],
+      "check": "Доступность сервиса подбора, условия и регион.",
+      "action": "Уточнить категории вакансий и объём подбора.",
+      "decisions": [
+        "F051"
+      ]
+    },
+    {
+      "id": "brand",
+      "t0": "Карты в корпоративном дизайне — 0 ₽",
+      "d": "Зарплатные карты с символикой компании бесплатно в рамках зарплатного проекта. Работает на HR-бренд.",
+      "say": "«Карты можно выпустить в вашем фирменном дизайне — в рамках зарплатного проекта это бесплатно».",
+      "href": "#biz-cards",
+      "w": [
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "t": {
+        "retain": 1,
+        "xl": 1,
+        "hire": 1
+      },
+      "check": "Условия выпуска в корпоративном дизайне по зарплатному проекту.",
+      "action": "Уточнить потребность в дизайне и макет.",
+      "decisions": [
+        "F029"
+      ]
+    },
+    {
+      "id": "award",
+      "t0": "Лучший зарплатный онлайн-банк",
+      "d": "Frank Award 2026: Сбер — «Лучший зарплатный онлайн-банк для корпоративных клиентов».",
+      "say": "«По версии Frank RG у нас лучший зарплатный онлайн-банк для компаний».",
+      "href": "#biz-money",
+      "w": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "t": {},
+      "check": "Период и организатор награды — в разделе продукта.",
+      "action": "Использовать как дополнительный факт, если он важен клиенту.",
+      "decisions": []
+    }
+  ],
+  "ASK": {
+    "key": [
+      "Периметр: сколько юрлиц и площадок",
+      "В какой системе считается зарплата (1С:ЗУП, SAP, собственная)",
+      "В каких банках сейчас получают зарплату сотрудники и как устроен текущий зарплатный проект"
+    ],
+    "ksb": [
+      "Где сейчас зарплатный проект и что в нём можно улучшить",
+      "В скольких банках получают зарплату сотрудники",
+      "Что компания уже даёт сотрудникам в соцпакете"
+    ],
+    "mmb": [
+      "Кто ведёт зарплату — бухгалтер, аутсорс или собственник",
+      "Сколько выплат самозанятым в месяц",
+      "Планы по кредитованию бизнеса"
+    ],
+    "gov": [
+      "Кто принимает решение — учреждение, централизованная бухгалтерия или учредитель",
+      "Где ближайшие отделения и банкоматы Сбера",
+      "Какими картами сейчас пользуются сотрудники"
+    ],
+    "skm": [
+      "Сколько площадок и смен, нужна ли выездная выдача карт",
+      "Порядок доступа на территорию для выдачи карт",
+      "Сколько сотрудников и в каких регионах работает предприятие"
+    ]
+  },
+  "WHY": {
+    "multibank": "сотрудники в разных банках",
+    "c1": "бухгалтерия в 1С",
+    "gig": "есть самозанятые / ГПХ",
+    "foreign": "есть иностранные работники",
+    "hire": "дефицит кадров",
+    "retain": "важно удержание",
+    "top": "сильный ТОП-менеджмент",
+    "sites": "несколько площадок",
+    "nw": "регион с картой жителя",
+    "other": "счёт в другом банке",
+    "l": "250–1000 сотрудников",
+    "xl": "1000+ сотрудников",
+    "s150": "средняя ЗП от 150 тыс. ₽",
+    "s500": "средняя ЗП от 500 тыс. ₽",
+    "cash": "сейчас платят наличными",
+    "cmp": "сравнивают с условиями другого банка",
+    "newpay": "новые получатели зарплаты",
+    "m": "численность 50–250 сотрудников",
+    "business_card": "используется бизнес-карта Сбера",
+    "custom_api": "нужна собственная API-интеграция"
+  },
+  "SI": {
+    "key": 0,
+    "ksb": 1,
+    "mmb": 2,
+    "gov": 3,
+    "skm": 4
+  },
+  "EX": {
+    "multi": "Как сейчас выплачивается зарплата в разные банки — возможность Мультиреестра для этого клиента уточните у закреплённого МЗП/СЗП",
+    "rko": "Где открыт расчётный счёт — возможность зарплатного проекта без РКО в Сбере уточните у закреплённого МЗП/СЗП"
+  },
+  "OBJ": {
+    "cash": {
+      "t": "«Мы платим зарплату наличными».",
+      "a": "Начать можно с обсуждения добровольного перехода на безналичную форму выплаты или изменения реквизитов по письменному заявлению работника и условиям трудового договора. Не предлагайте перечисление суммы МРОТ как универсальное правило. Уже после первого зачисления сотрудник становится зарплатным клиентом: бесплатное обслуживание карты, кешбэк до 10% в выбранных категориях, ставка по кредиту на 2 п.п. ниже и вклад «Зарплатный Максимум» до 12,65%. То есть люди начинают экономить и зарабатывать с первого же зачисления».",
+      "ask": "Какой порядок перехода на безналичную выплату или изменения реквизитов возможен с учётом заявлений работников и условий трудовых договоров?"
+    },
+    "cmp": {
+      "t": "«У сотрудников в других банках условия лучше».",
+      "a": "Сравнивать условия правильно: так работодатель заботится о сотрудниках. Спросите, какие опции другого банка сотрудники ценят больше всего, и предложите показать выгоду нашего предложения именно по ним — компании, а при желании и самим сотрудникам.",
+      "ask": "Какие опции другого банка сотрудники ценят больше всего — чтобы сравнить наглядно"
+    }
   }
-  function universalSay(){return '«У зарплатных клиентов есть банковские привилегии. Проверим, какие именно доступны вашим сотрудникам по действующим условиям, чтобы корректно рассчитать пользу для каждого».';}
+};
+  var REGION={unknown:'Регион не уточнён',spb:'Санкт-Петербург',lo:'Ленинградская область',pskov:'Псковская область',karelia:'Республика Карелия',other:'Другой регион'};
+  var CITY={spb:'Единая карта петербуржца',lo:'Ленинградская карта',pskov:'ЕКП «Псковская»',karelia:'ЕКП «Карельская»'};
+  var PAYROLL={unknown:'Статус получателей не уточнён',new:'Новые получатели зарплаты',existing:'Действующие получатели зарплаты'};
+  var GOALS={economy:'Снижение расходов компании',accounting:'Упрощение работы бухгалтерии',hr:'Найм и удержание сотрудников',delivery:'Организация выдачи карт',employee:'Привлекательность зарплатного проекта',finance:'Финансирование бизнеса',other:'Другая задача'};
+  // Exact task matches are independent of size and the old score.
+  var DIRECT={c1:'c1',api:'custom_api',multi:'multibank',rko:'other',gig:'gig',foreign:'foreign',hire:'hire',pref:'retain',top:'top',free:'cash'};
+  var GOALMATCH={free:['economy'],req:['accounting','delivery'],c1:['accounting'],api:['accounting'],multi:['accounting'],rko:['economy'],gig:['accounting'],foreign:['hr'],hire:['hr'],cards:['delivery'],pref:['hr','employee'],univ:['employee'],payslip:['accounting'],credit:['finance'],brand:['delivery']};
+  // Business-defined deterministic tiebreaker; never the order of the JSON.
+  var ORDER=['api','c1','multi','rko','gig','foreign','hire','free','pref','cards','req','payslip','univ','credit','top','city','safe','health','brand','award','pilot'];
+  var BY={};D.F.forEach(function(f){BY[f.id]=f});
+  var groups={l:'footprint',xl:'footprint',m:'footprint',sites:'footprint',hire:'people',retain:'people',cmp:'people',s150:'salary',s500:'salary',cash:'transition',newpay:'transition'};
+  var asOf='Редакция сайта и методики 1.7A · 24.12.2026. База сведений 19.11.2026; выборочная сверка открытых источников 07.12.2026 и отдельных условий 16–23.12.2026. Подбор не проверяет тарифы в реальном времени и не является официальным скорингом или клиентским оффером.';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function moscowDate(){
+    var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    return p.year+'-'+p.month+'-'+p.day;
+  }
   function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
-  function flags(){var o={};[].forEach.call(form.querySelectorAll('input[name="f"]:checked'),function(e){o[e.value]=1});return o}
-  function confirmed(){var o={};[].forEach.call(form.querySelectorAll('input[name="confirmed"]:checked'),function(e){o[e.value]=1});return o}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function render(){
-    var seg=val('seg')||'ksb', size=val('size')||'m', pay=val('pay')||'p70', rko=val('rko')||'sber', fl=flags(), verified=confirmed();
-    var region=(form.querySelector('#pick-region')||{}).value||'unknown', payroll=val('payroll')||'unknown';
-    var rf=document.getElementById('pick-rko'); if(rf){rf.hidden=(seg==='gov');} if(seg==='gov') rko='gov';
-    var ctx={}; for(var k in fl) ctx[k]=1; ctx[size]=1; if(rko==='other') ctx.other=1;
-    if(['spb','lo','pskov','karelia'].indexOf(region)>-1) ctx.nw=1;
-    if(pay!=='p0') ctx.s70=1; if(pay==='p150'||pay==='p500') ctx.s150=1; if(pay==='p500') ctx.s500=1;
-    if(payroll==='new') ctx.newpay=1;
-    var list=[], specialToCheck=[];
-    F.forEach(function(f){
-      /* Не включать в ТОП пилот без подтверждённой территории и индивидуального права на льготу. */
-      if(f.id==='pilot') return;
-      if(f.need && !f.need.every(function(n){return ctx[n]})) return;
-      if(f.needAny && !f.needAny.some(function(n){return ctx[n]})) return;
-      if(f.segs && f.segs.indexOf(seg)<0) return;
-      // B01/B03: relevant technologies only on explicit customer request.
-      if(f.id==='c1' && !ctx.c1) return;
-      if(f.id==='api' && !ctx.custom_api) return;
-      // B07: lending benefit only where the bank-product prerequisites are known.
-      if(f.id==='credit' && (seg!=='mmb' || rko!=='sber' || !ctx.business_card)) return;
-      // B08: interest does not equal verified eligibility; unconfirmed cases stay outside ТОП.
-      if((f.id==='multi'||f.id==='rko') && !verified[f.id]){
-        specialToCheck.push({f:f,check:VERIFY[f.id]});
-        return;
+  function checked(n){return Array.from(form.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.value})}
+  function read(){
+    return {seg:val('seg')||'ksb',size:val('size')||'m',pay:val('pay')||'p70',rko:val('rko')||'sber',region:form.querySelector('#pick-region').value||'unknown',payroll:val('payroll')||'unknown',flags:checked('f'),goals:checked('goal').slice(0,3),confirmed:checked('confirmed'),known:!!val('profile_known')};
+  }
+  function context(p){
+    var c={};p.flags.forEach(function(k){c[k]=true});c[p.size]=true;
+    if(p.seg!=='gov'&&p.rko==='other')c.other=true;
+    if(CITY[p.region])c.nw=true;
+    if(p.pay!=='p0')c.s70=true;
+    if(p.pay==='p150'||p.pay==='p500')c.s150=true;
+    if(p.pay==='p500')c.s500=true;
+    if(p.payroll==='new')c.newpay=true;
+    return c;
+  }
+  function score(f,c,seg){
+    var sums={},s=f.w[D.SI[seg]],reasons=[];
+    Object.keys(f.t).forEach(function(k){if(!c[k])return;var g=groups[k]||k;sums[g]=Math.max(sums[g]||0,f.t[k]);if(D.WHY[k])reasons.push(D.WHY[k])});
+    Object.keys(sums).forEach(function(k){s+=sums[k]});
+    // 70k is a meaningful employee scenario, not a promise for every employee.
+    if(f.id==='univ'&&c.s70)s++;
+    return {s:s,reasons:reasons};
+  }
+  function employeeDetail(p,c){
+    var t=BY.univ.d;
+    if(p.payroll==='new')t+=' Новым получателям зарплаты на СберКарту при выполнении условий может быть доступен «СберПрайм Зарплатный».';
+    else if(p.payroll==='existing')t+=' Для действующих получателей нельзя автоматически обещать специальный тариф для новых клиентов.';
+    else t+=' Уточните статус получателей перед обсуждением специального тарифа СберПрайм Зарплатный.';
+    if(c.s70)t+=' Средняя зарплата от 70 тыс. ₽ — повод проверить, у кого из сотрудников выполнен индивидуальный порог для повышенных условий СберПрайм Зарплатный (1% на все покупки и лимит 5 000 бонусов при применимости тарифа).';
+    else t+=' Даже при средней зарплате ниже 70 тыс. ₽ отдельно уточните число сотрудников с индивидуальным доходом от 70 тыс. ₽.';
+    return t;
+  }
+  function detail(f,p,c){
+    if(f.id==='univ')return employeeDetail(p,c);
+    if(f.id==='city')return 'Зарплата на региональную карту: '+CITY[p.region]+'. Уточните выпуск и условия по территории.';
+    if(f.id==='foreign'&&(p.region==='spb'||p.region==='lo'))return f.d+' В '+(p.region==='spb'?'Санкт-Петербурге':'Ленинградской области')+' — электронная карта трудового мигранта (ЭКТМ) от Сбера.';
+    return f.d;
+  }
+  function make(p,day){
+    var c=context(p),bag=[],pending=[],q=[],pkeys={},verified=p.confirmed,eligibleSpecial=['key','ksb'].indexOf(p.seg)>=0,creditNeed=p.goals.indexOf('finance')>=0,creditPrereq=p.seg==='mmb'&&p.rko==='sber'&&c.business_card;
+    function wait(id,reason){if(pkeys[id])return;pkeys[id]=1;pending.push({id:id,title:BY[id].t0,href:BY[id].href,reason:reason,check:BY[id].check,action:BY[id].action})}
+    function ask(s){if(q.indexOf(s)<0)q.push(s)}
+    D.F.forEach(function(f){
+      var id=f.id,match=(GOALMATCH[id]||[]).filter(function(g){return p.goals.indexOf(g)>=0}),direct=!!(DIRECT[id]&&c[DIRECT[id]]), why=[];
+      if(id==='pilot')return;
+      if(id==='c1'&&!c.c1)return;
+      if(id==='api'&&!c.custom_api)return;
+      if(id==='api'&&(p.seg==='mmb'||p.seg==='gov')){wait(id,'Потребность в API указана; применимость для этого сегмента и конкретной системы требует проверки.');return}
+      if(id==='multi'||id==='rko'){
+        if(!direct)return;
+        if(!eligibleSpecial){wait(id,'Потребность есть; подтверждённый специальный сценарий для этого сегмента не установлен. Не обещать тариф.');return}
+        if(verified.indexOf(id)<0){wait(id,'Специальные условия для текущего профиля не подтверждены.');return}
       }
-      var s=f.w[SI[seg]], why=[];
-      for(var k in f.t){ if(ctx[k]){ s+=f.t[k]; if(WHY[k] && why.indexOf(WHY[k])<0) why.push(WHY[k]); } }
-      if(s<=0 && !f.pin) return;
-      if(f.id==='city') why.push('регион: '+REGION[region]);
-      if(f.id==='api') why.push('отмечена потребность в собственной API-интеграции');
-      if(f.id==='credit') why.push('бизнес-карта и РКО в Сбере');
-      if((f.id==='multi'||f.id==='rko') && verified[f.id]) why.push('условия отмечены как подтверждённые');
-      var desc=f.id==='univ'?universalText(payroll):((ctx.s70&&f.d70)?f.d70:f.d);
-      list.push({f:f,s:s,why:why,d:desc,say:f.id==='univ'?universalSay():f.say});
+      if(id==='credit'){
+        if(!creditNeed)return;
+        if(p.seg!=='mmb'){wait(id,'Указана задача финансирования, но скидка ММБ не применима к выбранному сегменту. Обсудите другие предложения по финансированию.');pending[pending.length-1].title='Финансирование бизнеса — подобрать условия для сегмента';pending[pending.length-1].check='Условия финансирования для выбранного сегмента; скидку ММБ не предлагать.';pending[pending.length-1].action='Уточнить цель и направить к профильному специалисту.';return}
+        if(!creditPrereq){wait(id,'Указана задача финансирования; условия именно этой скидки для компании не установлены.');return}
+      }
+      if(f.need&&!f.need.every(function(n){return c[n]}))return;
+      if(f.needAny&&!f.needAny.some(function(n){return c[n]}))return;
+      if(f.segs&&f.segs.indexOf(p.seg)<0)return;
+      var sc=score(f,c,p.seg),s=sc.s;
+      if(s<=0&&!f.pin&&!direct&&!match.length)return;
+      // Non-specific premium and awards are reserve, not automatic leading arguments.
+      var tier=direct||match.length?3:sc.reasons.length||id==='city'||(id==='univ'&&c.s70)?2:1;
+      if(direct)why.push(D.WHY[DIRECT[id]]||'указана потребность');
+      match.forEach(function(g){why.push('задача: '+GOALS[g])});
+      sc.reasons.forEach(function(v){if(why.indexOf(v)<0)why.push(v)});
+      if(id==='city')why.push('регион: '+REGION[p.region]);
+      if(id==='credit')why.push('бизнес-карта и РКО в Сбере');
+      if(id==='multi'||id==='rko')why.push('специальные условия отмечены как подтверждённые для текущего профиля');
+      if(id==='univ'&&c.s70)why.push('нужно проверить индивидуальный порог 70 тыс. ₽');
+      if(!why.length)why.push(p.known?'базовый аргумент для сегмента':'типовой аргумент — профиль уточняется');
+      bag.push({id:id,title:f.t0,href:f.href,d:detail(f,p,c),say:f.say,check:f.check,action:f.action,tier:tier,direct:direct,goal:match.length>0,score:s,why:why,pin:!!f.pin,status:(tier===3?'По задаче клиента':tier===2?'По профилю':'Базовый аргумент')});
     });
-    list.sort(function(a,b){return b.s-a.s});
-    var pi=-1; list.forEach(function(x,i){if(x.f.pin)pi=i});
-    if(pi>6){ var p=list.splice(pi,1)[0]; list.splice(6,0,p); }
-    var top=list.slice(0,7), more=list.slice(7,12);
-    var topics=ASK[seg].slice();
-    if(region==='unknown') topics.push('В каком регионе оформляется зарплатный проект? Это влияет на региональные карты и пилоты.');
-    if(payroll==='unknown') topics.push('Сотрудники уже получают зарплату на СберКарту или станут новыми зарплатными клиентами?');
-    if(payroll==='existing') topics.push('Есть ли у сотрудников уже действующие подписки или пакеты? Не обещайте привилегии только для новых получателей.');
-    if(!ctx.c1) topics.push('В какой системе работает бухгалтерия? Использует ли 1С и нужен ли обмен через 1С:ДиректБанк?');
-    if(!ctx.custom_api) topics.push('Есть ли собственная ERP и задача по индивидуальной API-интеграции?');
-    if(seg==='mmb' && rko==='sber' && !ctx.business_card) topics.push('Использует ли компания бизнес-карту Сбера? Это одно из условий для обсуждения кредитной скидки.');
-    if(seg==='mmb' && rko!=='sber') topics.push('Готова ли компания рассмотреть РКО и бизнес-карту Сбера, если актуальна кредитная скидка?');
-    if(ctx.s150 || ctx.top) topics.push('Высокие зарплаты: проверьте у закреплённого МЗП/СЗП географию пилота, право на подключение и срок действия (СберПрайм до 28.02.2027; СберПремьер до 07.02.2027). Без подтверждения в ТОП не включать.');
-    if(ctx.multibank && ['mmb','gov','skm'].indexOf(seg)>-1) topics.push(EX.multi);
-    if(rko==='other' && ['mmb','skm'].indexOf(seg)>-1) topics.push(EX.rko);
-    var OB=D.OBJ||{}, objs=Object.keys(OB).filter(function(k){return ctx[k]});
-    objs.forEach(function(k){if(OB[k].ask) topics.push(OB[k].ask)});
-    var prof=[SEG[seg],SIZE[size],PAY[pay],REGION[region],PAYROLL[payroll],rko==='other'?'РКО в другом банке':rko==='gov'?'казначейство':'РКО в Сбере'].concat(Object.keys(fl).map(function(k){return WHY[k]}).filter(Boolean));
-    var h='';
-    h+='<header class="op-head"><div class="eyebrow">Шпаргалка к встрече · '+new Date().toLocaleDateString('ru-RU')+'</div><h3>ТОП фич для компании</h3><div class="op-prof">'+prof.map(function(p){return '<span>'+esc(p)+'</span>'}).join('')+'</div></header>';
+    bag.sort(function(a,b){return b.tier-a.tier||Number(b.goal)-Number(a.goal)||Number(b.direct)-Number(a.direct)||b.score-a.score||ORDER.indexOf(a.id)-ORDER.indexOf(b.id)||a.id.localeCompare(b.id)});
+    // The untouched example is not a fact about the customer. Lead with baseline
+    // business arguments instead of treating defaults as verified context.
+    if(!p.known&&!p.flags.length&&!p.goals.length&&p.region==='unknown'&&p.payroll==='unknown'&&!c.other){
+      var prelim=['req','free','univ','payslip','cards','safe','pref','health','brand','top','award'];
+      bag.sort(function(a,b){var x=prelim.indexOf(a.id),y=prelim.indexOf(b.id);return (x<0?999:x)-(y<0?999:y)||b.score-a.score||ORDER.indexOf(a.id)-ORDER.indexOf(b.id)});
+    }
+    // Keep 7, including the established universal argument. Explicit tasks remain visible in reserve.
+    var u=bag.findIndex(function(x){return x.pin});if(u>6)bag.splice(6,0,bag.splice(u,1)[0]);
+    var top=bag.slice(0,7),rest=bag.slice(7),reserve=rest.filter(function(x,i){return i<5||x.tier===3});
+    // When three leading items are displayed, no second ranking is invented.
+    top.forEach(function(x,i){x.lead=i<3});
+    if(!p.known)ask('Уточните фактический профиль: сегмент, численность, среднюю зарплату и расчётный счёт.');
+    if(!p.goals.length)ask('Какая задача важнее всего для компании на этой встрече?');
+    if(p.goals.indexOf('other')>=0)ask('Какая другая задача важна клиенту?');
+    if(p.region==='unknown')ask('В каком регионе оформляется зарплатный проект?');
+    if(p.payroll==='unknown')ask('Сотрудники уже получают зарплату в Сбере или станут новыми получателями?');
+    if(p.payroll==='existing')ask('Есть ли у сотрудников действующие пакеты и подписки?');
+    if(p.goals.indexOf('accounting')>=0&&!c.c1&&!c.custom_api)ask('Какая учётная система используется, нужна ли 1С:ДиректБанк или собственная API-интеграция?');
+    if(p.seg==='mmb'&&!creditNeed)ask('Есть ли у компании планы по кредитованию бизнеса?');
+    if(c.gig)ask('Какие выплаты проводятся самозанятым, а какие — по иным договорам ГПХ?');
+    if(p.goals.indexOf('hr')>=0&&!c.hire)ask('Что важнее: подбор новых сотрудников или удержание текущего коллектива?');
+    if(c.cash)ask(D.OBJ.cash.ask);
+    if(c.cmp)ask(D.OBJ.cmp.ask);
+    D.ASK[p.seg].forEach(function(s){if(q.length<3)ask(s)});
+    // Three most useful questions; overflow is not thrown away, it is shown separately.
+    var pilots=[];
+    if(c.s150||c.top){
+      if(day<='2027-02-28')pilots.push('СберПрайм бесплатно при выполнении условий: индивидуальная зарплата от 150 тыс. ₽/мес; срок пилота до 28.02.2027 включительно.');
+      if(day<='2027-02-07'&&(c.s500||c.top||c.s150))pilots.push('СберПремьер 2-го уровня бесплатно при выполнении условий: индивидуальная зарплата от 500 тыс. ₽/мес; срок пилота до 07.02.2027 включительно.');
+      if(!pilots.length)pilots.push('Указанные ранее пилотные предложения завершились. Проверьте актуальные программы у закреплённого МЗП/СЗП.');
+    }
+    var objs=Object.keys(D.OBJ).filter(function(k){return c[k]}).map(function(k){return D.OBJ[k]});
+    var prof=[D.SEG[p.seg],D.SIZE[p.size],D.PAY[p.pay],REGION[p.region],PAYROLL[p.payroll],p.seg==='gov'?'Казначейство':c.other?'РКО в другом банке':'РКО в Сбере'].concat(p.flags.map(function(k){return D.WHY[k]}).filter(Boolean));
+    var employee=[{title:'Кешбэк и СберПрайм',href:'#emp-cashback'},{title:'СберМобайл',href:'#emp-mobile'},{title:'Вклады и счета',href:'#emp-savings'}];
+    if(c.retain||c.cmp||p.goals.indexOf('employee')>=0||p.goals.indexOf('hr')>=0){employee.push({title:'СберАвто — условия предложений',href:'#szb164-auto'},{title:'Партнёрские привилегии',href:'#emp-partners'})}
+    return {profile:prof,known:p.known,goals:p.goals.map(function(k){return GOALS[k]}),top:top,reserve:reserve,pending:pending,questions:q.slice(0,3),extraQuestions:q.slice(3),pilots:pilots,objections:objs,employee:employee,prepared:day.split('-').reverse().join('.'),edition:asOf,example:{n:{s:30,m:150,l:500,xl:1500}[p.size],s:{p0:50000,p70:100000,p150:250000,p500:600000}[p.pay]}};
+  }
+  function link(x){return '<a href="'+esc(x.href)+'">'+esc(x.title)+'</a>'}
+  function sectionText(r){
+    function url(x){return 'https://alekseik83.github.io/SZB_salary_pack/'+x}
+    var t=['ТОП фич для компании — '+(r.known?'уточнённый профиль':'предварительный профиль'),'Дата подготовки (МСК): '+r.prepared,r.edition,'Профиль: '+r.profile.join('; '),'Задачи: '+(r.goals.join('; ')||'Не уточнены'),'','ТОП-7'];
+    function line(x,i){return [(i+1)+'. '+x.title+(x.lead?' — начинать с этого (если задача подтверждена)':'')+(x.pin?' [Всегда в ТОП]':''),x.d,'Почему: '+x.why.join('; '),'Фраза: '+x.say,'Проверить: '+x.check,'Следующий шаг: '+x.action,'Раздел: '+url(x.href)].join('\n')}
+    r.top.forEach(function(x,i){t.push(line(x,i),'')});
+    if(r.reserve.length){t.push('Дополнительные аргументы');r.reserve.forEach(function(x){t.push(x.title+' — '+x.why.join('; ')+'. Проверить: '+x.check+'. Следующий шаг: '+x.action+' ('+url(x.href)+')')})}
+    if(r.pending.length){t.push('Проверить перед предложением');r.pending.forEach(function(x){t.push(x.title+' — '+x.reason+' Проверить: '+x.check+' Следующий шаг: '+x.action+' ('+url(x.href)+')')})}
+    if(r.pilots.length)t.push('Пилотные предложения — отдельно от ТОП','Не обещать до подтверждения территории, права конкретного сотрудника и срока у МЗП/СЗП. Средняя зарплата компании не подтверждает право.',...r.pilots,'Раздел: '+url('#emp-premium'));
+    if(r.objections.length){t.push('Отработка возражений');r.objections.forEach(function(o){t.push(o.t+' '+o.a+' Условия конкретных льгот уточняются перед предложением.')})}
+    t.push('Важно обсудить с компанией',...r.questions,...r.extraQuestions,'Материалы для сотрудников — условия проверяются отдельно',...r.employee.map(function(x){return x.title+' ('+url(x.href)+')'}),'Калькулятор: пример '+r.example.n+' чел., '+r.example.s+' ₽/мес — не данные клиента. Перед расчетом уточнить фактические значения.');
+    return t.join('\n');
+  }
+  function sectionHTML(r){
+    var h='<header class="op-head"><div class="eyebrow">Шпаргалка к встрече · '+esc(r.prepared)+' (МСК)</div><h3>ТОП фич для компании</h3><p class="op-profile-state">'+(r.known?'Профиль отмечен как уточнённый':'Предварительная подборка — уточните профиль и задачи')+'</p><div class="op-prof">'+r.profile.map(function(p){return '<span>'+esc(p)+'</span>'}).join('')+'</div><p class="op-goals"><b>Задачи:</b> '+esc(r.goals.join(' · ')||'пока не уточнены')+'</p></header>';
+    h+='<p class="op-guide">'+(r.known&&r.goals.length?'Начните с трёх первых аргументов.':'Три первых аргумента — ориентир до уточнения задачи.')+' Остальные используйте по ходу встречи; условия проверяются отдельно.</p>';
     h+='<ol class="op-top">';
-    top.forEach(function(x,i){
-      h+='<li><div class="op-n">'+(i+1)+'</div><div class="op-b"><div class="op-t"><a href="'+x.f.href+'">'+esc(x.f.t0)+'</a>'+(x.f.pin?' <span class="flag">Всегда в ТОП</span>':'')+'</div><p>'+esc(x.d)+'</p>'+(x.why.length?'<div class="op-why">Почему для них: '+esc(x.why.join(', '))+'</div>':'')+'<div class="op-say">'+esc(x.say)+'</div>'+(VERIFY[x.f.id]?'<div class="op-verify" title="'+esc(VERIFY[x.f.id])+'">Проверить условия: '+esc(VERIFY[x.f.id])+'</div>':'')+'</div></li>';
-    });
+    r.top.forEach(function(x,i){h+='<li data-argument="'+esc(x.id)+'"><div class="op-n">'+(i+1)+'</div><div class="op-b"><div class="op-t">'+link(x)+(x.pin?' <span class="flag">Всегда в ТОП</span>':'')+'</div><div class="op-label">'+esc(x.status)+(x.lead?' · Начать с этого':'')+'</div><p>'+esc(x.d)+'</p><div class="op-why">Почему: '+esc(x.why.join('; '))+'</div><div class="op-say">'+esc(x.say)+'</div><p class="op-check"><b>Проверить:</b> '+esc(x.check)+'</p><p class="op-next"><b>Следующий шаг:</b> '+esc(x.action)+'</p></div></li>'});
     h+='</ol>';
-    if(more.length) h+='<div class="op-more"><b>Если останется время:</b> '+more.map(function(x){return '<a href="'+x.f.href+'">'+esc(x.f.t0)+'</a>'}).join(' · ')+'</div>';
-    if(specialToCheck.length) h+='<div class="op-restrictions"><h4>Проверить перед предложением</h4><p>Эти возможности могут быть интересны клиенту, но пока не включены в рейтинг: индивидуальная применимость и тариф не подтверждены в анкете.</p><ul>'+specialToCheck.map(function(x){return '<li><a href="'+x.f.href+'">'+esc(x.f.t0)+'</a> — '+esc(x.check||'Условия и тариф требуют подтверждения')+'</li>'}).join('')+'</ul></div>';
-    if(objs.length) h+='<div class="op-box op-obj"><h4>Отработка возражений</h4>'+objs.map(function(k){return '<p><b>'+esc(OB[k].t)+'</b> '+esc(OB[k].a)+'</p>'}).join('')+'<p class="op-objlink"><a href="#objections">Полные формулировки — в разделе «Возражения» →</a></p></div>';
-    if(ctx.s150 || ctx.top) h+='<div class="op-restrictions"><h4>Пилотные предложения — отдельно от ТОП</h4><p>Потенциальные привилегии для высоких зарплат не включены в рейтинг: неизвестна применимость к территории и сотруднику. <a href="#emp-premium">Посмотреть условия пилота</a> и подтвердить их перед предложением.</p></div>';
-    h+='<div class="op-box op-discuss"><h4>Важно обсудить с компанией</h4><ul>'+topics.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>';
-    h+='<div class="op-actions"><a href="#calc" id="op-calc" class="op-calc">Посчитать выгоду для коллектива →</a><button type="button" id="op-copy">Скопировать текстом</button><button type="button" id="op-print" hidden>Печать / PDF</button><span id="op-msg" role="status"></span></div>';
-    out.innerHTML=h;
-    var oc=document.getElementById('op-calc'); if(oc) oc.onclick=function(){window.CALC_PREFILL={n:{s:30,m:150,l:500,xl:1500}[size]||150,s:{p0:50000,p70:100000,p150:250000,p500:600000}[pay]||80000}};
-    out._text=['ТОП фич для компании — '+prof.join(', '),'', 'Дата подготовки шпаргалки: '+new Date().toLocaleDateString('ru-RU')+'.', 'База сведений: 19.11.2026. Сверка открытых источников: 07.12.2026 (выборочная, не подтверждает все тарифы). Версия сайта: 1.6G.2 от 23.12.2026.', 'Важно: условия сверить по действующим тарифам и договору конкретного клиента.', ''].concat(top.map(function(x,i){return (i+1)+'. '+x.f.t0+' — '+x.d+(x.why.length?' Почему для них: '+x.why.join(', ')+'.':'')+' Сказать: '+x.say+(VERIFY[x.f.id]?' Проверить: '+VERIFY[x.f.id]:'')})).concat(specialToCheck.length?['','Проверить перед предложением:'].concat(specialToCheck.map(function(x){return '— '+x.f.t0+': индивидуальные условия и тариф проверить перед включением в предложение.'})):[]).concat(objs.length?[''].concat(['Отработка возражений:'],objs.map(function(k){return '— '+OB[k].t+' '+OB[k].a})):[]).concat(['','Важно обсудить с компанией:'],topics.map(function(w){return '— '+w})).join('\n');
-    var top_=true; try{top_=window.self===window.top}catch(e){top_=false}
-    var pb=document.getElementById('op-print'); if(top_){pb.hidden=false;pb.onclick=function(){
+    if(r.reserve.length)h+='<div class="op-more"><h4>Дополнительные аргументы</h4><ul>'+r.reserve.map(function(x){return '<li data-argument="'+esc(x.id)+'">'+link(x)+'<div>'+esc(x.why.join('; '))+'</div><div><b>Проверить:</b> '+esc(x.check)+'</div><div><b>Следующий шаг:</b> '+esc(x.action)+'</div></li>'}).join('')+'</ul></div>';
+    if(r.pending.length)h+='<div class="op-restrictions"><h4>Проверить перед предложением</h4><p>Потребность видна, но возможность или условия ещё не подтверждены. Не включено в ТОП.</p><ul>'+r.pending.map(function(x){return '<li data-argument="'+esc(x.id)+'">'+link(x)+' — '+esc(x.reason)+'<div><b>Проверить:</b> '+esc(x.check)+'</div><div><b>Следующий шаг:</b> '+esc(x.action)+'</div></li>'}).join('')+'</ul></div>';
+    if(r.pilots.length)h+='<div class="op-restrictions op-pilots"><h4>Пилотные предложения — отдельно от ТОП</h4><p>Не обещать до подтверждения территории, права конкретного сотрудника и срока у МЗП/СЗП. Средняя зарплата компании не подтверждает право.</p><ul>'+r.pilots.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><a href="#emp-premium">Условия премиального обслуживания →</a></div>';
+    if(r.objections.length)h+='<div class="op-box op-obj"><h4>Отработка возражений</h4>'+r.objections.map(function(o){return '<p><b>'+esc(o.t)+'</b> '+esc(o.a)+' Условия конкретных льгот уточняются перед предложением.</p>'}).join('')+'<p class="op-objlink"><a href="#objections">Полные формулировки — в разделе «Возражения»</a></p></div>';
+    h+='<div class="op-box op-discuss"><h4>Важно обсудить с компанией</h4><ul>'+r.questions.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>'+(r.extraQuestions.length?'<h4 class="op-extra-title">Дополнительно уточнить</h4><ul>'+r.extraQuestions.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>':'')+'</div>';
+    h+='<div class="op-box op-employee"><h4>Материалы для сотрудников</h4><p>Условия каждого предложения проверяются отдельно.</p><ul>'+r.employee.map(function(x){return '<li>'+link(x)+'</li>'}).join('')+'</ul></div>';
+    h+='<p class="op-edition">'+esc(r.edition)+'</p>';
+    h+='<div class="op-actions"><a href="#calc" id="op-calc" class="op-calc">Посчитать выгоду для коллектива →</a><p class="op-calc-note">Условный пример: '+r.example.n+' чел., '+r.example.s.toLocaleString('ru-RU')+' ₽/мес. Это не фактические данные компании. Уточните значения перед расчетом.</p><button type="button" id="op-example">Подставить пример в калькулятор</button><button type="button" id="op-copy">Скопировать текстом</button><button type="button" id="op-print" hidden>Печать / PDF</button><span id="op-msg" role="status" aria-live="polite"></span></div>';
+    return h;
+  }
+  var profileKey=null;
+  function key(p){return JSON.stringify([p.seg,p.size,p.pay,p.rko,p.region,p.payroll,p.flags.slice().sort()])}
+  function controls(){
+    var p=read(),k=key(p),feedback=document.getElementById('pick-confirm-note');
+    // Confirmation is local, tied to the current profile; change => explicit recheck.
+    if(profileKey!==null&&profileKey!==k){
+      var had=p.confirmed.length;
+      form.querySelectorAll('input[name="confirmed"]').forEach(function(e){e.checked=false});
+      var known=form.querySelector('input[name="profile_known"]');if(known)known.checked=false;
+      if(had&&feedback)feedback.textContent='Профиль изменился — подтвердите специальные условия заново.';
+    }
+    profileKey=k;
+    var goals=form.querySelectorAll('input[name="goal"]'),count=0;
+    goals.forEach(function(e){if(e.checked){if(count>=3)e.checked=false;else count++}});
+    goals.forEach(function(e){e.disabled=count>=3&&!e.checked});
+    var goalCount=document.getElementById('pick-goal-count');if(goalCount)goalCount.textContent='Выбрано '+count+' из 3';
+    p=read();var c=context(p),special=['key','ksb'].indexOf(p.seg)>=0;
+    form.querySelectorAll('input[name="confirmed"]').forEach(function(e){e.disabled=!special||(e.value==='multi'?!c.multibank:!c.other);if(e.disabled)e.checked=false});
+    var rf=document.getElementById('pick-rko');if(rf)rf.hidden=p.seg==='gov';
+    return read();
+  }
+  function render(){
+    var p=controls(),r=make(p,moscowDate());out.innerHTML=sectionHTML(r);out._text=sectionText(r);
+    // Result model exposed on the output element only for reproducible, local regression checks.
+    out._pickResult=r;
+    document.getElementById('op-calc').onclick=function(){window.CALC_PREFILL=null};
+    document.getElementById('op-example').onclick=function(){window.CALC_PREFILL={n:r.example.n,s:r.example.s};location.hash='calc'};
+    var pb=document.getElementById('op-print');if(window.self===window.top){pb.hidden=false;pb.onclick=function(){
       var root=document.documentElement;root.classList.add('printing-pick');
       var cleanup=function(){root.classList.remove('printing-pick');window.removeEventListener('afterprint',cleanup)};
-      window.addEventListener('afterprint',cleanup);
-      try{window.print()}catch(e){cleanup();}
-      setTimeout(cleanup,30000); // Fallback for browsers that do not emit afterprint.
+      window.addEventListener('afterprint',cleanup);try{window.print()}catch(e){cleanup()}setTimeout(cleanup,30000)
     }}
     document.getElementById('op-copy').onclick=function(){
-      var msg=document.getElementById('op-msg'), t=out._text;
-      var ok=function(){msg.textContent='Скопировано'}, fail=function(){var ta=document.createElement('textarea');ta.value=t;ta.className='op-ta';out.appendChild(ta);ta.select();msg.textContent='Выделено — нажмите «Копировать»'};
-      if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,fail)}else fail();
+      var msg=document.getElementById('op-msg'),t=out._text,ok=function(){msg.textContent='Скопировано'},fail=function(){var old=out.querySelector('.op-ta');if(old)old.remove();var ta=document.createElement('textarea');ta.value=t;ta.className='op-ta';ta.setAttribute('aria-label','Текст шпаргалки');out.appendChild(ta);ta.select();msg.textContent='Выделено — нажмите «Копировать»'};
+      if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fail);else fail()
     };
   }
   form.addEventListener('change',render);
-  form.addEventListener('reset',function(){setTimeout(render,0)});
+  form.addEventListener('reset',function(){setTimeout(function(){profileKey=null;var f=document.getElementById('pick-confirm-note');if(f)f.textContent='';render()},0)});
+  window.addEventListener('szb-date-refreshed',render);
   render();
 })();
 </script>
