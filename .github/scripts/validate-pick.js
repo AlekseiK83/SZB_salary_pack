@@ -1,7 +1,7 @@
 /* Reproducible engine tests. No browser required: only the form/DOM interface is mocked. */
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const file=process.argv[2]||path.join(__dirname,'../../index.html'), html=fs.readFileSync(file,'utf8');
-const src=html.split('/* ===== Подбор ТОП-фич для компании · 1.7A ===== */')[1].split('</script>')[0];
+const src=html.split('/* ===== Подбор ТОП-фич для компании · 1.7B ===== */')[1].split('</script>')[0];
 const inputs=Array.from(html.match(/<form[^>]+id="pick-form"[\s\S]*?<\/form>/)[0].matchAll(/<input\b[^>]+>/g)).map(x=>{
  const t=x[0], attr=k=>(t.match(new RegExp(k+'="([^"]*)"'))||[])[1];
  return {name:attr('name'),value:attr('value'),id:attr('id'),type:attr('type'),checked:/\schecked(?:\s|>)/.test(t),disabled:false}
@@ -111,4 +111,44 @@ T.day('2027-02-07');assert.equal(T.result().r.pilots.length,2);
 T.day('2027-02-08');assert.equal(T.result().r.pilots.length,1);assert(!T.result().r.pilots[0].includes('СберПремьер'));
 T.day('2027-02-28');assert.equal(T.result().r.pilots.length,1);
 T.day('2027-03-01');assert(T.result().r.pilots[0].includes('завершились'));assert(!T.result().copy.includes('СберПрайм бесплатно при выполнении условий: индивидуальная'));
-console.log(JSON.stringify({scenarioCount:n,original:281,extended:j,formAndBoundary:'PASS',named},null,2));
+// Unknown-state and goal coverage tests. Preserve all previous assertions.
+let newCount=0;
+const combos=[
+ ['accounting','hr','finance'],['economy','delivery','employee'],['hr','employee','other'],['finance'],['other'],['accounting'],[]
+];
+for(const seg of ['unknown',...segs])for(const size of ['unknown','s','xl'])for(const pay of ['unknown','p0','p70','p500'])for(const rko of ['unknown','sber','other']){
+ const flags=patterns[newCount%patterns.length], goals=combos[newCount%combos.length];
+ const x=test({seg,size,pay,rko,flags,goals,known:false,confirmed:[]},'1.7B unknown '+newCount);newCount++;
+ assert.equal(x.r.coverage.length,goals.length);
+ for(const g of x.r.coverage){
+  if(g.status==='argument')assert(x.r.top.slice(0,3).some(a=>a.title===g.argument&&a.goalIds.includes(g.id)));
+  else assert(g.question&&g.needsCheck);
+ }
+ if(seg==='unknown'){
+  assert(x.r.profile.includes('Сегмент не уточнён'));
+  assert(![...x.top,...x.reserve].includes('credit'));
+  if(flags.includes('custom_api'))assert(x.pending.includes('api'));
+ }
+ if(pay==='unknown'){
+  assert(x.r.profile.includes('Средняя зарплата не уточнена'));
+  assert(!x.r.top.find(a=>a.id==='univ').d.includes('Средняя зарплата от 70 тыс.'));
+ }
+ if(rko==='unknown'&&seg!=='gov')assert(x.r.profile.includes('РКО не уточнён'));
+ if(x.pending.length){
+  assert(x.html.indexOf('Проверить перед предложением')<x.html.indexOf('class="op-top"'));
+  assert(x.copy.indexOf('Проверить перед предложением')<x.copy.indexOf('ТОП-7'));
+ }
+}
+// all 3 distinct applicable goals, no displacement of pinned universal
+const balanced=test(known({seg:'ksb',flags:['c1','custom_api','multibank','hire','retain','sites'],goals:['accounting','hr','delivery'],confirmed:['multi']}),'balance three',true);
+assert(balanced.r.coverage.every(g=>g.status==='argument'));
+const financePending=test({seg:'unknown',size:'unknown',pay:'unknown',rko:'unknown',goals:['finance']},'finance unknown',true);
+assert(financePending.r.coverage[0].status==='question'&&financePending.pending.includes('credit'));
+T.apply(known({seg:'ksb',rko:'other',flags:['multibank'],confirmed:['multi','rko']}));
+T.elems.filter(e=>e.name==='size').forEach(e=>e.checked=e.value==='xl');T.change();
+T.elems.find(e=>e.name==='confirmed'&&e.value==='multi').checked=true;T.change();
+assert(T.nodes['pick-confirm-note'].textContent.includes('договор без РКО'));assert(!T.nodes['pick-confirm-note'].textContent.includes('мультиреестр'));
+T.elems.find(e=>e.name==='confirmed'&&e.value==='rko').checked=true;T.change();
+assert.equal(T.nodes['pick-confirm-note'].textContent,'');
+assert.equal(n,3390);assert.equal(newCount,216);
+console.log(JSON.stringify({scenarioCount:n,baseline:3172,newUnknown:newCount,newFocused:2,formAndBoundary:'PASS',named},null,2));
