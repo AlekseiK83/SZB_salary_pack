@@ -1016,6 +1016,78 @@ footer.site p{margin:0}
 @media(max-width:350px){#emp-partners .szb164-steps{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#emp-partners .szb164-motion .szb164-line,#emp-partners .szb164-motion .szb164-vehicle,#emp-partners .szb164-motion .szb164-wheel,#emp-partners .szb164-motion .szb164-coupon{animation:none!important}}
 @media print{#emp-partners .szb164-motion{display:none!important}}
+/* 1.7B — scoped UI; no product CSS outside #pick. */
+#pick .pick-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0;gap:15px}
+#pick .pick-mode{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);padding:4px;border:1px solid var(--line);border-radius:12px;gap:4px}
+#pick .pick-mode button{font:inherit;font-weight:650;font-size:14px;min-height:44px;cursor:pointer;color:var(--muted);border:1px solid transparent;border-radius:9px;background:none}
+#pick .pick-mode button[aria-pressed=true]{background:var(--surface);color:var(--biz);border-color:var(--line);box-shadow:0 2px 5px #0000000d}
+#pick .pick-expert{display:grid;gap:15px;min-width:0}
+#pick [data-mode=quick] .pick-expert{display:none}
+#pick .seg{grid-template-columns:1fr 1fr;gap:7px}
+#pick .seg label span{padding:9px 10px;font-size:13px;height:100%;min-height:47px;box-sizing:border-box}
+#pick .seg label small{font-size:11px}
+#pick .checks label span{min-height:44px;display:flex;align-items:center}
+#pick .pick-form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pick .pick-show,#pick .pick-expand{border:1px solid var(--biz);border-radius:11px;min-height:46px;padding:10px 15px;background:var(--biz);color:var(--on-acc);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+#pick .pick-show{flex:1;min-width:0}
+#pick .pick-reset{min-height:44px}
+#pick .onepage{scroll-margin-top:90px;min-width:0}
+#pick .onepage:focus{outline:2px solid var(--biz);outline-offset:4px}
+#pick .op-quick-actions{margin:13px 0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+#pick .op-quick-actions button,#pick .op-quick-actions a{min-height:44px;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px;white-space:normal;box-sizing:border-box}
+#pick .op-quick-actions a{border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--surface)}
+#pick .op-quick-actions #op-msg{align-self:center;overflow-wrap:anywhere}
+#pick .op-ta{min-height:150px}
+#pick .op-coverage{margin:14px 0;padding:13px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+#pick .op-coverage h4,#pick .op-top-title{font-size:16px;margin:0 0 8px}
+#pick .op-coverage ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+#pick .op-coverage-item{display:grid;gap:3px;border-top:1px solid var(--line);padding-top:8px;font-size:13px;overflow-wrap:anywhere}
+#pick .op-coverage-item:first-child{border-top:0;padding-top:0}
+#pick .op-coverage-item span{color:var(--biz);font-weight:600}
+#pick .op-coverage-item small{color:var(--muted);font-size:12px}
+#pick .op-top-title{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+#pick .op-top-count{font-size:12px;color:var(--muted);font-weight:500}
+#pick .op-compact .op-top li:nth-child(n+4),#pick .op-compact .op-detail,#pick .op-compact .op-full{display:none}
+#pick .pick-expand{width:100%;background:var(--surface);color:var(--biz);margin:14px 0 0}
+#pick .op-top li{grid-template-columns:28px minmax(0,1fr);gap:10px}
+#pick .op-check,#pick .op-next,#pick .op-say{overflow-wrap:anywhere}
+#pick .op-compact .op-top{margin-top:12px;gap:10px}
+#pick .op-compact .op-t{font-size:16px}
+#pick .op-compact .op-say{font-size:14px}
+#pick #op-print[hidden]{display:none!important}
+#pick button:focus-visible,#pick a:focus-visible{outline:2px solid var(--emp);outline-offset:2px}
+@media(max-width:860px){
+ #pick .pick{gap:14px;margin-top:14px}
+ #pick .pick-form{padding:14px}
+ #pick .onepage{padding:15px}
+ #pick .op-head h3{font-size:22px}
+ #pick .op-prof span{font-size:11px}
+ #pick .sp-micro{margin-block:12px}
+ #pick .pick-status{margin-top:12px}
+}
+@media(max-width:360px){#pick .pick-form{padding:12px}#pick .seg label span{font-size:12px;padding:8px}#pick .onepage{padding:12px}#pick .op-quick-actions{grid-template-columns:1fr}#pick .op-n{font-size:20px}}
+@media print{
+ html.printing-pick #pick .op-compact .op-top li:nth-child(n+4){display:block!important}
+ html.printing-pick #pick .op-compact .op-detail,html.printing-pick #pick .op-compact .op-full{display:block!important}
+ html.printing-pick #pick .pick-expand,html.printing-pick #pick .op-top-title,html.printing-pick #pick .op-ta{display:none!important}
+ html.printing-pick #pick .op-coverage{break-inside:avoid}
+}
+/* The interactive task comes first; the original animation is left intact below it. */
+#pick .pick-status{margin:12px 0 0;padding:10px 13px}
+#pick .pick{margin-top:14px}
+#pick .pick+.sp-micro{margin-top:20px}
+@media(max-width:860px){
+ #pick .view-head .big{display:none}
+ #pick .view-head .intro{font-size:15px;line-height:1.45}
+ #pick .view-head{padding-bottom:10px}
+ #pick .pick-status{font-size:12px}
+}
+@page szb-picker-sheet{size:A4;margin:12mm}
+@media print{
+ html.printing-pick #pick .onepage{page:szb-picker-sheet}
+ html.printing-pick #pick h4{break-after:avoid;page-break-after:avoid}
+}
+
 </style>
 <!-- 1.6E technical hotfix: explicit 1C confirmation, archived search, Moscow expiry, afterprint cleanup. Product copy unchanged. -->
 </head>
@@ -1033,7 +1105,7 @@ footer.site p{margin:0}
       <a href="#bank-site">Сайт банка</a>
       <a href="#sources">Источники</a>
       <button class="srch" type="button" id="srch-open" aria-label="Поиск по пакету" title="Поиск по пакету (клавиша /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-      <a class="pdf" href="paket-prodavca-zp.pdf?v=1.7A" target="_blank" rel="noopener nofollow">PDF · пакет продавца</a>
+      <a class="pdf" href="paket-prodavca-zp.pdf?v=1.7B" target="_blank" rel="noopener nofollow">PDF · пакет продавца</a>
     </nav>
   </div>
 </header>
@@ -1107,9 +1179,9 @@ footer.site p{margin:0}
       <nav class="hub-links" aria-label="Быстрые ссылки">
         <a href="#objections">Возражения</a>
         <a href="#bank-site">Сайт банка</a>
-        <a href="paket-prodavca-zp.pdf?v=1.7A" target="_blank" rel="noopener nofollow">Пакет продавца (PDF)</a>
+        <a href="paket-prodavca-zp.pdf?v=1.7B" target="_blank" rel="noopener nofollow">Пакет продавца (PDF)</a>
       </nav>
-      <p class="hub-date">Версия сайта 1.7A · 24.12.2026 · тарифы уточнять по действующим условиям</p>
+      <p class="hub-date">Версия сайта 1.7B · 29.12.2026 · тарифы уточнять по действующим условиям</p>
     </section>
 
     <div class="hero">
@@ -1164,7 +1236,7 @@ footer.site p{margin:0}
 </div>
 </div>
       <div class="stamp">
-        <div><b>Версия сайта: 1.7A, обновлена 24.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; опции «Библиотека роста» и «Врачи онлайн» — 23.12.2026; предложения СберАвто — 22.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
+        <div><b>Версия сайта: 1.7B, обновлена 29.12.2026.</b> Проверка открытых источников: 07.12.2026 (выборочно; не означает подтверждения всех условий). Материалы 1С/«Парус» и Литрес сверены 16.12.2026; опции «Библиотека роста» и «Врачи онлайн» — 23.12.2026; предложения СберАвто — 22.12.2026. Неофициальный материал, собран из информации в открытых источниках. Для передачи клиентам используйте только утверждённые формы офферов и презентаций.</div>
         <div>Ставки и тарифы меняются. Перед встречей сверьте цифры с действующими условиями.</div>
         <div class="upd-widget" data-upd></div>
         <div>Пометки у строк: <span class="flag">Пилот</span> — работает только на части территорий, <span class="flag">РГС · КСБ</span> — только для этих сегментов, <span class="flag new">Новое</span> — недавно запущенная опция.</div>
@@ -2184,56 +2256,73 @@ footer.site p{margin:0}
 
 <!-- ============================ ПОДБОР ТОП-ФИЧ ============================ -->
 <section class="view neutral" id="pick" aria-labelledby="t-pick"><div class="wrap">
-  <div class="crumbs"><a href="#home">← Главная</a><span class="tag">Подбор</span><span class="flag">Бета-версия</span></div>
-  <div class="view-head"><div><h2 id="t-pick">ТОП фич для компании</h2><p class="intro">Отметьте, что знаете о клиенте. Рядом (на телефоне — ниже) сразу соберётся шпаргалка для менеджера: какие возможности рассказать первыми, почему именно этой компании, что сказать и что важно обсудить с компанией.</p></div><div class="big">ТОП-7<small>аргументы к встрече</small></div></div>
-  <!-- SZB micro-banner v1.5: pick; decorative scene has no independent product claim -->
-  <div class="sp-micro sp-micro--slate sp-micro--flow" data-sp-section="pick" role="group" aria-label="Кратко о разделе: Рекомендации под клиента">
-    <div class="sp-copy"><span class="sp-kicker">ПОДГОТОВКА К ВСТРЕЧЕ</span><div class="sp-headline">Рекомендации под клиента</div><p class="sp-desc">Профиль формирует список аргументов для обсуждения.</p></div>
-    <div class="sp-scene" aria-hidden="true"><div class="sp-flow sp-flow--3" aria-hidden="true"><span class="sp-node"><b>Профиль</b><small>параметры</small></span><span class="sp-connector" aria-hidden="true"><i></i></span><span class="sp-node"><b>Подбор</b><small>приоритет</small></span><span class="sp-connector" aria-hidden="true"><i></i></span><span class="sp-node"><b>Скрипт</b><small>встреча</small></span></div></div>
-    <span class="sp-qualifier">Проверить условия</span>
-  </div>
+  <div class="crumbs"><a href="#home">← Главная</a><span class="tag">Подбор</span><span class="flag">1.7B</span></div>
+  <div class="view-head"><div><h2 id="t-pick">Подбор аргументов к встрече</h2><p class="intro">Выберите сегмент и до трёх задач. Получите три аргумента для начала встречи и полный ТОП-7 с условиями проверки.</p></div><div class="big">ТОП-7<small>аргументы к встрече</small></div></div>
 
 
-  <p class="pick-status" role="note">Подбор учитывает задачи и профиль компании, не проверяет тарифы в реальном времени. Начальные параметры — типовой пример. Условия, географию пилотов и доступность продуктов подтвердите перед предложением клиенту.</p>
+  <p class="pick-status" role="note">Подбор не проверяет тарифы в реальном времени. Неизвестные параметры — не факты. Подтвердите условия, территорию пилотов и доступность продуктов перед предложением.</p>
   <div class="pick">
-    <form class="pick-form" id="pick-form" autocomplete="off">
+    <form class="pick-form" id="pick-form" autocomplete="off" data-mode="quick">
+      <div class="pick-mode" role="group" aria-label="Режим подбора">
+        <button type="button" id="pick-mode-quick" aria-pressed="true">Быстрый</button>
+        <button type="button" id="pick-mode-expert" aria-pressed="false">Экспертный</button>
+      </div>
+      <p class="pick-note" id="pick-mode-note">Достаточно сегмента и задачи. Остальные параметры можно уточнить в экспертном режиме.</p>
       <fieldset>
         <legend>1. Сегмент клиента</legend>
         <div class="seg">
           <label><input type="radio" name="seg" id="seg-key" value="key"><span><b>Крупнейший бизнес</b><small>KeyClients, холдинги</small></span></label>
-          <label><input type="radio" name="seg" id="seg-ksb" value="ksb" checked><span><b>Крупный и средний</b><small>КСБ</small></span></label>
+          <label><input type="radio" name="seg" id="seg-ksb" value="ksb"><span><b>Крупный и средний</b><small>КСБ</small></span></label>
           <label><input type="radio" name="seg" id="seg-mmb" value="mmb"><span><b>Малый и микро</b><small>ММБ, ИП</small></span></label>
           <label><input type="radio" name="seg" id="seg-gov" value="gov"><span><b>Бюджетная организация</b><small>учреждения, госсектор</small></span></label>
           <label><input type="radio" name="seg" id="seg-skm" value="skm"><span><b>СКМ</b><small>машиностроение</small></span></label>
+        <label><input type="radio" name="seg" id="seg-unknown" value="unknown" checked><span>Сегмент пока неизвестен</span></label>
         </div>
       </fieldset>
-      <fieldset>
-        <legend>2. Численность</legend>
+<fieldset>
+        <legend>2. Что важно клиенту</legend>
+        <p class="pick-note">Выберите до трёх задач. Неотмеченная задача не считается исключённой.</p>
+        <div class="checks">
+          <label><input type="checkbox" name="goal" value="economy" id="pick-goal-economy"><span>Снижение расходов компании</span></label>
+          <label><input type="checkbox" name="goal" value="accounting" id="pick-goal-accounting"><span>Упрощение работы бухгалтерии</span></label>
+          <label><input type="checkbox" name="goal" value="hr" id="pick-goal-hr"><span>Найм и удержание сотрудников</span></label>
+          <label><input type="checkbox" name="goal" value="delivery" id="pick-goal-delivery"><span>Организация выдачи карт</span></label>
+          <label><input type="checkbox" name="goal" value="employee" id="pick-goal-employee"><span>Привлекательность зарплатного проекта</span></label>
+          <label><input type="checkbox" name="goal" value="finance" id="pick-goal-finance"><span>Финансирование бизнеса</span></label>
+          <label><input type="checkbox" name="goal" value="other" id="pick-goal-other"><span>Другая задача</span></label>
+        </div>
+        <p class="pick-note" id="pick-goal-count" role="status" aria-live="polite">Выбрано 0 из 3</p>
+      </fieldset>
+<div class="pick-expert" id="pick-expert-fields"><fieldset>
+        <legend>3. Численность</legend>
         <div class="pills">
           <label><input type="radio" name="size" id="size-1" value="s"><span>до 50</span></label>
-          <label><input type="radio" name="size" id="size-2" value="m" checked><span>50–250</span></label>
+          <label><input type="radio" name="size" id="size-2" value="m"><span>50–250</span></label>
           <label><input type="radio" name="size" id="size-3" value="l"><span>250–1000</span></label>
           <label><input type="radio" name="size" id="size-4" value="xl"><span>1000+</span></label>
+        <label><input type="radio" name="size" id="size-unknown" value="unknown" checked><span>Пока неизвестно</span></label>
         </div>
       </fieldset>
-      <fieldset>
-        <legend>3. Средняя зарплата в компании</legend>
+<fieldset>
+        <legend>4. Средняя зарплата в компании</legend>
         <div class="pills">
           <label><input type="radio" name="pay" id="pay-1" value="p0"><span>до 70 тыс. ₽</span></label>
-          <label><input type="radio" name="pay" id="pay-2" value="p70" checked><span>70–150 тыс. ₽</span></label>
+          <label><input type="radio" name="pay" id="pay-2" value="p70"><span>70–150 тыс. ₽</span></label>
           <label><input type="radio" name="pay" id="pay-3" value="p150"><span>150–500 тыс. ₽</span></label>
           <label><input type="radio" name="pay" id="pay-4" value="p500"><span>от 500 тыс. ₽</span></label>
+        <label><input type="radio" name="pay" id="pay-unknown" value="unknown" checked><span>Пока неизвестно</span></label>
         </div>
       </fieldset>
-      <fieldset id="pick-rko">
-        <legend>4. Расчётный счёт компании</legend>
+<fieldset id="pick-rko">
+        <legend>5. Расчётный счёт компании</legend>
         <div class="pills">
-          <label><input type="radio" name="rko" id="rko-sber" value="sber" checked><span>в Сбере</span></label>
+          <label><input type="radio" name="rko" id="rko-sber" value="sber"><span>в Сбере</span></label>
           <label><input type="radio" name="rko" id="rko-other" value="other"><span>в другом банке</span></label>
+        <label><input type="radio" name="rko" id="rko-unknown" value="unknown" checked><span>Пока неизвестно</span></label>
         </div>
       </fieldset>
-      <fieldset>
-        <legend>5. Регион компании</legend>
+<fieldset>
+        <legend>6. Регион компании</legend>
         <label class="pick-select-wrap" for="pick-region">Территория работы зарплатного проекта
           <select id="pick-region" name="region" class="pick-select">
             <option value="unknown" selected>Пока неизвестен</option>
@@ -2247,8 +2336,8 @@ footer.site p{margin:0}
         <p class="pick-note">Регион нужен для предложения региональных карт. Доступность пилотных предложений подтверждается отдельно.</p>
         <aside class="spb26-pick" id="spb26-pick-note" hidden role="note"><b>СПб · временная возможность для сотрудников.</b> При оплате улыбкой в метро и автобусе №24 — 55% бонусами Спасибо по акции, возможно до 65% с доступной и выбранной категорией «Транспорт». 18+, действуют условия, лимит и срок до 31.01.2027. Не связано с обязательным переводом зарплаты. <a href="#emp-cashback">Подробности →</a></aside>
       </fieldset>
-      <fieldset>
-        <legend>6. Статус получателей зарплаты в Сбере</legend>
+<fieldset>
+        <legend>7. Статус получателей зарплаты в Сбере</legend>
         <div class="pills">
           <label><input type="radio" name="payroll" value="unknown" checked><span>Пока неизвестно</span></label>
           <label><input type="radio" name="payroll" value="new"><span>Новые получатели</span></label>
@@ -2256,8 +2345,8 @@ footer.site p{margin:0}
         </div>
         <p class="pick-note">Статус указывается для оценки применимости специального тарифа, а не для автоматического его назначения.</p>
       </fieldset>
-      <fieldset>
-        <legend>7. Что известно о компании</legend>
+<fieldset>
+        <legend>8. Что известно о компании</legend>
         <div class="checks">
           <label><input type="checkbox" id="f-multibank" name="f" value="multibank"><span>Сотрудники получают зарплату в разных банках</span></label>
           <label><input type="checkbox" id="f-1c" name="f" value="c1"><span>Бухгалтерия работает в 1С</span></label>
@@ -2273,26 +2362,12 @@ footer.site p{margin:0}
           <label><input type="checkbox" id="f-cmp" name="f" value="cmp"><span>Считают, что у сотрудников в другом банке условия лучше</span></label>
         </div>
       </fieldset>
-      <fieldset>
-        <legend>8. Что важно клиенту</legend>
-        <p class="pick-note">Выберите до трёх задач. Неотмеченная задача не считается исключённой.</p>
-        <div class="checks">
-          <label><input type="checkbox" name="goal" value="economy" id="pick-goal-economy"><span>Снижение расходов компании</span></label>
-          <label><input type="checkbox" name="goal" value="accounting" id="pick-goal-accounting"><span>Упрощение работы бухгалтерии</span></label>
-          <label><input type="checkbox" name="goal" value="hr" id="pick-goal-hr"><span>Найм и удержание сотрудников</span></label>
-          <label><input type="checkbox" name="goal" value="delivery" id="pick-goal-delivery"><span>Организация выдачи карт</span></label>
-          <label><input type="checkbox" name="goal" value="employee" id="pick-goal-employee"><span>Привлекательность зарплатного проекта</span></label>
-          <label><input type="checkbox" name="goal" value="finance" id="pick-goal-finance"><span>Финансирование бизнеса</span></label>
-          <label><input type="checkbox" name="goal" value="other" id="pick-goal-other"><span>Другая задача</span></label>
-        </div>
-        <p class="pick-note" id="pick-goal-count" role="status" aria-live="polite">Выбрано 0 из 3</p>
-      </fieldset>
-      <fieldset>
+<fieldset>
         <legend>9. Уточнение профиля</legend>
         <div class="checks"><label><input type="checkbox" name="profile_known" id="pick-profile-known" value="yes"><span>Основные параметры профиля уточнены у компании</span></label></div>
-        <p class="pick-note">При изменении параметров отметка сбрасывается. Для другой компании сбросьте анкету.</p>
+        <p class="pick-note">Отметка доступна после уточнения сегмента, численности, средней зарплаты и РКО (кроме бюджета). При изменении профиля сбрасывается. Для другой компании сбросьте анкету.</p>
       </fieldset>
-      <fieldset id="pick-verified-conditions">
+<fieldset id="pick-verified-conditions">
         <legend>10. Подтверждение специальных условий</legend>
         <p class="pick-note">Отмечайте только после документальной проверки условий именно этой компании. Галочка не проверяет тариф автоматически. При изменении параметров профиля потребуется подтверждение заново.</p>
         <div class="checks">
@@ -2300,16 +2375,23 @@ footer.site p{margin:0}
           <label><input type="checkbox" id="f-verified-rko" name="confirmed" value="rko"><span>Зарплатный договор без РКО в Сбере: условия подтверждены</span></label>
         </div>
         <p class="pick-note" id="pick-confirm-note" role="status" aria-live="polite"></p>
-      </fieldset>
+      </fieldset></div>
+
       <p class="pick-note pick-important">Важно: неподтверждённые специальные условия и пилотные предложения не включаются в ТОП автоматически. Проверяйте доступность и тариф по договору.</p>
-      <button type="reset" class="pick-reset" id="pick-reset">Сбросить</button>
+      <span id="pick-result-status" class="vh" role="status" aria-live="polite"></span><div class="pick-form-actions"><button type="button" class="pick-show" id="pick-show">Показать подбор ↓</button><button type="reset" class="pick-reset" id="pick-reset">Сбросить</button></div>
     </form>
 
-    <article class="onepage" id="onepage" aria-live="polite">
+    <article class="onepage" id="onepage" tabindex="-1" aria-label="Результат подбора">
       <!-- заполняется скриптом -->
     </article>
   </div>
-  <p class="src">Методика подбора 1.7A от 24.12.2026: сначала задачи клиента, затем профиль, затем базовые аргументы. Это подсказка к встрече, не официальный скоринг банка и не расчёт условий. Тарифы и условия для конкретного клиента подтверждайте по действующим документам. Для бюджетных организаций вопрос о расчётном счёте скрыт: у них лицевые счета в казначействе.</p>
+  <!-- SZB micro-banner v1.5: pick; decorative scene has no independent product claim -->
+  <div class="sp-micro sp-micro--slate sp-micro--flow" data-sp-section="pick" role="group" aria-label="Кратко о разделе: Рекомендации под клиента">
+    <div class="sp-copy"><span class="sp-kicker">ПОДГОТОВКА К ВСТРЕЧЕ</span><div class="sp-headline">Рекомендации под клиента</div><p class="sp-desc">Профиль формирует список аргументов для обсуждения.</p></div>
+    <div class="sp-scene" aria-hidden="true"><div class="sp-flow sp-flow--3" aria-hidden="true"><span class="sp-node"><b>Профиль</b><small>параметры</small></span><span class="sp-connector" aria-hidden="true"><i></i></span><span class="sp-node"><b>Подбор</b><small>приоритет</small></span><span class="sp-connector" aria-hidden="true"><i></i></span><span class="sp-node"><b>Скрипт</b><small>встреча</small></span></div></div>
+    <span class="sp-qualifier">Проверить условия</span>
+  </div>
+  <p class="src">Методика подбора 1.7B от 29.12.2026: сначала задачи клиента и их покрытие, затем профиль и базовые аргументы. Это подсказка к встрече, не официальный скоринг банка и не расчёт условий. Тарифы и условия для конкретного клиента подтверждайте по действующим документам. Для бюджетных организаций вопрос о расчётном счёте скрыт: у них лицевые счета в казначействе.</p>
   <div class="fb-box" hidden><span class="fb-q">Раздел полезен?</span><button type="button" class="fb-b" data-v="up"><span aria-hidden="true">👍</span> Да</button><button type="button" class="fb-b" data-v="down"><span aria-hidden="true">👎</span> Нет</button><div class="fb-more" hidden><label class="vh" for="fb-pick">Что улучшить в разделе</label><textarea id="fb-pick" maxlength="500" placeholder="Что улучшить? Необязательно. Без данных клиентов и сотрудников"></textarea><div><button type="button" class="fb-b" data-act="send">Отправить</button></div></div><span class="fb-msg" role="status"></span></div>
   <nav class="pager" aria-label="Соседние разделы"><a href="#home"><span>Назад</span>← Главная</a><a href="#calc"><span>Дальше</span>Выгода для коллектива →</a></nav>
 </div></section>
@@ -2440,7 +2522,7 @@ footer.site p{margin:0}
   <div class="panel" role="note" style="margin:16px 0"><h3>Вклады, СберПрайм и связь — сверка 23.12.2026</h3><p>У «Ключевого» подтверждена переменная формула, у «Лучшего % Золотого» — прекращение новых открытий. Ставки премиальных продуктов показаны через действующие условия. Лимит 15 млн ₽ проверяется по подходящему зарплатному счёту. У СберПрайма подтверждены месячная и годовая цены; пробный период зависит от предложения. Для связи подтверждены базовая плата 630 ₽, 50 ГБ и 300 минут.</p><p><a href="https://www.sberbank.ru/ru/person/contributions/deposits/vklad_kluchevoy" target="_blank" rel="noopener noreferrer">Ключевой</a> · <a href="https://www.sberbank.ru/ru/person/contributions/deposits/vklad/vklad_luchshiy_procent" target="_blank" rel="noopener noreferrer">Лучший %</a> · <a href="https://www.sberbank.ru/ru/person/contributions/deposits/luchshiy_procent_zolotoy" target="_blank" rel="noopener noreferrer">Лучший % Золотой</a> · <a href="https://www.sberbank.ru/ru/person/contributions/deposits/deposits_premium" target="_blank" rel="noopener noreferrer">Премиум</a> · <a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">зарплатные привилегии</a> · <a href="https://www.sberbank.ru/sberprime" target="_blank" rel="noopener noreferrer">СберПрайм</a> · <a href="https://sbermobile.ru/faq/tariffs/dlya_kogo_prednaznachen_tarif_dlya_vseh_.html" target="_blank" rel="noopener noreferrer">FAQ СберМобайла</a></p><p class="cap">Это выборочная сверка перечисленных возможностей. Даты базы и проверки остальных сведений сохранены.</p></div>
   <div class="panel" role="note" style="margin:16px 0"><h3>Заявления и расчётные листки — сверка 23.12.2026</h3><p>Банковский канал передачи заявления не заменяет требования работодателя к КЭДО. Для расчётных листков требуется согласие работника на передачу данных банку; при отсутствии надлежащего электронного порядка сохраняется бумажная выдача. Доступность сервиса и редакцию договора уточняйте для конкретной компании.</p><p><a href="https://www.sberbank.ru/ru/person/privilegii-dlya-zarplatnikov" target="_blank" rel="noopener noreferrer">Цифровое заявление</a> · <a href="https://www.sberbank.ru/help/business/sbbol/salary/other_inform/100459" target="_blank" rel="noopener noreferrer">Инструкция по расчётным листкам</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/s_m_business/salary/uslovija_predostavlenija_uslug_28072026.pdf#page=27" target="_blank" rel="noopener noreferrer">Условия сервиса, приложение 4</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/a0a891ee650687026ef53d5d1194983419be6793/" target="_blank" rel="noopener noreferrer">ст. 136 ТК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/6dda95f9b6acf89a431a0737944b9443695b9df9/" target="_blank" rel="noopener noreferrer">ст. 22.1</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/f9c7ee89ea58b2910a7cfff23b04240bb094e871/" target="_blank" rel="noopener noreferrer">ст. 22.2</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/00a8ce6ce116fc26361a0c9a23eebf37074acf6e/" target="_blank" rel="noopener noreferrer">ст. 22.3</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/693c16ad10f7f494a958cb007737bd678c221d4c/" target="_blank" rel="noopener noreferrer">ст. 88 ТК РФ</a> · <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/6c94959bc017ac80140621762d2ac59f6006b08c/" target="_blank" rel="noopener noreferrer">ст. 9 152-ФЗ</a> · <a href="https://www.kontur-extern.ru/info/normativ/document/8/441238-pismo-mintruda-rf-ot-20-01-2023-n-14-6-oog-296?rangeId=6549927" target="_blank" rel="noopener noreferrer">позиция Минтруда от 20.01.2023</a>.</p></div>
   <div class="panel" role="note" style="margin:16px 0"><h3>Условия продуктов — сверка 23.12.2026</h3><p><a href="https://www.sberbank.ru/mmb/help/business/salary" target="_blank" rel="noopener noreferrer">СберБизнес без РКО</a> · <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod.pdf#page=10" target="_blank" rel="noopener noreferrer">ДМС: условия, п. 5.2</a> · <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/konstruktor_vugod_dms.pdf" target="_blank" rel="noopener noreferrer">Программа ДМС</a> · <a href="https://www.sberbank.ru/mmb/help/business/sbbol/salary/self_employed/100460" target="_blank" rel="noopener noreferrer">НПД: инструкция</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/s_m_business/salary/uslovija_predostavlenija_uslug_28072026.pdf" target="_blank" rel="noopener noreferrer">Единый реестр</a> · <a href="https://www.sberbank.ru/ru/person/credits/money/credit_na_obrazovanie" target="_blank" rel="noopener noreferrer">Образовательный кредит</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener noreferrer">СберМобайл — условия банка</a> · <a href="https://sbermobile.ru/upload/dlya_prof_rules.pdf" target="_blank" rel="noopener noreferrer">Условия оператора</a> · <a href="https://sbermobile.ru/oferta/main/" target="_blank" rel="noopener noreferrer">Общие тарифные условия</a> · <a href="https://sbermobile.ru/mnp/" target="_blank" rel="noopener noreferrer">Удвоение трафика</a> · <a href="https://sbermobile.ru/faq/tariffs/ya-perenesu-nomer-budet-li-udvoenie-gb.html" target="_blank" rel="noopener noreferrer">Исключение тарифа «Для профессионалов»</a> · <a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/pravila_citydrive_zp.pdf" target="_blank" rel="noopener noreferrer">СитиДрайв: правила акции до 31.12.2026 (МСК)</a>.</p><p>Специальный сценарий Мультиреестра без РКО и условия для отдельных сегментов подтверждайте у закреплённого менеджера. Правила СберМобайла и общие условия оператора расходятся по сроку подключения; после 31.12.2026 необходима дополнительная сверка. Архив акции СберСпасибо — <a href="https://digital.sber.ru/common/img/uploaded/files/pdf/185bonus_zarplata.pdf" target="_blank" rel="noopener noreferrer">официальные правила</a>, не отчёт о фактических победителях или начислениях.</p></div>
-  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы: 1.7A от 24.12.2026. Дата редакции показывает обновление материалов, а не повторную проверку всех тарифов. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
+  <div class="panel" role="note" style="margin:16px 0"><h3>Контроль редакций и дат</h3><p>Версия страницы и PDF: 1.7B от 29.12.2026. Продуктовые условия сохранены из предыдущей редакции. Дата редакции показывает обновление материалов, а не повторную проверку всех тарифов. База большинства условий: 19.11.2026. Выборочная сверка открытых источников: 07.12.2026. Наличие ссылки на PDF или публикацию <b>не означает</b>, что документ автоматически действует без изменений на день встречи. Проверяйте редакцию и тариф конкретного клиента.</p><ul class="ticks" style="margin-top:10px"><li><a href="https://www.sberbank.ru/ru/person/help/zarp_faq/faq-privilegii-dlya-zarplatnikov" target="_blank" rel="noopener">Цифровая передача заявления, версия приложения 17.0+</a> — открытый FAQ, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/ru/person/contributions/deposits" target="_blank" rel="noopener">Вклады: ставка, сумма и срок</a> — публичная витрина, сверка 07.12.2026.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/person/bank_cards/vrem_tarif_kk.pdf" target="_blank" rel="noopener">Кредитная СберКарта: временный тариф комиссии</a> — опубликованный PDF до 30.09.2027, проверять изменение редакции.</li><li><a href="https://www.sberbank.ru/common/img/uploaded/files/pdf/besplatnya_svyas.pdf" target="_blank" rel="noopener">Акция СберМобайл: сроки участия и скидки</a> — действующая публикация правил, сверка 07.12.2026.</li></ul></div><div class="body">
 <section class="full szb162-card" aria-labelledby="szb162-src-title">
  <div class="szb162-eyebrow">Новые материалы сверены · 16–23.12.2026</div>
  <h3 id="szb162-src-title">Источники новых возможностей</h3>
@@ -2495,7 +2577,7 @@ footer.site p{margin:0}
   <a href="#objections" data-tab="obj"><span class="tb-dot obj"></span>Возражения</a>
 </nav>
 
-<footer class="site"><div class="wrap"><p class="disc">Неофициальный материал, собран из информации в открытых источниках. Это информационное саммари по продуктам и услугам Сбера для сотрудников банка; для передачи клиентам используйте только утверждённые формы офферов и презентаций. Не является публичной офертой. ПАО Сбербанк, генеральная лицензия Банка России № 1481. Актуальные условия — на <a href="https://www.sberbank.ru" target="_blank" rel="noopener">sberbank.ru</a>.</p><p>Пакет продавца · Зарплатный проект Сбера · версия 1.7A (24.12.2026) · база основных сведений 19.11.2026 · новые материалы выборочно проверены 16–23.12.2026 · <a href="#updates">Обновления</a> · <a href="#sources">Источники</a></p></div></footer>
+<footer class="site"><div class="wrap"><p class="disc">Неофициальный материал, собран из информации в открытых источниках. Это информационное саммари по продуктам и услугам Сбера для сотрудников банка; для передачи клиентам используйте только утверждённые формы офферов и презентаций. Не является публичной офертой. ПАО Сбербанк, генеральная лицензия Банка России № 1481. Актуальные условия — на <a href="https://www.sberbank.ru" target="_blank" rel="noopener">sberbank.ru</a>.</p><p>Пакет продавца · Зарплатный проект Сбера · версия 1.7B (29.12.2026) · база основных сведений 19.11.2026 · новые материалы выборочно проверены 16–23.12.2026 · <a href="#updates">Обновления</a> · <a href="#sources">Источники</a></p></div></footer>
 
 <script>/* r25: анимация в шапке — кольца, волны, масштаб, пауза вне экрана */
 (function(){var hs=document.querySelectorAll('.hero-anim');if(!hs.length)return;
@@ -2790,6 +2872,32 @@ for(var k=0;k<6;k++){var y0=150+k*5,d='M0 '+y0;for(var x2=0;x2<=872;x2+=50)d+=' 
    Как добавить запись: допишите объект в начало массива UPDATES.
    d — дата (ГГГГ-ММ-ДД), tag — раздел, t — заголовок, href — ссылка на раздел, x — короткое пояснение. */
 var UPDATES=[
+
+  {
+    "d": "2026-12-29",
+    "tag": "Подбор",
+    "t": "Быстрый подбор к встрече",
+    "href": "#pick",
+    "x": "Выберите сегмент и главные задачи — первые три аргумента доступны сразу. Полную анкету можно открыть в экспертном режиме.",
+    "r": "1.7B"
+  },
+  {
+    "d": "2026-12-29",
+    "tag": "Подбор",
+    "t": "Все задачи в приоритете",
+    "href": "#pick",
+    "x": "По каждой выбранной задаче — соответствующий аргумент или следующий шаг проверки. Важные неподтверждённые условия показаны перед рекомендациями.",
+    "r": "1.7B"
+  },
+  {
+    "d": "2026-12-29",
+    "tag": "Подбор",
+    "t": "Шпаргалка под рукой",
+    "href": "#pick",
+    "x": "Копирование, печать и калькулятор доступны в начале результата. Неизвестные параметры не подменяются фактами.",
+    "r": "1.7B"
+  }
+,
  {
   "d": "2026-12-24",
   "tag": "Подбор",
@@ -3174,7 +3282,7 @@ var UPDATES=[
   if(big) big.firstChild.nodeValue=dt(last).slice(0,5);
   if(list){
     var days={},order=[];UPDATES.forEach(function(u){if(!days[u.d]){days[u.d]=[];order.push(u.d)}days[u.d].push(u)});
-    list.innerHTML=order.map(function(d){return '<div class="upd-day"><h3>'+dt(d)+'</h3>'+days[d].map(function(u){return '<div class="upd-item"><span class="flag">'+esc(u.tag)+'</span><a href="'+u.href+'">'+esc(u.t)+'</a><p>'+esc(u.x)+'</p>'+(u.pdf?'<a class="upd-doc" href="paket-prodavca-zp.pdf?v=1.7A" target="_blank" rel="noopener noreferrer">Скачать PDF-пакет ↗</a>':'')+'</div>'}).join('')+'</div>'}).join('');
+    list.innerHTML=order.map(function(d){return '<div class="upd-day"><h3>'+dt(d)+'</h3>'+days[d].map(function(u){return '<div class="upd-item"><span class="flag">'+esc(u.tag)+'</span><a href="'+u.href+'">'+esc(u.t)+'</a><p>'+esc(u.x)+'</p>'+(u.pdf?'<a class="upd-doc" href="paket-prodavca-zp.pdf?v=1.7B" target="_blank" rel="noopener noreferrer">Скачать PDF-пакет ↗</a>':'')+'</div>'}).join('')+'</div>'}).join('');
   }
   // точки у строк главной: обновления за 14 дней
   var lim=new Date(last); lim.setDate(lim.getDate()-14);
@@ -3308,7 +3416,7 @@ var UPDATES=[
     if(e.key==='/'&&wrap.hidden&&!/input|textarea|select/i.test((e.target.tagName||''))){e.preventDefault();open()}
   });
 })();
-/* ===== Подбор ТОП-фич для компании · 1.7A ===== */
+/* ===== Подбор ТОП-фич для компании · 1.7B ===== */
 (function(){
   var form=document.getElementById('pick-form'), out=document.getElementById('onepage');
   if(!form||!out)return;
@@ -3974,7 +4082,7 @@ var UPDATES=[
   var ORDER=['api','c1','multi','rko','gig','foreign','hire','free','pref','cards','req','payslip','univ','credit','top','city','safe','health','brand','award','pilot'];
   var BY={};D.F.forEach(function(f){BY[f.id]=f});
   var groups={l:'footprint',xl:'footprint',m:'footprint',sites:'footprint',hire:'people',retain:'people',cmp:'people',s150:'salary',s500:'salary',cash:'transition',newpay:'transition'};
-  var asOf='Редакция сайта и методики 1.7A · 24.12.2026. База сведений 19.11.2026; выборочная сверка открытых источников 07.12.2026 и отдельных условий 16–23.12.2026. Подбор не проверяет тарифы в реальном времени и не является официальным скорингом или клиентским оффером.';
+  var asOf='Редакция сайта и методики 1.7B · 29.12.2026. База сведений 19.11.2026; выборочная сверка открытых источников 07.12.2026 и отдельных условий 16–23.12.2026. Подбор не проверяет тарифы в реальном времени и не является официальным скорингом или клиентским оффером.';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function moscowDate(){
     var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
@@ -3983,20 +4091,20 @@ var UPDATES=[
   function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:''}
   function checked(n){return Array.from(form.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.value})}
   function read(){
-    return {seg:val('seg')||'ksb',size:val('size')||'m',pay:val('pay')||'p70',rko:val('rko')||'sber',region:form.querySelector('#pick-region').value||'unknown',payroll:val('payroll')||'unknown',flags:checked('f'),goals:checked('goal').slice(0,3),confirmed:checked('confirmed'),known:!!val('profile_known')};
+    return {seg:val('seg')||'unknown',size:val('size')||'unknown',pay:val('pay')||'unknown',rko:val('rko')||'unknown',region:form.querySelector('#pick-region').value||'unknown',payroll:val('payroll')||'unknown',flags:checked('f'),goals:checked('goal').slice(0,3),confirmed:checked('confirmed'),known:!!val('profile_known')};
   }
   function context(p){
-    var c={};p.flags.forEach(function(k){c[k]=true});c[p.size]=true;
+    var c={};p.flags.forEach(function(k){c[k]=true});if(p.size!=='unknown')c[p.size]=true;
     if(p.seg!=='gov'&&p.rko==='other')c.other=true;
     if(CITY[p.region])c.nw=true;
-    if(p.pay!=='p0')c.s70=true;
+    if(['p70','p150','p500'].indexOf(p.pay)>=0)c.s70=true;
     if(p.pay==='p150'||p.pay==='p500')c.s150=true;
     if(p.pay==='p500')c.s500=true;
     if(p.payroll==='new')c.newpay=true;
     return c;
   }
   function score(f,c,seg){
-    var sums={},s=f.w[D.SI[seg]],reasons=[];
+    var sums={},s=seg==='unknown'?Math.min.apply(null,f.w):f.w[D.SI[seg]],reasons=[];
     Object.keys(f.t).forEach(function(k){if(!c[k])return;var g=groups[k]||k;sums[g]=Math.max(sums[g]||0,f.t[k]);if(D.WHY[k])reasons.push(D.WHY[k])});
     Object.keys(sums).forEach(function(k){s+=sums[k]});
     // 70k is a meaningful employee scenario, not a promise for every employee.
@@ -4008,7 +4116,8 @@ var UPDATES=[
     if(p.payroll==='new')t+=' Новым получателям зарплаты на СберКарту при выполнении условий может быть доступен «СберПрайм Зарплатный».';
     else if(p.payroll==='existing')t+=' Для действующих получателей нельзя автоматически обещать специальный тариф для новых клиентов.';
     else t+=' Уточните статус получателей перед обсуждением специального тарифа СберПрайм Зарплатный.';
-    if(c.s70)t+=' Средняя зарплата от 70 тыс. ₽ — повод проверить, у кого из сотрудников выполнен индивидуальный порог для повышенных условий СберПрайм Зарплатный (1% на все покупки и лимит 5 000 бонусов при применимости тарифа).';
+    if(p.pay==='unknown')t+=' Средняя зарплата пока не уточнена. Проверяйте индивидуальный порог 70 тыс. ₽ и применимость повышенных условий СберПрайм Зарплатный по конкретному сотруднику.';
+    else if(c.s70)t+=' Средняя зарплата от 70 тыс. ₽ — повод проверить, у кого из сотрудников выполнен индивидуальный порог для повышенных условий СберПрайм Зарплатный (1% на все покупки и лимит 5 000 бонусов при применимости тарифа).';
     else t+=' Даже при средней зарплате ниже 70 тыс. ₽ отдельно уточните число сотрудников с индивидуальным доходом от 70 тыс. ₽.';
     return t;
   }
@@ -4027,7 +4136,7 @@ var UPDATES=[
       if(id==='pilot')return;
       if(id==='c1'&&!c.c1)return;
       if(id==='api'&&!c.custom_api)return;
-      if(id==='api'&&(p.seg==='mmb'||p.seg==='gov')){wait(id,'Потребность в API указана; применимость для этого сегмента и конкретной системы требует проверки.');return}
+      if(id==='api'&&(p.seg==='mmb'||p.seg==='gov'||p.seg==='unknown')){wait(id,'Потребность в API указана; применимость для этого сегмента и конкретной системы требует проверки.');return}
       if(id==='multi'||id==='rko'){
         if(!direct)return;
         if(!eligibleSpecial){wait(id,'Потребность есть; подтверждённый специальный сценарий для этого сегмента не установлен. Не обещать тариф.');return}
@@ -4035,6 +4144,7 @@ var UPDATES=[
       }
       if(id==='credit'){
         if(!creditNeed)return;
+        if(p.seg==='unknown'){wait(id,'Указана задача финансирования. Сначала уточните сегмент и условия; не обещайте скидку ММБ.');pending[pending.length-1].title='Финансирование бизнеса — уточнить сегмент';pending[pending.length-1].check='Сегмент, РКО, бизнес-карта, зарплатный проект и действующие условия.';return}
         if(p.seg!=='mmb'){wait(id,'Указана задача финансирования, но скидка ММБ не применима к выбранному сегменту. Обсудите другие предложения по финансированию.');pending[pending.length-1].title='Финансирование бизнеса — подобрать условия для сегмента';pending[pending.length-1].check='Условия финансирования для выбранного сегмента; скидку ММБ не предлагать.';pending[pending.length-1].action='Уточнить цель и направить к профильному специалисту.';return}
         if(!creditPrereq){wait(id,'Указана задача финансирования; условия именно этой скидки для компании не установлены.');return}
       }
@@ -4053,7 +4163,7 @@ var UPDATES=[
       if(id==='multi'||id==='rko')why.push('специальные условия отмечены как подтверждённые для текущего профиля');
       if(id==='univ'&&c.s70)why.push('нужно проверить индивидуальный порог 70 тыс. ₽');
       if(!why.length)why.push(p.known?'базовый аргумент для сегмента':'типовой аргумент — профиль уточняется');
-      bag.push({id:id,title:f.t0,href:f.href,d:detail(f,p,c),say:f.say,check:f.check,action:f.action,tier:tier,direct:direct,goal:match.length>0,score:s,why:why,pin:!!f.pin,status:(tier===3?'По задаче клиента':tier===2?'По профилю':'Базовый аргумент')});
+      bag.push({id:id,title:f.t0,href:f.href,d:detail(f,p,c),say:f.say,check:f.check,action:f.action,tier:tier,direct:direct,goal:match.length>0,goalIds:match.slice(),score:s,why:why,pin:!!f.pin,status:(tier===3?'По задаче клиента':tier===2?'По профилю':'Базовый аргумент')});
     });
     bag.sort(function(a,b){return b.tier-a.tier||Number(b.goal)-Number(a.goal)||Number(b.direct)-Number(a.direct)||b.score-a.score||ORDER.indexOf(a.id)-ORDER.indexOf(b.id)||a.id.localeCompare(b.id)});
     // The untouched example is not a fact about the customer. Lead with baseline
@@ -4062,12 +4172,23 @@ var UPDATES=[
       var prelim=['req','free','univ','payslip','cards','safe','pref','health','brand','top','award'];
       bag.sort(function(a,b){var x=prelim.indexOf(a.id),y=prelim.indexOf(b.id);return (x<0?999:x)-(y<0?999:y)||b.score-a.score||ORDER.indexOf(a.id)-ORDER.indexOf(b.id)});
     }
-    // Keep 7, including the established universal argument. Explicit tasks remain visible in reserve.
+    // Coverage is an ordering step after applicability. Never promotes pending or pilots.
+    // Pick best eligible argument for each uncovered selected task; shared matches cover both.
+    var remain=p.goals.filter(function(g){return g!=='other'}),leaders=[];
+    while(remain.length&&leaders.length<3){
+      var best=-1,max=0;
+      bag.forEach(function(a,i){var n=a.goalIds.filter(function(g){return remain.indexOf(g)>=0}).length;if(n>max){best=i;max=n}});
+      if(best<0)break;
+      var a=bag.splice(best,1)[0];leaders.push(a);
+      remain=remain.filter(function(g){return a.goalIds.indexOf(g)<0});
+    }
+    bag=leaders.concat(bag);
+    // Keep 7 and the established universal argument. All eligible direct/task items remain in reserve.
     var u=bag.findIndex(function(x){return x.pin});if(u>6)bag.splice(6,0,bag.splice(u,1)[0]);
     var top=bag.slice(0,7),rest=bag.slice(7),reserve=rest.filter(function(x,i){return i<5||x.tier===3});
     // When three leading items are displayed, no second ranking is invented.
     top.forEach(function(x,i){x.lead=i<3});
-    if(!p.known)ask('Уточните фактический профиль: сегмент, численность, среднюю зарплату и расчётный счёт.');
+    if(!p.known)ask('Уточните фактический профиль: сегмент, численность, среднюю зарплату и расчётный счёт (кроме бюджетных организаций).');
     if(!p.goals.length)ask('Какая задача важнее всего для компании на этой встрече?');
     if(p.goals.indexOf('other')>=0)ask('Какая другая задача важна клиенту?');
     if(p.region==='unknown')ask('В каком регионе оформляется зарплатный проект?');
@@ -4079,7 +4200,7 @@ var UPDATES=[
     if(p.goals.indexOf('hr')>=0&&!c.hire)ask('Что важнее: подбор новых сотрудников или удержание текущего коллектива?');
     if(c.cash)ask(D.OBJ.cash.ask);
     if(c.cmp)ask(D.OBJ.cmp.ask);
-    D.ASK[p.seg].forEach(function(s){if(q.length<3)ask(s)});
+    (D.ASK[p.seg]||[]).forEach(function(s){if(q.length<3)ask(s)});
     // Three most useful questions; overflow is not thrown away, it is shown separately.
     var pilots=[];
     if(c.s150||c.top){
@@ -4088,19 +4209,37 @@ var UPDATES=[
       if(!pilots.length)pilots.push('Указанные ранее пилотные предложения завершились. Проверьте актуальные программы у закреплённого МЗП/СЗП.');
     }
     var objs=Object.keys(D.OBJ).filter(function(k){return c[k]}).map(function(k){return D.OBJ[k]});
-    var prof=[D.SEG[p.seg],D.SIZE[p.size],D.PAY[p.pay],REGION[p.region],PAYROLL[p.payroll],p.seg==='gov'?'Казначейство':c.other?'РКО в другом банке':'РКО в Сбере'].concat(p.flags.map(function(k){return D.WHY[k]}).filter(Boolean));
+    var prof=[D.SEG[p.seg]||'Сегмент не уточнён',D.SIZE[p.size]||'Численность не уточнена',D.PAY[p.pay]||'Средняя зарплата не уточнена',REGION[p.region],PAYROLL[p.payroll],p.seg==='gov'?'Казначейство':p.rko==='unknown'?'РКО не уточнён':c.other?'РКО в другом банке':'РКО в Сбере'].concat(p.flags.map(function(k){return D.WHY[k]}).filter(Boolean));
     var employee=[{title:'Кешбэк и СберПрайм',href:'#emp-cashback'},{title:'СберМобайл',href:'#emp-mobile'},{title:'Вклады и счета',href:'#emp-savings'}];
     if(c.retain||c.cmp||p.goals.indexOf('employee')>=0||p.goals.indexOf('hr')>=0){employee.push({title:'СберАвто — условия предложений',href:'#szb164-auto'},{title:'Партнёрские привилегии',href:'#emp-partners'})}
-    return {profile:prof,known:p.known,goals:p.goals.map(function(k){return GOALS[k]}),top:top,reserve:reserve,pending:pending,questions:q.slice(0,3),extraQuestions:q.slice(3),pilots:pilots,objections:objs,employee:employee,prepared:day.split('-').reverse().join('.'),edition:asOf,example:{n:{s:30,m:150,l:500,xl:1500}[p.size],s:{p0:50000,p70:100000,p150:250000,p500:600000}[p.pay]}};
+    var follow={
+      economy:'Уточнить действующие комиссии, объём выплат и РКО.',
+      accounting:'Уточнить учётную систему, реестры и порядок оформления документов.',
+      hr:'Уточнить, что сейчас важнее: найм, удержание или пакет льгот.',
+      delivery:'Уточнить число новых клиентов, площадки и сроки выдачи.',
+      employee:'Уточнить статус получателей и востребованные привилегии.',
+      finance:'Уточнить цель финансирования и применимые условия с профильным специалистом.',
+      other:'Уточнить задачу своими словами; не обещать непроверенное предложение.'
+    };
+    var coverage=p.goals.map(function(g){
+      var hit=top.slice(0,3).find(function(x){return x.goalIds.indexOf(g)>=0});
+      var waits=pending.filter(function(x){return (GOALMATCH[x.id]||[]).indexOf(g)>=0});
+      var waitHit=waits[0];
+      // No fake argument for a task without an eligible match. Keep the next step explicit.
+      return {id:g,title:GOALS[g],status:hit?'argument':'question',argument:hit?hit.title:'',href:hit?hit.href:(waitHit?waitHit.href:''),question:waitHit?waitHit.action:follow[g],needsCheck:!hit||waits.length>0};
+    });
+    return {profile:prof,known:p.known,goals:p.goals.map(function(k){return GOALS[k]}),coverage:coverage,top:top,reserve:reserve,pending:pending,questions:q.slice(0,3),extraQuestions:q.slice(3),pilots:pilots,objections:objs,employee:employee,prepared:day.split('-').reverse().join('.'),edition:asOf,example:{n:{s:30,m:150,l:500,xl:1500}[p.size]||150,s:{p0:50000,p70:100000,p150:250000,p500:600000}[p.pay]||100000},exampleFromUnknown:p.size==='unknown'||p.pay==='unknown'};
   }
   function link(x){return '<a href="'+esc(x.href)+'">'+esc(x.title)+'</a>'}
   function sectionText(r){
     function url(x){return 'https://alekseik83.github.io/SZB_salary_pack/'+x}
-    var t=['ТОП фич для компании — '+(r.known?'уточнённый профиль':'предварительный профиль'),'Дата подготовки (МСК): '+r.prepared,r.edition,'Профиль: '+r.profile.join('; '),'Задачи: '+(r.goals.join('; ')||'Не уточнены'),'','ТОП-7'];
+    var t=['ТОП фич для компании — '+(r.known?'уточнённый профиль':'предварительный профиль'),'Дата подготовки (МСК): '+r.prepared,r.edition,'Профиль: '+r.profile.join('; '),'Задачи: '+(r.goals.join('; ')||'Не уточнены'),''];
     function line(x,i){return [(i+1)+'. '+x.title+(x.lead?' — начинать с этого (если задача подтверждена)':'')+(x.pin?' [Всегда в ТОП]':''),x.d,'Почему: '+x.why.join('; '),'Фраза: '+x.say,'Проверить: '+x.check,'Следующий шаг: '+x.action,'Раздел: '+url(x.href)].join('\n')}
+    if(r.coverage.length){t.push('По задачам встречи');r.coverage.forEach(function(g){t.push(g.title+' — '+(g.argument||'сначала уточнить')+(g.needsCheck?'. Следующий шаг: '+g.question:''))});t.push('')}
+    if(r.pending.length){t.push('Проверить перед предложением');r.pending.forEach(function(x){t.push(x.title+' — '+x.reason+' Проверить: '+x.check+' Следующий шаг: '+x.action+' ('+url(x.href)+')')});t.push('')}
+    if(t[t.length-1]!=='ТОП-7')t.push('ТОП-7');
     r.top.forEach(function(x,i){t.push(line(x,i),'')});
     if(r.reserve.length){t.push('Дополнительные аргументы');r.reserve.forEach(function(x){t.push(x.title+' — '+x.why.join('; ')+'. Проверить: '+x.check+'. Следующий шаг: '+x.action+' ('+url(x.href)+')')})}
-    if(r.pending.length){t.push('Проверить перед предложением');r.pending.forEach(function(x){t.push(x.title+' — '+x.reason+' Проверить: '+x.check+' Следующий шаг: '+x.action+' ('+url(x.href)+')')})}
     if(r.pilots.length)t.push('Пилотные предложения — отдельно от ТОП','Не обещать до подтверждения территории, права конкретного сотрудника и срока у МЗП/СЗП. Средняя зарплата компании не подтверждает право.',...r.pilots,'Раздел: '+url('#emp-premium'));
     if(r.objections.length){t.push('Отработка возражений');r.objections.forEach(function(o){t.push(o.t+' '+o.a+' Условия конкретных льгот уточняются перед предложением.')})}
     t.push('Важно обсудить с компанией',...r.questions,...r.extraQuestions,'Материалы для сотрудников — условия проверяются отдельно',...r.employee.map(function(x){return x.title+' ('+url(x.href)+')'}),'Калькулятор: пример '+r.example.n+' чел., '+r.example.s+' ₽/мес — не данные клиента. Перед расчетом уточнить фактические значения.');
@@ -4108,30 +4247,33 @@ var UPDATES=[
   }
   function sectionHTML(r){
     var h='<header class="op-head"><div class="eyebrow">Шпаргалка к встрече · '+esc(r.prepared)+' (МСК)</div><h3>ТОП фич для компании</h3><p class="op-profile-state">'+(r.known?'Профиль отмечен как уточнённый':'Предварительная подборка — уточните профиль и задачи')+'</p><div class="op-prof">'+r.profile.map(function(p){return '<span>'+esc(p)+'</span>'}).join('')+'</div><p class="op-goals"><b>Задачи:</b> '+esc(r.goals.join(' · ')||'пока не уточнены')+'</p></header>';
-    h+='<p class="op-guide">'+(r.known&&r.goals.length?'Начните с трёх первых аргументов.':'Три первых аргумента — ориентир до уточнения задачи.')+' Остальные используйте по ходу встречи; условия проверяются отдельно.</p>';
-    h+='<ol class="op-top">';
-    r.top.forEach(function(x,i){h+='<li data-argument="'+esc(x.id)+'"><div class="op-n">'+(i+1)+'</div><div class="op-b"><div class="op-t">'+link(x)+(x.pin?' <span class="flag">Всегда в ТОП</span>':'')+'</div><div class="op-label">'+esc(x.status)+(x.lead?' · Начать с этого':'')+'</div><p>'+esc(x.d)+'</p><div class="op-why">Почему: '+esc(x.why.join('; '))+'</div><div class="op-say">'+esc(x.say)+'</div><p class="op-check"><b>Проверить:</b> '+esc(x.check)+'</p><p class="op-next"><b>Следующий шаг:</b> '+esc(x.action)+'</p></div></li>'});
-    h+='</ol>';
-    if(r.reserve.length)h+='<div class="op-more"><h4>Дополнительные аргументы</h4><ul>'+r.reserve.map(function(x){return '<li data-argument="'+esc(x.id)+'">'+link(x)+'<div>'+esc(x.why.join('; '))+'</div><div><b>Проверить:</b> '+esc(x.check)+'</div><div><b>Следующий шаг:</b> '+esc(x.action)+'</div></li>'}).join('')+'</ul></div>';
+    h+='<div class="op-actions op-quick-actions"><button type="button" id="op-copy">Скопировать текстом</button><button type="button" id="op-print" hidden>Печать / PDF</button><a href="#calc" id="op-calc" class="op-calc">Калькулятор →</a><span id="op-msg" role="status" aria-live="polite"></span></div>';
+    if(r.coverage.length)h+='<section class="op-coverage" aria-label="По задачам встречи"><h4>По задачам встречи</h4><ul>'+r.coverage.map(function(g){return '<li class="op-coverage-item"><b>'+esc(g.title)+'</b><span>'+ (g.argument?'Аргумент: '+esc(g.argument):'Сначала уточнить')+'</span>'+(g.needsCheck?'<small>'+esc(g.question)+'</small>':'')+'</li>'}).join('')+'</ul></section>';
     if(r.pending.length)h+='<div class="op-restrictions"><h4>Проверить перед предложением</h4><p>Потребность видна, но возможность или условия ещё не подтверждены. Не включено в ТОП.</p><ul>'+r.pending.map(function(x){return '<li data-argument="'+esc(x.id)+'">'+link(x)+' — '+esc(x.reason)+'<div><b>Проверить:</b> '+esc(x.check)+'</div><div><b>Следующий шаг:</b> '+esc(x.action)+'</div></li>'}).join('')+'</ul></div>';
+    h+='<h4 class="op-top-title"><span id="op-top-heading">Первые три аргумента</span><span class="op-top-count">из 7</span></h4>';
+    h+='<p class="op-guide">'+(r.known&&r.goals.length?'Начните с аргументов по задачам встречи.':'Предварительная подборка: уточните профиль перед предложением.')+' Условия проверяются отдельно.</p>';
+    h+='<ol class="op-top" id="op-top-list">';
+    r.top.forEach(function(x,i){h+='<li data-argument="'+esc(x.id)+'"><div class="op-n">'+(i+1)+'</div><div class="op-b"><div class="op-t">'+link(x)+(x.pin?' <span class="flag">Всегда в ТОП</span>':'')+'</div><div class="op-label">'+esc(x.status)+(x.lead?' · Начать с этого':'')+'</div><div class="op-detail"><p>'+esc(x.d)+'</p><div class="op-why">Почему: '+esc(x.why.join('; '))+'</div></div><div class="op-say">'+esc(x.say)+'</div><p class="op-check"><b>Проверить:</b> '+esc(x.check)+'</p><p class="op-next"><b>Следующий шаг:</b> '+esc(x.action)+'</p></div></li>'});
+    h+='</ol><button type="button" class="pick-expand" id="op-expand" aria-expanded="false" aria-controls="op-top-list op-top-full">Показать все 7 аргументов и детали</button><div id="op-top-full" class="op-full">';
+    if(r.reserve.length)h+='<div class="op-more"><h4>Дополнительные аргументы</h4><ul>'+r.reserve.map(function(x){return '<li data-argument="'+esc(x.id)+'">'+link(x)+'<div>'+esc(x.why.join('; '))+'</div><div><b>Проверить:</b> '+esc(x.check)+'</div><div><b>Следующий шаг:</b> '+esc(x.action)+'</div></li>'}).join('')+'</ul></div>';
     if(r.pilots.length)h+='<div class="op-restrictions op-pilots"><h4>Пилотные предложения — отдельно от ТОП</h4><p>Не обещать до подтверждения территории, права конкретного сотрудника и срока у МЗП/СЗП. Средняя зарплата компании не подтверждает право.</p><ul>'+r.pilots.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul><a href="#emp-premium">Условия премиального обслуживания →</a></div>';
     if(r.objections.length)h+='<div class="op-box op-obj"><h4>Отработка возражений</h4>'+r.objections.map(function(o){return '<p><b>'+esc(o.t)+'</b> '+esc(o.a)+' Условия конкретных льгот уточняются перед предложением.</p>'}).join('')+'<p class="op-objlink"><a href="#objections">Полные формулировки — в разделе «Возражения»</a></p></div>';
     h+='<div class="op-box op-discuss"><h4>Важно обсудить с компанией</h4><ul>'+r.questions.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>'+(r.extraQuestions.length?'<h4 class="op-extra-title">Дополнительно уточнить</h4><ul>'+r.extraQuestions.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>':'')+'</div>';
     h+='<div class="op-box op-employee"><h4>Материалы для сотрудников</h4><p>Условия каждого предложения проверяются отдельно.</p><ul>'+r.employee.map(function(x){return '<li>'+link(x)+'</li>'}).join('')+'</ul></div>';
+    h+='<div class="op-actions"><p class="op-calc-note">Условный пример: '+r.example.n+' чел., '+r.example.s.toLocaleString('ru-RU')+' ₽/мес. Это не фактические данные компании. Уточните значения перед расчетом.</p><button type="button" id="op-example">Подставить пример в калькулятор</button></div></div>';
     h+='<p class="op-edition">'+esc(r.edition)+'</p>';
-    h+='<div class="op-actions"><a href="#calc" id="op-calc" class="op-calc">Посчитать выгоду для коллектива →</a><p class="op-calc-note">Условный пример: '+r.example.n+' чел., '+r.example.s.toLocaleString('ru-RU')+' ₽/мес. Это не фактические данные компании. Уточните значения перед расчетом.</p><button type="button" id="op-example">Подставить пример в калькулятор</button><button type="button" id="op-copy">Скопировать текстом</button><button type="button" id="op-print" hidden>Печать / PDF</button><span id="op-msg" role="status" aria-live="polite"></span></div>';
     return h;
   }
-  var profileKey=null;
+  var profileKey=null,revoked=[],full=false;
   function key(p){return JSON.stringify([p.seg,p.size,p.pay,p.rko,p.region,p.payroll,p.flags.slice().sort()])}
   function controls(){
     var p=read(),k=key(p),feedback=document.getElementById('pick-confirm-note');
     // Confirmation is local, tied to the current profile; change => explicit recheck.
     if(profileKey!==null&&profileKey!==k){
-      var had=p.confirmed.length;
+      revoked=Array.from(new Set(revoked.concat(p.confirmed)));
       form.querySelectorAll('input[name="confirmed"]').forEach(function(e){e.checked=false});
       var known=form.querySelector('input[name="profile_known"]');if(known)known.checked=false;
-      if(had&&feedback)feedback.textContent='Профиль изменился — подтвердите специальные условия заново.';
+
     }
     profileKey=k;
     var goals=form.querySelectorAll('input[name="goal"]'),count=0;
@@ -4141,12 +4283,25 @@ var UPDATES=[
     p=read();var c=context(p),special=['key','ksb'].indexOf(p.seg)>=0;
     form.querySelectorAll('input[name="confirmed"]').forEach(function(e){e.disabled=!special||(e.value==='multi'?!c.multibank:!c.other);if(e.disabled)e.checked=false});
     var rf=document.getElementById('pick-rko');if(rf)rf.hidden=p.seg==='gov';
+    var missing=p.seg==='unknown'||p.size==='unknown'||p.pay==='unknown'||(p.seg!=='gov'&&p.rko==='unknown');
+    var known=form.querySelector('input[name="profile_known"]');if(known){known.disabled=missing;if(missing)known.checked=false}
+    revoked=revoked.filter(function(id){var e=Array.from(form.querySelectorAll('input[name="confirmed"]')).find(function(x){return x.value===id});return e&&!e.disabled&&!e.checked});
+    if(feedback)feedback.textContent=revoked.length?'Профиль изменился — подтвердите специальные условия заново: '+revoked.map(function(x){return x==='multi'?'мультиреестр':'договор без РКО'}).join(', ')+'.':'';
     return read();
   }
   function render(){
     var p=controls(),r=make(p,moscowDate());out.innerHTML=sectionHTML(r);out._text=sectionText(r);
     // Result model exposed on the output element only for reproducible, local regression checks.
     out._pickResult=r;
+    var status=document.getElementById('pick-result-status');if(status)status.textContent='Подбор обновлён: '+r.top.length+' аргументов; '+r.pending.length+' условий требуют проверки.';
+    function paintFull(){
+      if(out.classList)out.classList.toggle('op-compact',!full);
+      var btn=document.getElementById('op-expand'),heading=document.getElementById('op-top-heading');
+      if(btn){btn.textContent=full?'Свернуть до трёх аргументов':'Показать все 7 аргументов и детали';if(btn.setAttribute)btn.setAttribute('aria-expanded',String(full))}
+      if(heading)heading.textContent=full?'Все семь аргументов':'Первые три аргумента';
+    }
+    var exp=document.getElementById('op-expand');if(exp)exp.onclick=function(){full=!full;paintFull()};
+    paintFull();
     document.getElementById('op-calc').onclick=function(){window.CALC_PREFILL=null};
     document.getElementById('op-example').onclick=function(){window.CALC_PREFILL={n:r.example.n,s:r.example.s};location.hash='calc'};
     var pb=document.getElementById('op-print');if(window.self===window.top){pb.hidden=false;pb.onclick=function(){
@@ -4155,15 +4310,25 @@ var UPDATES=[
       window.addEventListener('afterprint',cleanup);try{window.print()}catch(e){cleanup()}setTimeout(cleanup,30000)
     }}
     document.getElementById('op-copy').onclick=function(){
-      var msg=document.getElementById('op-msg'),t=out._text,ok=function(){msg.textContent='Скопировано'},fail=function(){var old=out.querySelector('.op-ta');if(old)old.remove();var ta=document.createElement('textarea');ta.value=t;ta.className='op-ta';ta.setAttribute('aria-label','Текст шпаргалки');out.appendChild(ta);ta.select();msg.textContent='Выделено — нажмите «Копировать»'};
+      var msg=document.getElementById('op-msg'),t=out._text,ok=function(){msg.textContent='Скопировано'},fail=function(){var old=out.querySelector('.op-ta');if(old)old.remove();var ta=document.createElement('textarea');ta.value=t;ta.className='op-ta';ta.setAttribute('aria-label','Текст шпаргалки');var bar=out.querySelector('.op-quick-actions');if(bar&&bar.parentNode)bar.parentNode.insertBefore(ta,bar.nextSibling);else out.appendChild(ta);ta.focus();ta.select();msg.textContent='Выделено — нажмите «Копировать»'};
       if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fail);else fail()
     };
   }
   form.addEventListener('change',render);
-  form.addEventListener('reset',function(){setTimeout(function(){profileKey=null;var f=document.getElementById('pick-confirm-note');if(f)f.textContent='';render()},0)});
+  form.addEventListener('reset',function(){setTimeout(function(){profileKey=null;revoked=[];full=!!(form.getAttribute&&form.getAttribute('data-mode')==='expert');var f=document.getElementById('pick-confirm-note');if(f)f.textContent='';render()},0)});
   window.addEventListener('szb-date-refreshed',render);
+  // The two modes share exactly the same form and result; switching does not reset data.
+  var quick=document.getElementById('pick-mode-quick'),expert=document.getElementById('pick-mode-expert'),jump=document.getElementById('pick-show');
+  function mode(m){
+    if(!form.setAttribute)return;
+    form.setAttribute('data-mode',m);
+    quick.setAttribute('aria-pressed',String(m==='quick'));expert.setAttribute('aria-pressed',String(m==='expert'));
+    var note=document.getElementById('pick-mode-note');if(note)note.textContent=m==='quick'?'Достаточно сегмента и задачи. Остальные параметры можно уточнить в экспертном режиме. Уже введённые данные сохраняются.':'Все параметры профиля и документальные подтверждения. Неизвестные значения оставьте без изменений.';
+  }
+  if(quick&&quick.addEventListener){quick.addEventListener('click',function(){mode('quick');full=false;render()});expert.addEventListener('click',function(){mode('expert');full=true;render()});jump.addEventListener('click',function(){out.focus({preventScroll:true});out.scrollIntoView({block:'start',behavior:'instant'})});mode('quick')}
   render();
 })();
+
 </script>
 
 
